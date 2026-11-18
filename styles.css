@@ -875,6 +875,16 @@ nav {
     opacity: 0.25;
 }
 
+/* left half in the accent colour, right half matching the faded empty stars */
+.book-card-star-half {
+    background: linear-gradient(90deg,
+        var(--accent-pink) 50%,
+        color-mix(in srgb, var(--accent-pink) 25%, transparent) 50%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .spine-face {
         transition: none;

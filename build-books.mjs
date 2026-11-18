@@ -7,6 +7,12 @@
 // Usage: node build-books.mjs                 (fetches the live feed)
 //        node build-books.mjs feed1.xml ...   (uses feed pages saved earlier,
 //                                              e.g. when Goodreads is down)
+//        node build-books.mjs export.csv      (uses a Goodreads library export,
+//                                              My Books > Import/Export; the RSS
+//                                              feed has 404'd since Nov 2026)
+//
+// The export blanks or resets "Date Read" for rereads, so a book already on the
+// shelf keeps the later of its old date and the export's.
 
 import { mkdir, writeFile, readFile, access, rm } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -65,10 +71,11 @@ async function spineColor(path) {
 
 const exists = path => access(path).then(() => true, () => false);
 
-async function saveCover(id, url) {
+async function saveCover(id, getUrl) {
     const path = `${COVER_DIR}/${id}.jpg`;
-    if (!url || url.includes('nophoto')) return '';
     if (!(await exists(path))) {
+        const url = await getUrl();
+        if (!url || url.includes('nophoto')) return '';
         const res = await fetch(url, { headers: HEADERS });
         if (!res.ok) return '';
         await writeFile(path, Buffer.from(await res.arrayBuffer()));
@@ -78,29 +85,98 @@ async function saveCover(id, url) {
     return `/${path}`;
 }
 
-const savedFeeds = process.argv.slice(2);
-const items = savedFeeds.length
-    ? (await Promise.all(savedFeeds.map(f => readFile(f, 'utf8'))))
-        .flatMap(xml => xml.match(/<item>[\s\S]*?<\/item>/g) || [])
-    : await fetchShelf('read');
+// RFC 4180 CSV: quoted fields can hold commas, doubled quotes and newlines
+function parseCsv(text) {
+    const rows = [];
+    let row = [], field = '', quoted = false;
+    for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (quoted) {
+            if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+            else if (c === '"') quoted = false;
+            else field += c;
+        } else if (c === '"') quoted = true;
+        else if (c === ',') { row.push(field); field = ''; }
+        else if (c === '\n' || c === '\r') {
+            if (c === '\r' && text[i + 1] === '\n') i++;
+            row.push(field); rows.push(row); row = []; field = '';
+        } else field += c;
+    }
+    if (field || row.length) { row.push(field); rows.push(row); }
+    const [header, ...body] = rows;
+    return body.filter(r => r.length > 1).map(r => Object.fromEntries(header.map((h, i) => [h, r[i] ?? ''])));
+}
+
+// The export has no cover URLs. Try the book page's og:image (Goodreads often answers
+// scripts with a 202 bot challenge instead), then Open Library by ISBN.
+async function coverUrl(id, isbns) {
+    const res = await fetch(`https://www.goodreads.com/book/show/${id}`, { headers: HEADERS });
+    const m = res.ok && (await res.text()).match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/);
+    if (m) return m[1];
+    for (const isbn of isbns) {
+        const url = `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg?default=false`;
+        if ((await fetch(url, { method: 'HEAD' })).ok) return url;
+    }
+    return '';
+}
+
+const isbn = s => s.replace(/[="]/g, '');   // the export writes ISBNs as ="978..." 
+
+// Normalise both sources to the same shape
+async function rowsFromFeeds(files) {
+    const xmls = files.length
+        ? await Promise.all(files.map(f => readFile(f, 'utf8')))
+        : null;
+    const items = xmls ? xmls.flatMap(xml => xml.match(/<item>[\s\S]*?<\/item>/g) || []) : await fetchShelf('read');
+    return items.map(item => ({
+        id: field(item, 'book_id'),
+        title: decode(field(item, 'title')),
+        author: decode(field(item, 'author_name')),
+        rating: parseFloat(field(item, 'user_rating')) || 0,
+        read: isoDate(field(item, 'user_read_at')),
+        pages: parseInt(field(item, 'num_pages'), 10),
+        coverUrl: () => field(item, 'book_large_image_url'),
+    }));
+}
+
+async function rowsFromCsv(file) {
+    return parseCsv(await readFile(file, 'utf8'))
+        .filter(r => r['Exclusive Shelf'] === 'read')
+        .map(r => ({
+            id: r['Book Id'],
+            title: r.Title,
+            author: r.Author,
+            rating: parseFloat(r['My Rating']) || 0,
+            read: r['Date Read'].replaceAll('/', '-'),
+            pages: parseInt(r['Number of Pages'], 10),
+            coverUrl: () => coverUrl(r['Book Id'], [isbn(r.ISBN13), isbn(r.ISBN)].filter(Boolean)),
+        }));
+}
+
+const args = process.argv.slice(2);
+const csv = args.find(f => f.endsWith('.csv'));
+const rows = csv ? await rowsFromCsv(csv) : await rowsFromFeeds(args);
+const previous = new Map(
+    JSON.parse(await readFile('data/books.json', 'utf8').catch(() => '[]')).map(b => [b.id, b]),
+);
 await mkdir(COVER_DIR, { recursive: true });
 await mkdir('data', { recursive: true });
 
 let undated = 0;
 const books = [];
-for (const item of items) {
-    const read = isoDate(field(item, 'user_read_at'));
+for (const row of rows) {
+    const old = previous.get(row.id)?.read || '';
+    const read = row.read > old ? row.read : old;
     if (!read) { undated++; continue; }
     if (read < SINCE) continue;
 
-    const id = field(item, 'book_id');
-    const pages = parseInt(field(item, 'num_pages'), 10);
-    const cover = await saveCover(id, field(item, 'book_large_image_url'));
+    const { id, pages } = row;
+    const cover = await saveCover(id, row.coverUrl);
     books.push({
         id,
-        title: decode(field(item, 'title')).replace(/\s*\([^)]*#[^)]*\)$/, ''),   // drop "(Series, #2)"
-        author: decode(field(item, 'author_name')),
-        rating: parseInt(field(item, 'user_rating'), 10) || 0,
+        title: row.title.replace(/\s*\([^)]*#[^)]*\)$/, ''),   // drop "(Series, #2)"
+        author: row.author.replace(/\s+/g, ' '),
+        rating: row.rating,
         read,
         pages: Number.isFinite(pages) ? pages : null,
         cover,

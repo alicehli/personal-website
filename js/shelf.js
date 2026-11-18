@@ -23,9 +23,13 @@ const formatDate = iso => {
     return `${MONTHS[m - 1]} ${+d}, ${y}`;
 };
 
-const stars = rating => rating
-    ? `${'★'.repeat(rating)}<span class="book-card-stars-empty">${'★'.repeat(5 - rating)}</span>`
-    : '';
+// Goodreads allows half stars (3.5); draw the half as a star filled to 50%
+const stars = rating => {
+    if (!rating) return '';
+    const full = Math.floor(rating), half = rating % 1 ? 1 : 0;
+    return `<span aria-label="${rating} out of 5">${'★'.repeat(full)}${half ? '<span class="book-card-star-half">★</span>' : ''}`
+        + `<span class="book-card-stars-empty">${'★'.repeat(5 - full - half)}</span></span>`;
+};
 
 const groupBy = (list, key) => list.reduce((groups, item) => {
     const k = key(item);

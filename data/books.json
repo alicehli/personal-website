@@ -38,7 +38,7 @@
   {
     "id": "55145261",
     "title": "The Anthropocene Reviewed: Essays on a Human-Centered Planet",
-    "author": "John  Green",
+    "author": "John Green",
     "rating": 5,
     "read": "2023-01-16",
     "pages": 304,
@@ -506,7 +506,7 @@
   {
     "id": "36288143",
     "title": "Brotopia: Breaking Up the Boys' Club of Silicon Valley",
-    "author": "Emily  Chang",
+    "author": "Emily Chang",
     "rating": 4,
     "read": "2023-07-25",
     "pages": 335,
@@ -542,7 +542,7 @@
   {
     "id": "31409135",
     "title": "The Radium Girls: The Dark Story of America’s Shining Women",
-    "author": "Kate  Moore",
+    "author": "Kate Moore",
     "rating": 4,
     "read": "2023-08-06",
     "pages": 479,
@@ -577,7 +577,7 @@
   },
   {
     "id": "50196744",
-    "title": "Know My Name",
+    "title": "Know My Name: A Memoir",
     "author": "Chanel Miller",
     "rating": 5,
     "read": "2023-08-19",
@@ -650,7 +650,7 @@
   {
     "id": "60321447",
     "title": "Chip War: The Fight for the World's Most Critical Technology",
-    "author": "Chris   Miller",
+    "author": "Chris Miller",
     "rating": 4,
     "read": "2023-10-16",
     "pages": 431,
@@ -734,7 +734,7 @@
   {
     "id": "41795733",
     "title": "Range: Why Generalists Triumph in a Specialized World",
-    "author": "David   Epstein",
+    "author": "David Epstein",
     "rating": 4,
     "read": "2023-12-30",
     "pages": 339,
@@ -986,7 +986,7 @@
   {
     "id": "25135194",
     "title": "Prisoners of Geography: Ten Maps That Tell You Everything You Need to Know About Global Politics",
-    "author": "Tim  Marshall",
+    "author": "Tim Marshall",
     "rating": 3,
     "read": "2024-07-26",
     "pages": 256,
@@ -1010,7 +1010,7 @@
   {
     "id": "112974860",
     "title": "How to Know a Person: The Art of Seeing Others Deeply and Being Deeply Seen",
-    "author": "David  Brooks",
+    "author": "David Brooks",
     "rating": 3,
     "read": "2024-08-03",
     "pages": 306,
@@ -1070,7 +1070,7 @@
   {
     "id": "58784468",
     "title": "Burn Rate: Launching a Startup and Losing My Mind",
-    "author": "Andy     Dunn",
+    "author": "Andy Dunn",
     "rating": 4,
     "read": "2024-09-04",
     "pages": 304,
@@ -1154,7 +1154,7 @@
   {
     "id": "182095845",
     "title": "Here After",
-    "author": "Amy  Lin",
+    "author": "Amy Lin",
     "rating": 4,
     "read": "2024-11-22",
     "pages": 260,
@@ -1361,7 +1361,7 @@
     "author": "Suzanne Collins",
     "rating": 3,
     "read": "2025-04-12",
-    "pages": 387,
+    "pages": 382,
     "cover": "/images/book-covers/goodreads/214331246.jpg",
     "color": "#543849",
     "ink": "#fafafa",
@@ -1382,7 +1382,7 @@
   {
     "id": "220341389",
     "title": "Everything Is Tuberculosis: The History and Persistence of Our Deadliest Infection",
-    "author": "John  Green",
+    "author": "John Green",
     "rating": 4,
     "read": "2025-05-12",
     "pages": 198,
@@ -1514,7 +1514,7 @@
   {
     "id": "157095669",
     "title": "Hidden Potential: The Science of Achieving Greater Things",
-    "author": "Adam  Grant",
+    "author": "Adam Grant",
     "rating": 3,
     "read": "2025-10-15",
     "pages": 304,
@@ -1574,7 +1574,7 @@
   {
     "id": "223736214",
     "title": "Breakneck: China's Quest to Engineer the Future",
-    "author": "Dan  Wang",
+    "author": "Dan Wang",
     "rating": 3,
     "read": "2025-11-14",
     "pages": 288,
@@ -1826,7 +1826,7 @@
   {
     "id": "52283963",
     "title": "The Mom Test: How to talk to customers & learn if your business is a good idea when everyone is lying to you",
-    "author": "Rob  Fitzpatrick",
+    "author": "Rob Fitzpatrick",
     "rating": 3,
     "read": "2026-10-04",
     "pages": 138,
@@ -1838,10 +1838,10 @@
   {
     "id": "242376245",
     "title": "Theo of Golden",
-    "author": "Allen  Levi",
+    "author": "Allen Levi",
     "rating": 4,
     "read": "2026-10-07",
-    "pages": 400,
+    "pages": 384,
     "cover": "/images/book-covers/goodreads/242376245.jpg",
     "color": "#f6eee8",
     "ink": "#1a1a1a",
@@ -1875,7 +1875,7 @@
     "id": "11869272",
     "title": "Behind the Beautiful Forevers: Life, Death, and Hope in a Mumbai Undercity",
     "author": "Katherine Boo",
-    "rating": 3,
+    "rating": 3.5,
     "read": "2026-10-13",
     "pages": 278,
     "cover": "/images/book-covers/goodreads/11869272.jpg",
@@ -1948,11 +1948,47 @@
     "title": "The Correspondent",
     "author": "Virginia Evans",
     "rating": 4,
-    "read": "2026-10-29",
-    "pages": 304,
+    "read": "2026-10-31",
+    "pages": 285,
     "cover": "/images/book-covers/goodreads/223001257.jpg",
     "color": "#e7e0d3",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/223001257"
+  },
+  {
+    "id": "201114",
+    "title": "Sold",
+    "author": "Patricia McCormick",
+    "rating": 3.5,
+    "read": "2026-11-09",
+    "pages": 268,
+    "cover": "/images/book-covers/goodreads/201114.jpg",
+    "color": "#7a5627",
+    "ink": "#fafafa",
+    "url": "https://www.goodreads.com/book/show/201114"
+  },
+  {
+    "id": "18050143",
+    "title": "Zero to One: Notes on Startups, or How to Build the Future",
+    "author": "Peter Thiel",
+    "rating": 0,
+    "read": "2026-11-11",
+    "pages": 195,
+    "cover": "/images/book-covers/goodreads/18050143.jpg",
+    "color": "#6f8fb3",
+    "ink": "#fafafa",
+    "url": "https://www.goodreads.com/book/show/18050143"
+  },
+  {
+    "id": "43459657",
+    "title": "Silver in the Wood",
+    "author": "Emily Tesh",
+    "rating": 2.5,
+    "read": "2026-11-17",
+    "pages": 112,
+    "cover": "/images/book-covers/goodreads/43459657.jpg",
+    "color": "#151310",
+    "ink": "#fafafa",
+    "url": "https://www.goodreads.com/book/show/43459657"
   }
 ]

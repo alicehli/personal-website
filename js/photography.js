@@ -37,16 +37,19 @@ export async function renderGallery() {
     $('.gallery-subtitle').textContent = `${trip.title}, ${trip.year}`;
     $('.gallery-title').textContent = trip.title;
 
-    const photos = (await fetchTripPhotos(trip.folder)).map(name => `/${trip.folder}/${name}`);
-    gallery.innerHTML = photos.map((src, i) => `
-        <div class="masonry-item">
-            <img src="${src}" alt="${trip.title} photo ${i + 1}" loading="lazy" data-index="${i}" />
-        </div>
+    const photos = (await fetchTripPhotos(trip.folder)).map((name, i) => ({
+        src: `/${trip.folder}/${name}`,
+        alt: `${trip.title} photo ${i + 1}`,
+    }));
+    gallery.innerHTML = photos.map(({ src, alt }, i) => `
+        <button type="button" class="masonry-item" data-index="${i}">
+            <img src="${src}" alt="${alt}" loading="lazy" />
+        </button>
     `).join('');
 
     gallery.addEventListener('click', e => {
-        const img = e.target.closest('img[data-index]');
-        if (img) openLightbox(photos, Number(img.dataset.index));
+        const button = e.target.closest('.masonry-item');
+        if (button) openLightbox(photos, Number(button.dataset.index), button);
     });
 }
 

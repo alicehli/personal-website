@@ -4,7 +4,7 @@
 
 import data from './data.js';
 import { icon } from './icons.js';
-import { $, linkAttrs } from './dom.js';
+import { $, linkAttrs, SWIPE_PX } from './dom.js';
 
 const CYCLE_OUT_MS = 220;   // how long the old word takes to slide out
 const CYCLE_EVERY_MS = 2800;   // auto-rotation; a click moves on now and restarts the count
@@ -269,7 +269,6 @@ const DECK_POSES = [
     { r: 5, x: 16, y: 8 },
     { r: -6, x: -16, y: 12 },
 ];
-const SWIPE_PX = 40;
 
 // Every photo in a deck covers about the same area as a full-width 3:2 one, so a
 // tall photo comes out narrower instead of towering over the wide ones

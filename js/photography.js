@@ -13,7 +13,7 @@ export function renderTrips() {
 
     grid.innerHTML = data.photoTrips.map(trip => `
         <a href="/gallery?trip=${trip.slug}" class="trip-card">
-            <img src="/${trip.folder}/${trip.cover}" alt="${trip.title}" loading="lazy" />
+            <img src="/${trip.folder}/thumbs/${trip.cover}" alt="${trip.title}" loading="lazy" />
             <div class="trip-card-overlay">
                 <h3 class="trip-card-title">${trip.title}</h3>
                 <span class="trip-card-year">${trip.year}</span>
@@ -39,11 +39,12 @@ export async function renderGallery() {
 
     const photos = (await fetchTripPhotos(trip.folder)).map((name, i) => ({
         src: `/${trip.folder}/${name}`,
+        thumb: `/${trip.folder}/thumbs/${name}`,
         alt: `${trip.title} photo ${i + 1}`,
     }));
-    gallery.innerHTML = photos.map(({ src, alt }, i) => `
+    gallery.innerHTML = photos.map(({ thumb, alt }, i) => `
         <button type="button" class="masonry-item" data-index="${i}">
-            <img src="${src}" alt="${alt}" loading="lazy" />
+            <img src="${thumb}" alt="${alt}" loading="lazy" />
         </button>
     `).join('');
 

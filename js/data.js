@@ -66,7 +66,7 @@ export default {
     // Travel list: each `link` opens a polaroid of `photo` on hover
     travel: {
       intro:
-        "I'm always thinking about where I can explore next. I've been to 32 countries, and <i>recently</i> I've:",
+        "I'm always thinking about where I can explore next. I've been to 30+ countries, and <i>recently</i> I've:",
       items: [
         {
           before: "walked to ",

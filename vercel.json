@@ -1,0 +1,8 @@
+{
+  "headers": [
+    {
+      "source": "/images/(.*\\.(?:jpe?g|JPE?G|png|PNG|mp4))",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    }
+  ]
+}

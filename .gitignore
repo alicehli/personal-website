@@ -14,3 +14,6 @@
 
 # Logs
 *.log
+
+# Raw media, never deployed
+raw/

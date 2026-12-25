@@ -64,7 +64,16 @@ export async function renderShelf() {
     const shelf = $('.bookshelf');
     if (!shelf) return;
 
-    const books = await (await fetch('/data/books.json')).json();
+    let books;
+    try {
+        const res = await fetch('/data/books.json');
+        if (!res.ok) throw new Error(`books.json: ${res.status}`);
+        books = await res.json();
+    } catch {
+        shelf.innerHTML = '<p class="placeholder">Couldn\'t load the shelf</p>';
+        return;
+    }
+
     const byId = new Map(books.map(b => [b.id, b]));
     const years = [...groupBy(books, b => b.read.slice(0, 4))].sort(([a], [b]) => b.localeCompare(a));
     shelf.innerHTML = years.map(([year, list]) => shelfRow(year, list)).join('');

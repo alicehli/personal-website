@@ -985,7 +985,7 @@
   },
   {
     "id": "25135194",
-    "title": "Prisoners of Geography: Ten Maps That Tell You Everything You Need to Know About Global Politics",
+    "title": "Prisoners of Geography",
     "author": "Tim Marshall",
     "rating": 3,
     "read": "2024-07-26",
@@ -1980,6 +1980,18 @@
     "url": "https://www.goodreads.com/book/show/18050143"
   },
   {
+    "id": "15688",
+    "title": "L'Étranger",
+    "author": "Albert Camus",
+    "rating": 4,
+    "read": "2026-11-14",
+    "pages": 184,
+    "cover": "/images/book-covers/goodreads/15688.jpg",
+    "color": "#999594",
+    "ink": "#1a1a1a",
+    "url": "https://www.goodreads.com/book/show/15688"
+  },
+  {
     "id": "43459657",
     "title": "Silver in the Wood",
     "author": "Emily Tesh",
@@ -1990,5 +2002,41 @@
     "color": "#151310",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/43459657"
+  },
+  {
+    "id": "62919732",
+    "title": "Lady Tan's Circle of Women",
+    "author": "Lisa See",
+    "rating": 0,
+    "read": "2026-12-16",
+    "pages": 352,
+    "cover": "/images/book-covers/goodreads/62919732.jpg",
+    "color": "#9a7354",
+    "ink": "#fafafa",
+    "url": "https://www.goodreads.com/book/show/62919732"
+  },
+  {
+    "id": "18416714",
+    "title": "Like Water for Chocolate",
+    "author": "Laura Esquivel",
+    "rating": 0,
+    "read": "2026-12-17",
+    "pages": 245,
+    "cover": "/images/book-covers/goodreads/18416714.jpg",
+    "color": "#938a57",
+    "ink": "#fafafa",
+    "url": "https://www.goodreads.com/book/show/18416714"
+  },
+  {
+    "id": "5326",
+    "title": "A Christmas Carol",
+    "author": "Charles Dickens",
+    "rating": 0,
+    "read": "2026-12-18",
+    "pages": 184,
+    "cover": "/images/book-covers/goodreads/5326.jpg",
+    "color": "#987155",
+    "ink": "#fafafa",
+    "url": "https://www.goodreads.com/book/show/5326"
   }
 ]

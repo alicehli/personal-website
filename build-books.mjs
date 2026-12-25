@@ -1,15 +1,11 @@
 #!/usr/bin/env node
-// Pulls my Goodreads "read" shelf from its RSS feed (the API is gone) and writes
-// data/books.json for the homepage bookshelf. Covers are saved locally under
-// images/book-covers/goodreads/ so the page doesn't depend on Goodreads' CDN,
-// and so the browser can read their colours for the spines.
+// Turns a Goodreads library export (My Books > Import/Export) into two files:
+//   data/library.json  every book on every shelf; the book galaxy reads it from alicehli.com
+//   data/books.json    the homepage bookshelf, cut from the same list
+// Covers are saved locally under images/book-covers/goodreads/ so the page doesn't
+// depend on Goodreads' CDN, and so the browser can read their colours for the spines.
 //
-// Usage: node build-books.mjs                 (fetches the live feed)
-//        node build-books.mjs feed1.xml ...   (uses feed pages saved earlier,
-//                                              e.g. when Goodreads is down)
-//        node build-books.mjs export.csv      (uses a Goodreads library export,
-//                                              My Books > Import/Export; the RSS
-//                                              feed has 404'd since Nov 2026)
+// Usage: node build-books.mjs export.csv
 //
 // The export blanks or resets "Date Read" for rereads, so a book already on the
 // shelf keeps the later of its old date and the export's.
@@ -17,35 +13,11 @@
 import { mkdir, writeFile, readFile, access, rm } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 
-const FEED = 'https://www.goodreads.com/review/list_rss/146347228';
 const SINCE = '2023-01-01';         // first day shown on the shelf
 const COVER_DIR = 'images/book-covers/goodreads';
-const PER_PAGE = 200;               // the feed's maximum
 const COVER_MAX = 300;              // px on the longest side; spines only need a few colours
 // Goodreads answers 404 to Node's default User-Agent
 const HEADERS = { 'User-Agent': 'Mozilla/5.0 (personal site book sync)' };
-
-const field = (item, tag) => {
-    const m = item.match(new RegExp(`<${tag}>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${tag}>`));
-    return m ? m[1].trim() : '';
-};
-
-const decode = s => s
-    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, '<').replace(/&gt;/g, '>');
-
-const isoDate = s => (s ? new Date(s).toISOString().slice(0, 10) : '');
-
-async function fetchShelf(shelf) {
-    const items = [];
-    for (let page = 1; ; page++) {
-        const res = await fetch(`${FEED}?shelf=${shelf}&per_page=${PER_PAGE}&page=${page}`, { headers: HEADERS });
-        if (!res.ok) throw new Error(`Goodreads returned ${res.status} for page ${page}`);
-        const pageItems = (await res.text()).match(/<item>[\s\S]*?<\/item>/g) || [];
-        items.push(...pageItems);
-        if (pageItems.length < PER_PAGE) return items;
-    }
-}
 
 // Spine colour for a cover: shrink it to a few pixels with sips, average them,
 // and lean toward the most saturated pixel so busy covers don't all turn brown
@@ -122,73 +94,65 @@ async function coverUrl(id, isbns) {
 
 const isbn = s => s.replace(/[="]/g, '');   // the export writes ISBNs as ="978..." 
 
-// Normalise both sources to the same shape
-async function rowsFromFeeds(files) {
-    const xmls = files.length
-        ? await Promise.all(files.map(f => readFile(f, 'utf8')))
-        : null;
-    const items = xmls ? xmls.flatMap(xml => xml.match(/<item>[\s\S]*?<\/item>/g) || []) : await fetchShelf('read');
-    return items.map(item => ({
-        id: field(item, 'book_id'),
-        title: decode(field(item, 'title')),
-        author: decode(field(item, 'author_name')),
-        rating: parseFloat(field(item, 'user_rating')) || 0,
-        read: isoDate(field(item, 'user_read_at')),
-        pages: parseInt(field(item, 'num_pages'), 10),
-        coverUrl: () => field(item, 'book_large_image_url'),
-    }));
+const [csv] = process.argv.slice(2);
+if (!csv) {
+    console.error('Usage: node build-books.mjs export.csv');
+    process.exit(1);
 }
-
-async function rowsFromCsv(file) {
-    return parseCsv(await readFile(file, 'utf8'))
-        .filter(r => r['Exclusive Shelf'] === 'read')
-        .map(r => ({
-            id: r['Book Id'],
-            title: r.Title,
-            author: r.Author,
-            rating: parseFloat(r['My Rating']) || 0,
-            read: r['Date Read'].replaceAll('/', '-'),
-            pages: parseInt(r['Number of Pages'], 10),
-            coverUrl: () => coverUrl(r['Book Id'], [isbn(r.ISBN13), isbn(r.ISBN)].filter(Boolean)),
-        }));
-}
-
-const args = process.argv.slice(2);
-const csv = args.find(f => f.endsWith('.csv'));
-const rows = csv ? await rowsFromCsv(csv) : await rowsFromFeeds(args);
 const previous = new Map(
     JSON.parse(await readFile('data/books.json', 'utf8').catch(() => '[]')).map(b => [b.id, b]),
 );
+
+// In export order: the shelf's sort is stable, so same-day books keep this order
+const rows = parseCsv(await readFile(csv, 'utf8')).map(r => {
+    const id = r['Book Id'];
+    const date = r['Date Read'].replaceAll('/', '-');
+    const old = previous.get(id)?.read || '';
+    const pages = parseInt(r['Number of Pages'], 10);
+    return {
+        isbn10: isbn(r.ISBN),
+        book: {
+            id,
+            title: r.Title,
+            author: r.Author.replace(/\s+/g, ' '),
+            rating: parseFloat(r['My Rating']) || 0,
+            read: date > old ? date : old,
+            shelves: r.Bookshelves.split(',').map(s => s.trim()).filter(Boolean),
+            exclusiveShelf: r['Exclusive Shelf'],
+            pages: Number.isFinite(pages) ? pages : null,
+            isbn13: isbn(r.ISBN13),
+            review: r['My Review'].trim(),
+        },
+    };
+});
 await mkdir(COVER_DIR, { recursive: true });
-await mkdir('data', { recursive: true });
 
 let undated = 0;
 const books = [];
-for (const row of rows) {
-    const old = previous.get(row.id)?.read || '';
-    const read = row.read > old ? row.read : old;
-    if (!read) { undated++; continue; }
-    if (read < SINCE) continue;
-
-    const { id, pages } = row;
-    const cover = await saveCover(id, row.coverUrl);
+for (const { book, isbn10 } of rows) {
+    if (book.exclusiveShelf !== 'read') continue;
+    if (!book.read) { undated++; continue; }
+    if (book.read < SINCE) continue;
+    const cover = await saveCover(book.id, () => coverUrl(book.id, [book.isbn13, isbn10].filter(Boolean)));
     books.push({
-        id,
-        title: row.title.replace(/\s*\([^)]*#[^)]*\)$/, ''),   // drop "(Series, #2)"
-        author: row.author.replace(/\s+/g, ' '),
-        rating: row.rating,
-        read,
-        pages: Number.isFinite(pages) ? pages : null,
+        id: book.id,
+        title: book.title.replace(/\s*\([^)]*#[^)]*\)$/, ''),   // drop "(Series, #2)"
+        author: book.author,
+        rating: book.rating,
+        read: book.read,
+        pages: book.pages,
         cover,
         ...(cover ? await spineColor(cover.slice(1)) : { color: '#8a8a8a', ink: '#fafafa' }),
-        url: `https://www.goodreads.com/book/show/${id}`,
+        url: `https://www.goodreads.com/book/show/${book.id}`,
     });
 }
-
 books.sort((a, b) => a.read.localeCompare(b.read));
+const library = rows.map(r => r.book).sort((a, b) => a.id - b.id);
+await writeFile('data/library.json', JSON.stringify(library, null, 2) + '\n');
 await writeFile('data/books.json', JSON.stringify(books, null, 2) + '\n');
 
 const perYear = Object.entries(Object.groupBy(books, b => b.read.slice(0, 4)))
     .map(([year, list]) => `${year}: ${list.length}`).join(', ');
-console.log(`Wrote ${books.length} books (${perYear}).`);
+console.log(`Wrote ${library.length} books to data/library.json.`);
+console.log(`Wrote ${books.length} books to data/books.json (${perYear}).`);
 if (undated) console.log(`Skipped ${undated} books with no "date read" on Goodreads.`);

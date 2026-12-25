@@ -47,7 +47,9 @@ export function openLightbox(photos, startIndex, opener) {
     dialog.addEventListener('pointerup', e => {
         const dx = e.clientX - (startX ?? e.clientX);
         startX = null;
-        swiped = Math.abs(dx) > SWIPE_PX;
+        // A drag across a pinch-zoomed photo isn't a swipe
+        const zoomed = (window.visualViewport?.scale ?? 1) > 1;
+        swiped = !zoomed && Math.abs(dx) > SWIPE_PX;
         if (swiped) step(dx < 0 ? 1 : -1);
     });
     dialog.addEventListener('pointercancel', () => { startX = null; });

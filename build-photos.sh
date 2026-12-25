@@ -24,7 +24,6 @@ for dir in images/20*_*/; do
     # Build photos.json — collect all images and sort alphabetically
     files=()
     for img in "$dir"*.{jpg,jpeg,png}; do
-        [ -f "$img" ] || continue
         files+=("$(basename "$img")")
     done
 

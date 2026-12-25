@@ -24,7 +24,7 @@ export function initTheme() {
 
     btn.addEventListener('click', () => {
         const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        localStorage.setItem('theme', next);
         apply(next);
+        try { localStorage.setItem('theme', next); } catch {}
     });
 }

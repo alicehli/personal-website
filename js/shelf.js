@@ -1,16 +1,17 @@
 /**
  * Bookshelf: one shelf per year, one spine per book. A spine takes its colour
  * from the cover, its thickness from the page count, and five-star books get a
- * pink ribbon. Hovering a spine shows the cover; clicking opens it on Goodreads.
+ * pink ribbon. Hovering a spine shows the cover, with a line from my review on the
+ * ones marked ✎; clicking opens it on Goodreads. The latest book lies flat.
  * Data comes from data/books.json, written by build-books.mjs.
  */
 
-import { $ } from './dom.js';
+import data from './data.js';
+import { $, esc } from './dom.js';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DEFAULT_PAGES = 300;   // for books Goodreads has no page count for
 
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const shortTitle = title => title.split(':')[0];
 const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0);
 
@@ -37,24 +38,34 @@ const groupBy = (list, key) => list.reduce((groups, item) => {
     return groups;
 }, new Map());
 
-function spine(book) {
-    return `<a class="spine${book.rating === 5 ? ' five-star' : ''}" href="${book.url}" target="_blank" rel="noopener noreferrer"
+function spine(book, latest) {
+    const classes = ['spine'];
+    if (book.rating === 5) classes.push('five-star');
+    if (data.reviewNotes[book.id]) classes.push('noted');
+    let width = spineWidth(book), height = spineHeight(book);
+    if (book === latest) {
+        classes.push('latest');
+        [width, height] = [height, width];   // lying on its side
+    }
+    return `<a class="${classes.join(' ')}" href="${book.url}" target="_blank" rel="noopener noreferrer"
         data-id="${book.id}" aria-label="${esc(book.title)} by ${esc(book.author)}"
-        style="width: ${spineWidth(book)}px; height: ${spineHeight(book)}px; --spine: ${book.color}; --ink: ${book.ink}"><span class="spine-face">${esc(shortTitle(book.title))}</span></a>`;
+        style="width: ${width}px; height: ${height}px; --spine: ${book.color}; --ink: ${book.ink}"><span class="spine-face">${esc(shortTitle(book.title))}</span></a>`;
 }
 
-function shelfRow(year, books) {
+function shelfRow(year, books, latest) {
     const months = groupBy(books, b => +b.read.slice(5, 7));
     return `
         <div class="shelf-year">
             <div class="shelf-label"><span class="shelf-label-year">${year}</span>${books.length} books</div>
             <div class="shelf-scroll">
                 <div class="shelf">
+                    <span class="bookend"></span>
                     ${[...months].map(([month, list]) => `
                         <div class="shelf-month">
-                            ${list.map(spine).join('')}
+                            ${list.map(b => spine(b, latest)).join('')}
                             <span class="shelf-month-label">${MONTHS[month - 1]}</span>
                         </div>`).join('')}
+                    <span class="bookend bookend-right"></span>
                 </div>
             </div>
         </div>`;
@@ -76,7 +87,8 @@ export async function renderShelf() {
 
     const byId = new Map(books.map(b => [b.id, b]));
     const years = [...groupBy(books, b => b.read.slice(0, 4))].sort(([a], [b]) => b.localeCompare(a));
-    shelf.innerHTML = years.map(([year, list]) => shelfRow(year, list)).join('');
+    const latest = books.reduce((a, b) => (b.read >= a.read ? b : a));
+    shelf.innerHTML = years.map(([year, list]) => shelfRow(year, list, latest)).join('');
 
     initBookCard(shelf, byId);
 }
@@ -99,6 +111,7 @@ function initBookCard(shelf, byId) {
         active = el;
         el.classList.add('active');
         const book = byId.get(el.dataset.id);
+        const note = data.reviewNotes[book.id];
         card.innerHTML = `
             ${book.cover ? `<img src="${book.cover}" alt="" />` : ''}
             <div class="book-card-text">
@@ -106,6 +119,7 @@ function initBookCard(shelf, byId) {
                 <div class="book-card-meta">${esc(book.author)}</div>
                 <div class="book-card-stars">${stars(book.rating)}</div>
                 <div class="book-card-meta">finished ${formatDate(book.read)}</div>
+                ${note ? `<div class="book-card-note">“${esc(note)}”</div>` : ''}
             </div>`;
         card.hidden = false;
 

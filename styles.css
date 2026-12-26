@@ -1893,3 +1893,167 @@ a.stamp:focus-visible {
     font-style: italic;
     line-height: 1.6;
 }
+
+/* ==========================================================================
+   Visitor passport (see stamps.js): a corner badge, its panel, and the postcard.
+   Same colours in both themes, like the other paper things
+   ========================================================================== */
+.visitor-passport,
+.visitor-panel,
+.visitor-note {
+    --edge: 16px;
+    position: fixed;
+    right: calc(var(--edge) + env(safe-area-inset-right));
+    z-index: 900;   /* under the lightbox and dialogs */
+}
+
+.visitor-passport {
+    bottom: calc(var(--edge) + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 10px;
+    background: #7a1f3d;
+    color: #f7e9d7;
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+}
+
+.visitor-passport:focus-visible,
+.stamp-missing:focus-visible {
+    outline: 2px solid var(--accent-pink);
+    outline-offset: 2px;
+}
+
+.visitor-passport.thunk {
+    animation: thunk 0.45s ease;
+}
+
+@keyframes thunk {
+    35% {
+        transform: scale(1.15) rotate(-4deg);
+    }
+}
+
+.visitor-panel {
+    --stamp: min(88px, calc((100vw - 96px) / 3));
+    bottom: calc(var(--edge) + 56px + env(safe-area-inset-bottom));
+    width: min(340px, calc(100vw - 32px));
+    padding: 18px;
+    border-radius: 12px;
+    background: #3b1626;
+    color: #f7e9d7;
+    font-family: var(--font-primary);
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+}
+
+.visitor-panel-title {
+    margin-bottom: 14px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.visitor-stamps {
+    display: grid;
+    grid-template-columns: repeat(3, var(--stamp));
+    justify-content: space-between;
+    row-gap: 14px;
+}
+
+/* The inks are for paper, so on the plum each stamp brings its own */
+.visitor-panel .stamp {
+    font-size: min(13px, calc(var(--stamp) * 1.6 / var(--len)));
+    background: rgba(255, 255, 255, 0.93);
+    opacity: 1;
+}
+
+.stamp-missing {
+    width: var(--stamp);
+    height: var(--stamp);
+    border: 2px dashed rgba(247, 233, 215, 0.45);
+    border-radius: 50%;
+    background: none;
+    color: rgba(247, 233, 215, 0.7);
+    font: 600 16px var(--font-primary);
+    cursor: pointer;
+}
+
+/* Two lines tall, so a longer hint doesn't move the stamps out from under the pointer */
+.visitor-hint {
+    min-height: 2.8em;
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #f1d3c2;
+}
+
+.visitor-note {
+    bottom: calc(var(--edge) + 56px + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 32px);
+    padding: 2px 12px;
+    border-radius: 6px;
+    background: #fbf7ee;
+    color: #7a1f3d;
+    font-family: var(--font-hand);
+    font-size: 24px;
+    line-height: 1.25;
+    box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.35);
+    transform: rotate(-3deg);
+    transform-origin: right;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-fast);
+}
+
+.visitor-note.showing {
+    opacity: 1;
+}
+
+.postcard {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4cqw;
+    width: 80cqw;
+    min-height: 50cqw;
+    margin: 0 auto;
+    padding: 6cqw;
+    border-radius: 1cqw;
+    background: #fbf7ee;
+    color: #3a2f25;
+    font-family: var(--font-hand);
+    font-size: max(20px, 5.4cqw);
+    line-height: 1.25;
+    text-align: left;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.sheet-inline .postcard {
+    width: 100%;
+}
+
+.postcard .contact-link {
+    color: #3a2f25;
+}
+
+.postcard .contact-link svg {
+    width: max(20px, 3.6cqw);
+    height: max(20px, 3.6cqw);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .visitor-passport.thunk {
+        animation: none;
+    }
+
+    .visitor-note {
+        transition: none;
+    }
+}

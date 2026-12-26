@@ -435,6 +435,27 @@ export default {
     blurb: "as a galaxy of stars",
   },
 
+  // Visitor passport: earned by poking around the home page (js/stamps.js); `hint` shows on a missing stamp
+  visitorStamps: [
+    { id: "wanderer", label: "Wanderer", hint: "Visit a few of the places I've been lately." },
+    { id: "type2", label: "Type 2", hint: "Watch me be brave (or stupid)." },
+    { id: "globetrotter", label: "Globetrotter", hint: "Count my countries." },
+    { id: "curtain", label: "Curtain call", hint: "What shows have I seen?" },
+    { id: "wordsmith", label: "Wordsmith", hint: "Learn a new word today!" },
+    { id: "bookworm", label: "Bookworm", hint: "Have you read any of the same books as me?" },
+  ],
+  // Words the passport panel shows; {label} is the stamp just earned
+  passportCopy: {
+    title: "Your passport",
+    pickHint: "Hover or tap a dotted outline for a hint.",
+    earned: "+ {label}",
+    allFound: "You found them all. Check the photo pile.",
+  },
+  // Opens on the pile once every stamp is earned; the contact icons follow the text
+  postcard: {
+    text: "If you've made it this far, please message me your favourite book or one thing you're looking forward to this year :)",
+  },
+
   // Navigation. A link is active on its own path and anything below it, plus any `activeOn` paths.
   // Links starting with http(s) open in a new tab.
   navLinks: [

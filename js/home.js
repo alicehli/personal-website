@@ -4,7 +4,7 @@
 
 import data from './data.js';
 import { icon } from './icons.js';
-import { $, linkAttrs, SWIPE_PX } from './dom.js';
+import { $, contactLink, narrow, reducedMotion, SWIPE_PX } from './dom.js';
 import { sheets, bindSheet } from './sheets.js';
 
 const CYCLE_OUT_MS = 220;   // how long the old word takes to slide out
@@ -12,20 +12,18 @@ const CYCLE_EVERY_MS = 2800;   // auto-rotation; a click moves on now and restar
 const SHEET_LEAVE_DELAY_MS = 150;   // so crossing a phrase on the way to an open sheet doesn't put it away
 const FIRST_PHOTO_DELAY_MS = 1000;   // matches the hero text fading in
 
-// Matches the CSS breakpoint where the photo pile turns into the deck
-const narrow = matchMedia('(max-width: 900px)');
-
 // Photos on the pile cover roughly the same area whatever their shape: a photo's
 // width is sqrt(aspect ratio) times a square's, kept within these bounds so very
 // tall or wide photos still fit the pile
 const PILE_MIN_SCALE = 0.72;
 const PILE_MAX_SCALE = 1.35;
 
+// Returns `dropSheet` (see renderHeroNotes), or nothing off the home page
 export function renderHome() {
     if (!$('.hero')) return;
     renderHero();
     renderIntro();
-    renderHeroNotes();
+    return renderHeroNotes();
 }
 
 // Swaps each {key} for the phrase that opens that sheet. A button, where photo
@@ -35,11 +33,6 @@ const sheetTrigger = key =>
 const withSheets = text => text.replace(/\{(\w+)\}/g, (_, key) => sheetTrigger(key));
 
 const accent = (text, color) => `<span class="accent-${color}">${text}</span>`;
-
-const contactLink = link => {
-    const href = link.email ? `mailto:${link.email}` : link.href;
-    return `<a ${linkAttrs(href)} class="contact-link" title="${link.email || link.label}">${icon(link.icon)}</a>`;
-};
 
 function renderHero() {
     const { hero } = data;
@@ -165,7 +158,7 @@ function renderHeroNotes() {
     const shots = [];
     const trigger = (text, shot) => {
         shots.push(shot);
-        return `<span class="note-trigger" tabindex="0" data-shot="${shots.length - 1}">${text}</span>`;
+        return `<span class="note-trigger" tabindex="0" data-shot="${shots.length - 1}" data-group="${shot.group}"${shot.video ? ' data-video' : ''}>${text}</span>`;
     };
     const placeLine = p =>
         `${p.before}${trigger(p.link, { photo: p.photo, alt: p.place, caption: p.caption, group: 'travel' })}${p.after}`;
@@ -191,6 +184,7 @@ function renderHeroNotes() {
     // Narrow screens: a deck under each list's intro instead
     const decks = ['travel', 'fun'].map(group => renderDeck(
         notes,
+        group,
         shots.map((shot, i) => [i, shot]).filter(([, shot]) => shot.group === group),
         $(`.${group}-intro`, notes),
     ));
@@ -270,6 +264,28 @@ function renderHeroNotes() {
         el.setAttribute('aria-expanded', open);
     }
 
+    // Opens a sheet that has no phrase in the text; `scroll` also brings it into
+    // view, and `focus` moves keyboard focus to its first link
+    function dropSheet(key, { scroll = false, focus = false } = {}) {
+        let shown = pile;   // what to scroll to
+        if (narrow.matches) {
+            if (!inlineSheets.has(key)) {
+                const sheet = buildSheet(key, 'sheet-inline');
+                inlineSheets.set(key, sheet);
+                notes.after(sheet);
+            }
+            shown = inlineSheets.get(key);
+        } else {
+            deactivate();   // so the phrase still under the pointer can bring its own sheet back
+            if (openSheet !== key) putSheetAway();
+            addSheet(key);
+        }
+        if (scroll) shown.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+        // Two frames, because a sheet coming back from .away can't take focus until its transition is under way
+        if (focus) requestAnimationFrame(() => requestAnimationFrame(() =>
+            $('a', narrow.matches ? shown : cards.get(key)).focus({ preventScroll: true })));
+    }
+
     function activate(el, { hover = false } = {}) {
         // Narrow screens use the deck, which follows taps instead (a scroll
         // on a touch screen can count as hovering whatever is under the finger)
@@ -337,6 +353,8 @@ function renderHeroNotes() {
     addEventListener('load', () => {
         shots.forEach(shot => { if (shot.photo) new Image().src = shot.photo; });
     }, { once: true });
+
+    return dropSheet;
 }
 
 /**
@@ -372,9 +390,10 @@ function sizeForDeck(media) {
 }
 
 // `entries` are [shot index, shot] pairs; the deck works in positions within them
-function renderDeck(notes, entries, anchor) {
+function renderDeck(notes, group, entries, anchor) {
     const deck = document.createElement('div');
     deck.className = 'photo-deck';
+    deck.dataset.group = group;
     deck.innerHTML = `
         <div class="deck-stack">
             ${entries.map(([, shot], k) => `

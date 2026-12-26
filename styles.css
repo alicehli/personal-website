@@ -694,6 +694,55 @@ a.stamp:focus-visible {
     color: #2b3a67;
 }
 
+/* A handful of word slips, loosely in two columns */
+.word-scatter {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    place-items: center;
+    gap: 3cqw;
+}
+
+.pile-sheet .word-scatter {
+    grid-auto-rows: 1fr;
+    height: 88cqw;
+}
+
+.word-scatter .word-slip-page {
+    max-width: 40cqw;
+    padding: 1em 1.3em 1.1em;
+    font-size: max(12px, 2.6cqw);
+    text-align: left;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--tilt));
+    animation: stampInk 0.35s ease-out var(--delay) backwards;
+}
+
+.word-scatter .word-slip-lang {
+    font-size: 0.8em;
+}
+
+.word-scatter .word-slip-text {
+    font-size: 1.1em;
+}
+
+.word-scatter .word-slip-word {
+    display: block;
+    font-size: 1.45em;
+    line-height: 1.2;
+}
+
+/* The word is on its own line here, so nothing to separate */
+.word-scatter .word-slip-dot {
+    display: none;
+}
+
+.sheet-inline .word-scatter {
+    padding: 2cqw 0;
+}
+
+.sheet-inline .word-scatter .word-slip-page {
+    max-width: 45cqw;
+}
+
 /* Narrow screens: the pile as a deck, one photo at a time (see renderDeck) */
 .photo-deck {
     display: none;
@@ -819,6 +868,7 @@ a.stamp:focus-visible {
     .pile-polaroid.dropping img,
     .pile-polaroid.dropping video,
     .pile-sheet.dropping,
+    .word-scatter .word-slip-page,
     .stamp {
         animation: none;
     }
@@ -904,6 +954,10 @@ a.stamp:focus-visible {
 
 /* The word slip: a torn-off bit of paper that tears to another word on click */
 .hero-extras {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.25rem;
     opacity: 0;
     animation: fadeInUp 1s ease 1.1s forwards;
 }
@@ -925,6 +979,15 @@ a.stamp:focus-visible {
 .word-slip:focus-visible {
     outline: 2px solid var(--accent-green);
     outline-offset: 3px;
+}
+
+.word-note {
+    margin-top: 1rem;
+    font-family: var(--font-hand);
+    font-size: 1.35rem;
+    line-height: 1.1;
+    color: var(--accent-pink);
+    transform: rotate(-2deg);
 }
 
 .word-slip-page {
@@ -1394,6 +1457,14 @@ a.stamp:focus-visible {
 
     .hero-notes {
         text-align: left;
+    }
+
+    .hero-extras {
+        justify-content: center;
+    }
+
+    .word-note {
+        margin-top: 0.5rem;
     }
 
     

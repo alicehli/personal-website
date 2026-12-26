@@ -6,6 +6,7 @@ import data from './data.js';
 import { icon } from './icons.js';
 import { $, contactLink, narrow, SWIPE_PX } from './dom.js';
 import { sheets, bindSheet } from './sheets.js';
+import { nextWord } from './words.js';
 
 const CYCLE_OUT_MS = 220;   // how long the old word takes to slide out
 const CYCLE_EVERY_MS = 2800;   // auto-rotation; a click moves on now and restarts the count
@@ -288,9 +289,12 @@ function renderHeroNotes() {
 
     // On the whole hero, because the playbills trigger is in the description
     const hero = $('.hero-content');
+    let openedByTap = null;   // a tap hovers the phrase before clicking it
     hero.addEventListener('pointerover', e => {
         const el = e.target.closest('.note-trigger');
-        if (el) activate(el, { hover: true });
+        if (!el) return;
+        if (e.pointerType !== 'mouse' && el.dataset.sheet !== openSheet) openedByTap = el;
+        activate(el, { hover: true });
     });
     hero.addEventListener('pointerout', e => {
         if (e.pointerType === 'mouse' && e.target.closest('.note-trigger')) deactivate();
@@ -304,7 +308,11 @@ function renderHeroNotes() {
         const el = e.target.closest('.note-trigger');
         if (!el) return;
         if (!narrow.matches) {
+            // With the slip already showing, clicking its phrase tears to another word, like clicking the slip
+            const slipShowing = el.dataset.sheet === 'words' && openSheet === 'words' && el !== openedByTap;
+            openedByTap = null;
             activate(el);
+            if (slipShowing && e.detail > 0) nextWord($('.word-slip', cards.get('words')));
             // Enter steps into the sheet: tabbing there would cross the photo phrases and put it away
             if (el.dataset.sheet && e.detail === 0) $('a, button', cards.get(el.dataset.sheet)).focus();
         }

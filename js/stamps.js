@@ -19,8 +19,17 @@ const POSTAGE_EVERY_MS = 110;
 const STAMP_BY_SHEET = { passport: 'globetrotter', playbills: 'curtain', words: 'wordsmith' };
 const TRAVEL_PHRASES = '.note-trigger[data-group="travel"]';
 
+// A hard refresh downloads the page again; a normal one gets a 304, which is smaller
+// than the page it stands for. Browsers have no direct way to tell the two apart
+function isHardRefresh() {
+    const [visit] = performance.getEntriesByType('navigation');
+    return visit?.type === 'reload' && visit.transferSize > visit.encodedBodySize;
+}
+
+// A hard refresh starts the passport over
 function loadEarned() {
     try {
+        if (isHardRefresh()) localStorage.removeItem(STORAGE_KEY);
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? [];
         return new Set(data.visitorStamps.map(s => s.id).filter(id => saved.includes(id)));
     } catch {

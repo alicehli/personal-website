@@ -4,8 +4,9 @@
 
 import data from './data.js';
 import { icon } from './icons.js';
-import { $, esc, linkAttrs, SWIPE_PX } from './dom.js';
+import { $, linkAttrs, SWIPE_PX } from './dom.js';
 import { sheets, bindSheet } from './sheets.js';
+import { shuffled, wordMarkup } from './words.js';
 
 const CYCLE_OUT_MS = 220;   // how long the old word takes to slide out
 const CYCLE_EVERY_MS = 2800;   // auto-rotation; a click moves on now and restarts the count
@@ -146,8 +147,8 @@ function sizeByArea(card, media) {
  * Travel and type 2 fun lists, with a photo pile in the hero's right-hand column.
  * Hovering (or focusing, or tapping) an underlined phrase drops its polaroid on
  * top of the pile, where it develops; one already on the pile comes back to the top.
- * The passport and playbills are sheets on the same pile (see sheets.js), but they
- * nearly cover it, so one steps aside as soon as anything else is asked for.
+ * The passport, playbills and word slips are sheets on the same pile (see sheets.js),
+ * but they nearly cover it, so one steps aside as soon as anything else is asked for.
  */
 const PILE_TILT = [
     { r: -4, x: -10, y: 6 },
@@ -248,6 +249,8 @@ function renderHeroNotes() {
             card = buildSheet(key, 'pile-sheet dropping');
             cards.set(key, card);
             pile.appendChild(card);
+        } else if (key === 'words') {
+            card.innerHTML = sheets.words();   // a new handful each time
         }
         card.classList.remove('away');
         card.style.zIndex = ++top;
@@ -313,7 +316,7 @@ function renderHeroNotes() {
         if (!narrow.matches) {
             activate(el);
             // Enter steps into the sheet: tabbing there would cross the photo phrases and put it away
-            if (el.dataset.sheet && e.detail === 0) $('a, button', cards.get(el.dataset.sheet)).focus();
+            if (el.dataset.sheet && e.detail === 0) $('a, button', cards.get(el.dataset.sheet))?.focus();
         }
         else if (el.dataset.sheet) toggleInlineSheet(el);
         else decks.forEach(deck => deck.showShot(+el.dataset.shot));
@@ -451,34 +454,17 @@ function renderDeck(notes, entries, anchor) {
  * A slip of paper with a word on it. It opens on the word of the day, the same for
  * everyone, and each click tears to another until all of them have been shown.
  */
-const LANGUAGES = { en: 'English', fr: 'français' };
-
-async function renderWord() {
-    let words;
-    try {
-        const res = await fetch('/data/words.json');
-        if (!res.ok) throw new Error(`words.json: ${res.status}`);
-        words = await res.json();
-    } catch {
-        return;   // the page is fine without it
-    }
-
+function renderWord() {
     // Counts the visitor's own calendar days, so the word changes at their midnight
     const now = new Date();
     const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
-    const [today] = words.splice(day % words.length, 1);
-    for (let i = words.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [words[i], words[j]] = [words[j], words[i]];
-    }
-    const deck = [today, ...words];
+    const today = data.words[day % data.words.length];
+    const deck = [today, ...shuffled(data.words.filter(w => w !== today))];
+    const notes = data.hero.wordNote;
 
-    const page = ({ word, gloss, lang }) => `
-        <span class="word-slip-lang">${LANGUAGES[lang]}</span>
-        <span class="word-slip-text"><span class="word-slip-word" lang="${lang}">${esc(word)}</span> · ${esc(gloss)}</span>`;
-
-    $('.hero-extras').innerHTML =
-        `<button type="button" class="word-slip" title="Click for another"><span class="word-slip-page" aria-live="polite">${page(today)}</span></button>`;
+    $('.hero-extras').innerHTML = `
+        <button type="button" class="word-slip" title="Click for another"><span class="word-slip-page" aria-live="polite">${wordMarkup(today)}</span></button>
+        <span class="word-note">${notes.today}</span>`;
     const slip = $('.word-slip');
     const current = $('.word-slip-page', slip);
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -495,6 +481,7 @@ async function renderWord() {
             slip.appendChild(torn);
         }
         index = (index + 1) % deck.length;
-        current.innerHTML = page(deck[index]);
+        current.innerHTML = wordMarkup(deck[index]);
+        $('.word-note').textContent = index ? notes.more : notes.today;
     });
 }

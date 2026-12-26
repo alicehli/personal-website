@@ -183,7 +183,7 @@ export default {
 
   // Playbills. `cover` is a file in images/playbills; without one the title is drawn
   shows: [
-    { title: "Les Misérables", seen: 2, kind: "musical", cover: "les-miserables.jpg" },
+    { title: "Les Misérables", seen: 3, kind: "musical", cover: "les-miserables.jpg" },
     { title: "Wicked", seen: 3, kind: "musical", cover: "wicked.jpg" },
     { title: "Phantom of the Opera", seen: 2, kind: "musical", cover: "phantom-of-the-opera.jpg" },
     { title: "Hamilton", seen: 1, kind: "musical", cover: "hamilton.jpg" },
@@ -216,7 +216,7 @@ export default {
     { title: "Six", seen: 1, kind: "musical", cover: "six.jpg" },
     { title: "Swept Away", seen: 1, kind: "musical", cover: "swept-away.jpg" },
     { title: "Sunset Boulevard", seen: 2, kind: "musical", cover: "sunset-boulevard.jpg" },
-    { title: "Maybe Happy Ending", seen: 1, kind: "musical", cover: "maybe-happy-ending.jpg" },
+    { title: "Maybe Happy Ending", seen: 2, kind: "musical", cover: "maybe-happy-ending.jpg" },
     { title: "Redwood", seen: 1, kind: "musical", cover: "redwood.jpg" },
     { title: "The Last Five Years", seen: 1, kind: "musical", cover: "the-last-five-years.jpg" },
     { title: "Cabaret", seen: 1, kind: "musical", cover: "cabaret.jpg" },
@@ -226,6 +226,15 @@ export default {
     { title: "Boop!", seen: 1, kind: "musical", cover: "boop.jpg" },
     { title: "Hell's Kitchen", seen: 1, kind: "musical", cover: "hells-kitchen.jpg" },
     { title: "Death Becomes Her", seen: 1, kind: "musical", cover: "death-becomes-her.jpg" },
+    { title: "Masquerade", seen: 1, kind: "musical" },
+    { title: "The Queen of Versailles", seen: 1, kind: "musical", cover: "the-queen-of-versailles.jpg" },
+    { title: "Chess", seen: 1, kind: "musical", cover: "chess.jpg" },
+    { title: "Cats: The Jellicle Ball", seen: 1, kind: "musical", cover: "cats.jpg" },
+    { title: "Two Strangers (Carry a Cake Across New York)", seen: 1, kind: "musical", cover: "two-strangers.jpg" },
+    { title: "The 25th Annual Putnam County Spelling Bee", seen: 1, kind: "musical", cover: "spelling-bee.jpg" },
+    { title: "The Lost Boys", seen: 1, kind: "musical", cover: "the-lost-boys.jpg" },
+    { title: "The Outsiders", seen: 1, kind: "musical", cover: "the-outsiders.jpg" },
+    { title: "It's a Wonderful Life", seen: 1, kind: "musical" },
     { title: "The Ferryman", seen: 1, kind: "play", cover: "the-ferryman.jpg" },
     { title: "The Mousetrap", seen: 1, kind: "play" },
     { title: "I Need That", seen: 1, kind: "play" },

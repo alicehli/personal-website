@@ -555,9 +555,9 @@ a.stamp:focus-visible {
 }
 
 .playbills {
-    --cover: 8.5cqw;
+    --cover: 7.4cqw;
     --gap: 1cqw;
-    --cols: 9;
+    --cols: 10;
     --small: 2.1cqw;
     padding: 2.2cqw;
     border-radius: 1cqw;
@@ -607,9 +607,9 @@ a.stamp:focus-visible {
     row-gap: var(--gap);
 }
 
-/* Six rows whatever the filter, so the centred sheet doesn't shrink away from the pointer */
+/* Seven rows (room for 70 shows) whatever the filter, so the centred sheet doesn't shrink away from the pointer */
 .pile-sheet .playbill-grid {
-    height: calc(6 * 1.4 * var(--cover) + 5 * var(--gap));
+    height: calc(7 * 1.4 * var(--cover) + 6 * var(--gap));
 }
 
 .sheet-inline .playbills {

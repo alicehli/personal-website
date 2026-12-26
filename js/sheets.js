@@ -16,7 +16,7 @@ function stamp({ name, trip, lived }, i) {
     const longestWord = Math.max(...name.split(' ').map(word => word.length));
     const style = `--ink: ${INKS[i % INKS.length]}; --shape: ${SHAPES[i % SHAPES.length]}; --tilt: ${tilt}deg; --len: ${longestWord}; --delay: ${i * STAMP_EVERY_MS}ms`;
     const marks = [
-        lived && `<span class="stamp-lived" role="img" aria-label="I've lived here" title="I've lived here">${icon('home', 12)}</span>`,
+        lived && `<span role="img" aria-label="I've lived here" title="I've lived here">${icon('home', 12)}</span>`,
         trip && `<span>${icon('camera', 12)}</span>`,
     ].filter(Boolean).join('');
     const inner = `${esc(name)}${marks && `<span class="stamp-marks">${marks}</span>`}`;

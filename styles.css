@@ -20,6 +20,7 @@
     /* Typography */
     --font-primary: 'Inter', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
+    --font-hand: 'Caveat', 'Bradley Hand', cursive;
     
     /* Spacing */
     --section-padding: 4rem 3rem;
@@ -396,7 +397,7 @@ nav {
     margin-top: 6px;
     line-height: 1.15;
     text-align: center;
-    font-family: 'Caveat', 'Bradley Hand', cursive;
+    font-family: var(--font-hand);
     font-size: 1.5rem;
     color: #2b3a67;
 }
@@ -677,7 +678,7 @@ a.stamp:focus-visible {
 
 .playbill-caption {
     margin-top: 1.2cqw;
-    font-family: 'Caveat', 'Bradley Hand', cursive;
+    font-family: var(--font-hand);
     font-size: calc(var(--small) * 1.75);
     line-height: 1.1;
     text-align: center;
@@ -813,7 +814,7 @@ a.stamp:focus-visible {
         animation: none;
     }
 
-    .stamp,
+    a.stamp,
     .playbill,
     .cycle-current {
         transition: none;
@@ -1193,8 +1194,7 @@ a.stamp:focus-visible {
     writing-mode: horizontal-tb;
     transform: none;
     border-radius: 2px;
-    display: flex;
-    align-items: center;
+    align-content: center;   /* not flex, which would lose the ellipsis on a long title */
 }
 
 .latest.noted .spine-face {
@@ -1220,7 +1220,7 @@ a.stamp:focus-visible {
     position: absolute;
     bottom: calc(100% + 12px);
     left: 4px;
-    font-family: 'Caveat', 'Bradley Hand', cursive;
+    font-family: var(--font-hand);
     font-size: 1.3rem;
     line-height: 1;
     white-space: nowrap;
@@ -1275,7 +1275,7 @@ a.stamp:focus-visible {
 
 .book-card-note {
     margin-top: 2px;
-    font-family: 'Caveat', 'Bradley Hand', cursive;
+    font-family: var(--font-hand);
     font-size: 1.25rem;
     line-height: 1.15;
     color: var(--accent-pink);

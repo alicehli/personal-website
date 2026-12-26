@@ -296,6 +296,14 @@ function renderHeroNotes() {
         else decks.forEach(deck => deck.showShot(+el.dataset.shot));
     });
 
+    // Only narrow screens expand a sheet in place; on wide ones it drops on the pile
+    narrow.addEventListener('change', () => {
+        hero.querySelectorAll('.sheet-trigger').forEach(el => {
+            if (narrow.matches) el.setAttribute('aria-expanded', inlineSheets.has(el.dataset.sheet));
+            else el.removeAttribute('aria-expanded');
+        });
+    });
+
     // Drop and develop the first place once the text has faded in, so the column
     // isn't empty (unless a hover has already put something there)
     setTimeout(() => {

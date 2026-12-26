@@ -87,7 +87,7 @@ export async function renderShelf() {
 
     const byId = new Map(books.map(b => [b.id, b]));
     const years = [...groupBy(books, b => b.read.slice(0, 4))].sort(([a], [b]) => b.localeCompare(a));
-    const latest = books.reduce((a, b) => (b.read >= a.read ? b : a));
+    const latest = books.at(-1);   // books.json runs oldest to newest
     shelf.innerHTML = years.map(([year, list]) => shelfRow(year, list, latest)).join('');
 
     initBookCard(shelf, byId);

@@ -111,7 +111,7 @@ export default {
           video: "images/backflip.mp4",
           caption: "Getting there eventually, I hope",
         },
-        { text: "been preparing for my third half marathon of 2026" },
+        { text: "started running in 2026 and recently finished my third half of the year!" },
         {
           text: "climbed Half Dome",
           photo: "images/halfdome.png",

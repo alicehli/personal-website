@@ -70,9 +70,9 @@ export default {
       playbills: "watching Broadway shows",
       words: "collecting words",
     },
-    // Handwritten beside the word slip: on the day's word, then on any after it
-    wordNote: {
-      today: "today's word, from my collection",
+    // Heads the word slip: on the day's word, then on any after it
+    wordLabel: {
+      today: "word of the day",
       more: "another from my collection",
     },
     // Travel list: each `link` opens a polaroid of `photo` on hover

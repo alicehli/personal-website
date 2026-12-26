@@ -1,12 +1,11 @@
 /**
- * Home page: hero with contact links, travel notes, photo pile and word slip.
+ * Home page: hero with contact links, travel notes and photo pile.
  */
 
 import data from './data.js';
 import { icon } from './icons.js';
 import { $, linkAttrs, SWIPE_PX } from './dom.js';
 import { sheets, bindSheet } from './sheets.js';
-import { shuffled, wordMarkup } from './words.js';
 
 const CYCLE_OUT_MS = 220;   // how long the old word takes to slide out
 const CYCLE_EVERY_MS = 2800;   // auto-rotation; a click moves on now and restarts the count
@@ -27,7 +26,6 @@ export function renderHome() {
     renderHero();
     renderIntro();
     renderHeroNotes();
-    renderWord();
 }
 
 // Swaps each {key} for the phrase that opens that sheet. A button, where photo
@@ -147,8 +145,8 @@ function sizeByArea(card, media) {
  * Travel and type 2 fun lists, with a photo pile in the hero's right-hand column.
  * Hovering (or focusing, or tapping) an underlined phrase drops its polaroid on
  * top of the pile, where it develops; one already on the pile comes back to the top.
- * The passport, playbills and word slips are sheets on the same pile (see sheets.js),
- * but they nearly cover it, so one steps aside as soon as anything else is asked for.
+ * The passport, playbills and word slip are sheets on the same pile (see sheets.js),
+ * which would clutter the photos, so one steps aside as soon as anything else is asked for.
  */
 const PILE_TILT = [
     { r: -4, x: -10, y: 6 },
@@ -249,8 +247,6 @@ function renderHeroNotes() {
             card = buildSheet(key, 'pile-sheet dropping');
             cards.set(key, card);
             pile.appendChild(card);
-        } else if (key === 'words') {
-            card.innerHTML = sheets.words();   // a new handful each time
         }
         card.classList.remove('away');
         card.style.zIndex = ++top;
@@ -316,7 +312,7 @@ function renderHeroNotes() {
         if (!narrow.matches) {
             activate(el);
             // Enter steps into the sheet: tabbing there would cross the photo phrases and put it away
-            if (el.dataset.sheet && e.detail === 0) $('a, button', cards.get(el.dataset.sheet))?.focus();
+            if (el.dataset.sheet && e.detail === 0) $('a, button', cards.get(el.dataset.sheet)).focus();
         }
         else if (el.dataset.sheet) toggleInlineSheet(el);
         else decks.forEach(deck => deck.showShot(+el.dataset.shot));
@@ -448,40 +444,4 @@ function renderDeck(notes, entries, anchor) {
             if (pos !== -1) show(pos, { scroll: true });
         },
     };
-}
-
-/**
- * A slip of paper with a word on it. It opens on the word of the day, the same for
- * everyone, and each click tears to another until all of them have been shown.
- */
-function renderWord() {
-    // Counts the visitor's own calendar days, so the word changes at their midnight
-    const now = new Date();
-    const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
-    const today = data.words[day % data.words.length];
-    const deck = [today, ...shuffled(data.words.filter(w => w !== today))];
-    const notes = data.hero.wordNote;
-
-    $('.hero-extras').innerHTML = `
-        <button type="button" class="word-slip" title="Click for another"><span class="word-slip-page" aria-live="polite">${wordMarkup(today)}</span></button>
-        <span class="word-note">${notes.today}</span>`;
-    const slip = $('.word-slip');
-    const current = $('.word-slip-page', slip);
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    let index = 0;
-
-    slip.addEventListener('click', () => {
-        if (!reducedMotion.matches) {
-            // The old page tears off over the new one
-            const torn = current.cloneNode(true);
-            torn.classList.add('torn');
-            torn.removeAttribute('aria-live');
-            torn.setAttribute('aria-hidden', 'true');
-            torn.addEventListener('animationend', () => torn.remove());
-            slip.appendChild(torn);
-        }
-        index = (index + 1) % deck.length;
-        current.innerHTML = wordMarkup(deck[index]);
-        $('.word-note').textContent = index ? notes.more : notes.today;
-    });
 }

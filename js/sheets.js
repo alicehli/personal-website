@@ -6,7 +6,7 @@
 import data from './data.js';
 import { icon } from './icons.js';
 import { $, esc } from './dom.js';
-import { shuffled, wordMarkup } from './words.js';
+import { wordSlip, nextWord } from './words.js';
 
 const INKS = ['#7a1f3d', '#1f5f8b', '#2f6b3a', '#9c4a1a', '#4a3a8c', '#b0306a'];
 const SHAPES = ['50%', '12%', '50% 50% 12% 12%', '3%'];
@@ -52,22 +52,10 @@ const playbills = () => `
         <p class="playbill-caption">${data.shows.length} shows and counting</p>
     </div>`;
 
-const HANDFUL = 6;
-const SLIP_EVERY_MS = 50;
-const between = (min, max) => (min + Math.random() * (max - min)).toFixed(1);
-let deck = [];
+export const sheets = { passport, playbills, words: wordSlip };
 
-// A new handful every time, with no word twice until the deck runs out
-function words() {
-    if (deck.length < HANDFUL) deck = shuffled(data.words);
-    const slips = deck.splice(0, HANDFUL).map((word, i) => `
-        <div class="word-slip-page" style="--tilt: ${between(-7, 7)}deg; --dx: ${between(-2.5, 2.5)}cqw; --dy: ${between(-3, 3)}cqw; --delay: ${i * SLIP_EVERY_MS}ms">${wordMarkup(word)}</div>`);
-    return `<div class="word-scatter">${slips.join('')}</div>`;
-}
-
-export const sheets = { passport, playbills, words };
-
-// Chips filter the covers; hovering or tapping a cover names it in the caption
+// Chips filter the covers; hovering or tapping a cover names it in the caption.
+// Clicking the word slip tears to another word
 export function bindSheet(sheet) {
     const nameCover = e => {
         const cover = e.target.closest('.playbill');
@@ -76,6 +64,8 @@ export function bindSheet(sheet) {
     sheet.addEventListener('pointerover', nameCover);
     sheet.addEventListener('click', e => {
         nameCover(e);
+        const slip = e.target.closest('.word-slip');
+        if (slip) nextWord(slip);
         const chip = e.target.closest('.playbill-chip');
         if (!chip) return;
         const { kind } = chip.dataset;

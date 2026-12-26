@@ -17,6 +17,11 @@ const groupBy = (list, key) => list.reduce((groups, item) => {
     return groups;
 }, new Map());
 
+const onSpine = handle => e => {
+    const el = e.target.closest('.spine');
+    if (el) handle(el);
+};
+
 function spine(book, latest) {
     const classes = ['spine'];
     if (book.rating === 5) classes.push('five-star');
@@ -28,7 +33,7 @@ function spine(book, latest) {
     }
     return `<button type="button" class="${classes.join(' ')}"
         data-id="${book.id}" aria-label="${esc(book.title)} by ${esc(book.author)}"
-        style="width: ${width}px; height: ${height}px; --cover-w: ${coverWidth(book)}px; --spine: ${book.color}; --ink: ${book.ink}">${bookObject(book)}</button>`;
+        style="width: ${width}px; height: ${height}px; --cover-w: ${coverWidth(book)}px">${bookObject(book)}</button>`;
 }
 
 function shelfRow(year, books, latest) {
@@ -69,10 +74,6 @@ export async function renderShelf() {
     const latest = books.at(-1);   // books.json runs oldest to newest
     shelf.innerHTML = years.map(([year, list]) => shelfRow(year, list, latest)).join('');
 
-    const onSpine = handle => e => {
-        const el = e.target.closest('.spine');
-        if (el) handle(el);
-    };
     shelf.addEventListener('pointerover', onSpine(loadCover));
     shelf.addEventListener('focusin', onSpine(loadCover));
     shelf.addEventListener('click', onSpine(el => openBook(byId.get(el.dataset.id), el)));
@@ -124,17 +125,13 @@ function initShelfNote(shelf) {
         else hide();
     }
 
-    shelf.addEventListener('pointerover', e => {
-        const el = e.target.closest('.spine');
-        if (el) show(el);
-    });
+    shelf.addEventListener('pointerover', onSpine(show));
     document.documentElement.addEventListener('pointerleave', hide);
     // Keyboard focus only: closing a dialog with the mouse refocuses its spine,
     // which shouldn't bring the note back
-    shelf.addEventListener('focusin', e => {
-        const el = e.target.closest('.spine');
-        if (el?.matches(':focus-visible')) show(el);
-    });
+    shelf.addEventListener('focusin', onSpine(el => {
+        if (el.matches(':focus-visible')) show(el);
+    }));
     shelf.addEventListener('focusout', hide);
     shelf.addEventListener('click', hide);
     addEventListener('blur', hide);

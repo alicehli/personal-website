@@ -3,11 +3,11 @@
  * dialog it opens into with the rating, finish date and my full review.
  */
 
-import { esc } from './dom.js';
+import { esc, showDialog } from './dom.js';
 
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DEFAULT_PAGES = 300;   // for books Goodreads has no page count for
-const DIALOG_SCALE = 1.4;    // how much bigger a book is in its dialog than on the shelf
+const DIALOG_SCALE = 1.4;
 
 const shortTitle = title => title.split(':')[0];
 const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0);
@@ -30,7 +30,7 @@ const stars = rating => {
 };
 
 // The cover waits in data-src so the shelf doesn't load every cover up front
-export const bookObject = book => `<span class="book-object"><span class="spine-face">${esc(shortTitle(book.title))}</span>`
+export const bookObject = book => `<span class="book-object" style="--spine: ${book.color}; --ink: ${book.ink}"><span class="spine-face">${esc(shortTitle(book.title))}</span>`
     + `<img class="book-cover" data-src="${book.cover}" alt="" /></span>`;
 
 export function loadCover(root) {
@@ -49,7 +49,7 @@ export function openBook(book, opener) {
         <div class="book-dialog-panel">
             <button type="button" class="book-dialog-close" aria-label="Close" autofocus>&times;</button>
             <div class="book-dialog-stage" style="width: ${spineWidth(book) * DIALOG_SCALE}px; height: ${spineHeight(book) * DIALOG_SCALE}px;
-                --cover-w: ${coverWidth(book) * DIALOG_SCALE}px; --spine: ${book.color}; --ink: ${book.ink}">${bookObject(book)}</div>
+                --cover-w: ${coverWidth(book) * DIALOG_SCALE}px">${bookObject(book)}</div>
             <div class="book-dialog-text">
                 <h3 class="book-dialog-title">${esc(book.title)}</h3>
                 <div>${esc(book.author)}</div>
@@ -69,16 +69,9 @@ export function openBook(book, opener) {
     dialog.addEventListener('click', e => {
         if (e.target === dialog && pressedBackdrop) dialog.close();
     });
-    dialog.addEventListener('close', () => {
-        dialog.remove();
-        document.body.style.overflow = '';
-        opener.focus({ preventScroll: true });
-    });
 
     const from = opener.getBoundingClientRect();
-    document.body.appendChild(dialog);
-    document.body.style.overflow = 'hidden';
-    dialog.showModal();
+    showDialog(dialog, opener);
 
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const stage = dialog.querySelector('.book-dialog-stage');

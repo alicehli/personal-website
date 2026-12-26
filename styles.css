@@ -1174,6 +1174,7 @@ a.stamp:focus-visible {
     cursor: pointer;
     outline: none;
     perspective: 1200px;
+    --turn: translate(-16px, -12px) rotateY(-65deg) rotateZ(-2deg);
 }
 
 /* A book: the spine faces out, and the cover hangs off its right edge, edge-on
@@ -1225,11 +1226,7 @@ a.stamp:focus-visible {
 }
 
 .spine:focus-visible .book-object {
-    transform: translate(-16px, -12px) rotateY(-65deg) rotateZ(-2deg);
-}
-
-.spine.latest:focus-visible .book-object {
-    transform: translateY(-10px);
+    transform: var(--turn);
 }
 
 /* Not on touch, where a tap would leave the book turned behind its dialog */
@@ -1239,11 +1236,7 @@ a.stamp:focus-visible {
     }
 
     .spine:hover .book-object {
-        transform: translate(-16px, -12px) rotateY(-65deg) rotateZ(-2deg);
-    }
-
-    .spine.latest:hover .book-object {
-        transform: translateY(-10px);
+        transform: var(--turn);
     }
 }
 
@@ -1277,6 +1270,7 @@ a.stamp:focus-visible {
 
 /* The latest book lies on its side, so its face isn't turned like the others */
 .spine.latest {
+    --turn: translateY(-10px);
     margin-left: 6px;
 }
 
@@ -1455,8 +1449,8 @@ a.stamp:focus-visible {
     color: var(--text-primary);
 }
 
-/* One column that scrolls as a whole */
-@media (max-width: 600px) {
+/* Short screens too (a phone on its side), where the book is taller than the dialog */
+@media (max-width: 600px), (max-height: 440px) {
     .book-dialog {
         overflow-y: auto;
     }
@@ -1465,13 +1459,26 @@ a.stamp:focus-visible {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    /* Spans both rows because sticky stops at the edge of its grid area */
+    .book-dialog-close {
+        position: sticky;
+        right: auto;
+        z-index: 2;
+        grid-area: 1 / 1 / span 2;
+        place-self: start end;
+        margin: -24px -18px 0 0;
+        background: var(--bg-primary);
+    }
+
     /* The cover opens to the right of the spine, so shift left to centre the pair */
     .book-dialog-stage {
+        grid-area: 1 / 1;
         margin: 0 auto;
         translate: calc(var(--cover-w) / -2) 0;
     }
 
     .book-dialog-text {
+        grid-area: 2 / 1;
         max-height: none;
         overflow: visible;
     }

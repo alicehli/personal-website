@@ -92,8 +92,7 @@ async function coverUrl(id, isbns) {
     return '';
 }
 
-// Goodreads reviews hold HTML; the shelf shows plain paragraphs. Only real tags are
-// stripped, since a review can contain a bare "<" ("<10 early employees").
+// Match only real tags: a review can contain a bare "<" ("<10 early employees")
 const plain = html => html
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/?blockquote[^>]*>/gi, '\n\n')

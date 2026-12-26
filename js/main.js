@@ -13,7 +13,8 @@ import { renderTrips, renderGallery } from './photography.js';
 
 initTheme();
 renderNav();
-initStamps(renderHome());
+renderHome();
+initStamps();
 renderShelf();
 renderReading();
 renderTrips();

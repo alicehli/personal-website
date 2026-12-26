@@ -4,10 +4,11 @@
  */
 
 import data from './data.js';
-import { $, esc, reducedMotion } from './dom.js';
+import { $, esc } from './dom.js';
 
 const LANGUAGES = { en: 'English', fr: 'français' };
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let deck = [];
 let index = 0;
 

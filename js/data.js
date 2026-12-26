@@ -449,9 +449,9 @@ export default {
     title: "Your passport",
     pickHint: "Hover or tap a dotted outline for a hint.",
     earned: "+ {label}",
-    allFound: "You found them all. Check the photo pile.",
+    allFound: "You found them all.",
   },
-  // Opens on the pile once every stamp is earned; the contact icons follow the text
+  // Opens over the page once every stamp is earned; the contact icons follow the text
   postcard: {
     text: "If you've made it this far, please message me your favourite book or one thing you're looking forward to this year :)",
   },

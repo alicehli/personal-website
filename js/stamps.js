@@ -6,7 +6,7 @@
 
 import data from './data.js';
 import { icon } from './icons.js';
-import { $, esc, narrow } from './dom.js';
+import { $, contactLink, esc, narrow, showDialog } from './dom.js';
 import { INKS, SHAPES } from './sheets.js';
 
 const STORAGE_KEY = 'visitor-stamps';
@@ -34,8 +34,28 @@ function stampSpot({ label }, i, isEarned) {
     return `<span class="stamp" style="--ink: ${INKS[i % INKS.length]}; --shape: ${SHAPES[i % SHAPES.length]}; --tilt: ${tilt}deg; --len: ${longestWord}; --delay: 0ms">${esc(label)}</span>`;
 }
 
-// `dropSheet` is what renderHome returns
-export function initStamps(dropSheet) {
+function openPostcard(opener) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'postcard';
+    dialog.setAttribute('aria-label', 'Postcard');
+    dialog.innerHTML = `
+        <div class="postcard-paper">
+            <button type="button" class="postcard-close" aria-label="Close" autofocus>&times;</button>
+            <p>${esc(data.postcard.text)}</p>
+            <div class="contact-links">${data.contactLinks.map(contactLink).join('')}</div>
+        </div>`;
+
+    $('.postcard-close', dialog).addEventListener('click', () => dialog.close());
+    // Selecting the text and letting go outside also ends in a click on the backdrop
+    let pressedBackdrop = false;
+    dialog.addEventListener('pointerdown', e => { pressedBackdrop = e.target === dialog; });
+    dialog.addEventListener('click', e => {
+        if (e.target === dialog && pressedBackdrop) dialog.close();
+    });
+    showDialog(dialog, opener);
+}
+
+export function initStamps() {
     if (!$('.hero')) return;
 
     const { visitorStamps, passportCopy } = data;
@@ -108,12 +128,15 @@ export function initStamps(dropSheet) {
         }
         setPanelOpen(false);
         showNote(passportCopy.allFound, { stay: true });
-        // It waits for the badge on narrow screens, where it would push the text down under the
-        // reader, and while the visitor is tabbing through a sheet it would hide
-        postcardTimer = setTimeout(() => {
-            const inSheet = document.activeElement?.closest('.pile-sheet');
-            if (!narrow.matches && !inSheet) dropSheet('postcard');
-        }, POSTCARD_DELAY_MS);
+        // Not over a book the visitor has opened meanwhile; the badge still opens it
+        postcardTimer = setTimeout(() => { if (!$('dialog[open]')) showPostcard(); }, POSTCARD_DELAY_MS);
+    }
+
+    function showPostcard() {
+        clearTimeout(postcardTimer);
+        note.classList.remove('showing');
+        const focused = document.activeElement;
+        openPostcard(focused === document.body ? badge : focused);
     }
 
     const travelSeen = new Set();
@@ -159,14 +182,9 @@ export function initStamps(dropSheet) {
         setPanelOpen(false);
     });
 
-    badge.addEventListener('click', e => {
-        if (!allEarned()) {
-            setPanelOpen(panel.hidden);
-            return;
-        }
-        clearTimeout(postcardTimer);
-        note.classList.remove('showing');
-        dropSheet('postcard', { scroll: true, focus: e.detail === 0 });   // 0 for Enter and Space
+    badge.addEventListener('click', () => {
+        if (allEarned()) showPostcard();
+        else setPanelOpen(panel.hidden);
     });
 
     const showHint = e => {

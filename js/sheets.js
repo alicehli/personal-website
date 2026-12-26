@@ -5,7 +5,7 @@
 
 import data from './data.js';
 import { icon } from './icons.js';
-import { $, contactLink, esc } from './dom.js';
+import { $, esc } from './dom.js';
 import { wordSlip, nextWord } from './words.js';
 
 export const INKS = ['#7a1f3d', '#1f5f8b', '#2f6b3a', '#9c4a1a', '#4a3a8c', '#b0306a'];
@@ -52,13 +52,7 @@ const playbills = () => `
         <p class="playbill-caption">${data.shows.length} shows and counting</p>
     </div>`;
 
-const postcard = () => `
-    <div class="postcard">
-        <p>${esc(data.postcard.text)}</p>
-        <div class="contact-links">${data.contactLinks.map(contactLink).join('')}</div>
-    </div>`;
-
-export const sheets = { passport, playbills, words: wordSlip, postcard };
+export const sheets = { passport, playbills, words: wordSlip };
 
 // Chips filter the covers; hovering or tapping a cover names it in the caption.
 // Clicking the word slip tears to another word

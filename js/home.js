@@ -4,7 +4,7 @@
 
 import data from './data.js';
 import { icon } from './icons.js';
-import { $, contactLink, narrow, reducedMotion, SWIPE_PX } from './dom.js';
+import { $, contactLink, narrow, SWIPE_PX } from './dom.js';
 import { sheets, bindSheet } from './sheets.js';
 
 const CYCLE_OUT_MS = 220;   // how long the old word takes to slide out
@@ -18,12 +18,11 @@ const FIRST_PHOTO_DELAY_MS = 1000;   // matches the hero text fading in
 const PILE_MIN_SCALE = 0.72;
 const PILE_MAX_SCALE = 1.35;
 
-// Returns `dropSheet` (see renderHeroNotes), or nothing off the home page
 export function renderHome() {
     if (!$('.hero')) return;
     renderHero();
     renderIntro();
-    return renderHeroNotes();
+    renderHeroNotes();
 }
 
 // Swaps each {key} for the phrase that opens that sheet. A button, where photo
@@ -264,28 +263,6 @@ function renderHeroNotes() {
         el.setAttribute('aria-expanded', open);
     }
 
-    // Opens a sheet that has no phrase in the text; `scroll` also brings it into
-    // view, and `focus` moves keyboard focus to its first link
-    function dropSheet(key, { scroll = false, focus = false } = {}) {
-        let shown = pile;   // what to scroll to
-        if (narrow.matches) {
-            if (!inlineSheets.has(key)) {
-                const sheet = buildSheet(key, 'sheet-inline');
-                inlineSheets.set(key, sheet);
-                notes.after(sheet);
-            }
-            shown = inlineSheets.get(key);
-        } else {
-            deactivate();   // so the phrase still under the pointer can bring its own sheet back
-            if (openSheet !== key) putSheetAway();
-            addSheet(key);
-        }
-        if (scroll) shown.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-        // Two frames, because a sheet coming back from .away can't take focus until its transition is under way
-        if (focus) requestAnimationFrame(() => requestAnimationFrame(() =>
-            $('a', narrow.matches ? shown : cards.get(key)).focus({ preventScroll: true })));
-    }
-
     function activate(el, { hover = false } = {}) {
         // Narrow screens use the deck, which follows taps instead (a scroll
         // on a touch screen can count as hovering whatever is under the finger)
@@ -353,8 +330,6 @@ function renderHeroNotes() {
     addEventListener('load', () => {
         shots.forEach(shot => { if (shot.photo) new Image().src = shot.photo; });
     }, { once: true });
-
-    return dropSheet;
 }
 
 /**

@@ -198,7 +198,7 @@ export default {
     { title: "The Book of Mormon", seen: 1, kind: "musical", cover: "the-book-of-mormon.jpg" },
     { title: "Chicago", seen: 1, kind: "musical", cover: "chicago.jpg" },
     { title: "Shucked", seen: 1, kind: "musical", cover: "shucked.jpg" },
-    { title: "The Great Gatsby", seen: 2, kind: "musical", cover: "the-great-gatsby.jpg" },
+    { title: "The Great Gatsby", seen: 3, kind: "musical", cover: "the-great-gatsby.jpg" },
     { title: "Hadestown", seen: 3, kind: "musical", cover: "hadestown.jpg" },
     { title: "Sweeney Todd", seen: 2, kind: "musical", cover: "sweeney-todd.jpg" },
     { title: "Kimberly Akimbo", seen: 1, kind: "musical", cover: "kimberly-akimbo.jpg" },

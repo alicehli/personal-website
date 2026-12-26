@@ -981,15 +981,20 @@ a.stamp:focus-visible {
     animation: fadeInUp 1s ease 1s forwards;
 }
 
+/* Smaller and softer than the text above, with room around it, so it sits apart */
 .hero-verse {
-    font-size: 1.05rem;
+    margin-top: 0.9rem;
+    font-size: 0.9rem;
     font-style: italic;
     text-align: left;   /* in line with the icons on phones, where the hero is centred */
-    color: var(--text-secondary);
+    color: color-mix(in srgb, var(--text-secondary), var(--text-muted));
 }
 
 .hero-verse-reference {
-    font-size: 0.9em;
+    margin-left: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-style: normal;
     white-space: nowrap;
 }
 

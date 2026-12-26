@@ -1,42 +1,26 @@
 /**
- * Bookshelf: one shelf per year, one spine per book. A spine takes its colour
+ * Bookshelf: one shelf per year, one 3D book per entry. A spine takes its colour
  * from the cover, its thickness from the page count, and five-star books get a
- * pink ribbon. Hovering a spine shows the cover, with a line from my review on the
- * ones marked ✎; clicking opens it on Goodreads. The latest book lies flat.
+ * pink ribbon. Hovering a book turns its cover out, with a handwritten line from my
+ * review above the ones marked ✎; clicking pulls it out into a dialog (book.js).
+ * The latest book lies flat, and lifts instead of turning.
  * Data comes from data/books.json, written by build-books.mjs.
  */
 
 import data from './data.js';
 import { $, esc } from './dom.js';
-
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const DEFAULT_PAGES = 300;   // for books Goodreads has no page count for
-
-const shortTitle = title => title.split(':')[0];
-const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0);
-
-const spineWidth = book => Math.round(Math.min(40, Math.max(15, 10 + (book.pages || DEFAULT_PAGES) / 22)));
-// Heights vary a little per book (the same on every visit) so the shelf looks hand-stacked
-const spineHeight = book => 140 + (hash(book.id) % 5) * 9 + Math.min(20, (book.pages || DEFAULT_PAGES) / 40);
-
-const formatDate = iso => {
-    const [y, m, d] = iso.split('-');
-    return `${MONTHS[m - 1]} ${+d}, ${y}`;
-};
-
-// Goodreads allows half stars (3.5); draw the half as a star filled to 50%
-const stars = rating => {
-    if (!rating) return '';
-    const full = Math.floor(rating), half = rating % 1 ? 1 : 0;
-    return `<span aria-label="${rating} out of 5">${'★'.repeat(full)}${half ? '<span class="book-card-star-half">★</span>' : ''}`
-        + `<span class="book-card-stars-empty">${'★'.repeat(5 - full - half)}</span></span>`;
-};
+import { MONTHS, bookObject, coverWidth, loadCover, openBook, spineHeight, spineWidth } from './book.js';
 
 const groupBy = (list, key) => list.reduce((groups, item) => {
     const k = key(item);
     (groups.get(k) || groups.set(k, []).get(k)).push(item);
     return groups;
 }, new Map());
+
+const onSpine = handle => e => {
+    const el = e.target.closest('.spine');
+    if (el) handle(el);
+};
 
 function spine(book, latest) {
     const classes = ['spine'];
@@ -47,9 +31,9 @@ function spine(book, latest) {
         classes.push('latest');
         [width, height] = [height, width];   // lying on its side
     }
-    return `<a class="${classes.join(' ')}" href="${book.url}" target="_blank" rel="noopener noreferrer"
+    return `<button type="button" class="${classes.join(' ')}"
         data-id="${book.id}" aria-label="${esc(book.title)} by ${esc(book.author)}"
-        style="width: ${width}px; height: ${height}px; --spine: ${book.color}; --ink: ${book.ink}"><span class="spine-face">${esc(shortTitle(book.title))}</span></a>`;
+        style="width: ${width}px; height: ${height}px; --cover-w: ${coverWidth(book)}px">${bookObject(book)}</button>`;
 }
 
 function shelfRow(year, books, latest) {
@@ -90,57 +74,50 @@ export async function renderShelf() {
     const latest = books.at(-1);   // books.json runs oldest to newest
     shelf.innerHTML = years.map(([year, list]) => shelfRow(year, list, latest)).join('');
 
-    initBookCard(shelf, byId);
+    shelf.addEventListener('pointerover', onSpine(loadCover));
+    shelf.addEventListener('focusin', onSpine(loadCover));
+    shelf.addEventListener('click', onSpine(el => openBook(byId.get(el.dataset.id), el)));
+    initShelfNote(shelf);
 }
 
 /**
- * Card with the cover, title, author, rating and date, shown above the hovered
- * or focused spine. Covers load only when their spine is hovered.
+ * The line from my review, handwritten above the hovered or focused book. It sits
+ * outside the shelf because .shelf-scroll would clip it.
  */
-function initBookCard(shelf, byId) {
-    const card = document.createElement('div');
-    card.className = 'book-card';
-    card.hidden = true;
-    document.body.appendChild(card);
+function initShelfNote(shelf) {
+    const note = document.createElement('div');
+    note.className = 'shelf-note';
+    note.hidden = true;
+    document.body.appendChild(note);
     let active = null;
     let frame = 0;
 
     function show(el) {
         if (active === el) return;
         hide();
+        const text = data.reviewNotes[el.dataset.id];
+        if (!text) return;
         active = el;
-        el.classList.add('active');
-        const book = byId.get(el.dataset.id);
-        const note = data.reviewNotes[book.id];
-        card.innerHTML = `
-            ${book.cover ? `<img src="${book.cover}" alt="" />` : ''}
-            <div class="book-card-text">
-                <div class="book-card-title">${esc(book.title)}</div>
-                <div class="book-card-meta">${esc(book.author)}</div>
-                <div class="book-card-stars">${stars(book.rating)}</div>
-                <div class="book-card-meta">finished ${formatDate(book.read)}</div>
-                ${note ? `<div class="book-card-note">“${esc(note)}”</div>` : ''}
-            </div>`;
-        card.hidden = false;
+        note.textContent = `“${text}”`;
+        note.hidden = false;
 
-        // Above the spine, kept inside the window; below it if there's no room
+        // Above the turned book, kept inside the window; below it if there's no room
         const r = el.getBoundingClientRect();
-        const { offsetWidth: w, offsetHeight: h } = card;
+        const { offsetWidth: w, offsetHeight: h } = note;
         const x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12);
-        const y = r.top - h - 12 >= 12 ? r.top - h - 12 : r.bottom + 12;
-        card.style.left = `${x}px`;
-        card.style.top = `${y}px`;
+        const y = r.top - h - 24 >= 12 ? r.top - h - 24 : r.bottom + 12;
+        note.style.left = `${x}px`;
+        note.style.top = `${y}px`;
         frame = requestAnimationFrame(watch);
     }
 
     function hide() {
         cancelAnimationFrame(frame);
-        active?.classList.remove('active');
         active = null;
-        card.hidden = true;
+        note.hidden = true;
     }
 
-    // While the card is up, check every frame that its spine is still hovered or
+    // While the note is up, check every frame that its spine is still hovered or
     // keyboard-focused. Pointer events alone can be missed (a fast flick, the
     // pointer leaving the window, the page moving under a still pointer).
     function watch() {
@@ -148,18 +125,15 @@ function initBookCard(shelf, byId) {
         else hide();
     }
 
-    shelf.addEventListener('pointerover', e => {
-        const el = e.target.closest('.spine');
-        if (el) show(el);
-    });
+    shelf.addEventListener('pointerover', onSpine(show));
     document.documentElement.addEventListener('pointerleave', hide);
-    // Keyboard focus only: a clicked spine keeps focus, and refocusing it when
-    // you come back from Goodreads shouldn't bring the card back
-    shelf.addEventListener('focusin', e => {
-        const el = e.target.closest('.spine');
-        if (el?.matches(':focus-visible')) show(el);
-    });
+    // Keyboard focus only: closing a dialog with the mouse refocuses its spine,
+    // which shouldn't bring the note back
+    shelf.addEventListener('focusin', onSpine(el => {
+        if (el.matches(':focus-visible')) show(el);
+    }));
     shelf.addEventListener('focusout', hide);
+    shelf.addEventListener('click', hide);
     addEventListener('blur', hide);
     addEventListener('scroll', hide, { passive: true });
     shelf.addEventListener('scroll', hide, { capture: true, passive: true });

@@ -3,10 +3,8 @@
  * backdrop click to close. `photos` is a list of { src, alt }.
  */
 
-import { SWIPE_PX } from './dom.js';
+import { showDialog, SWIPE_PX } from './dom.js';
 
-// `opener` gets focus back on close. It's passed in because Safari doesn't focus
-// a clicked button, so document.activeElement can't be relied on.
 export function openLightbox(photos, startIndex, opener) {
     let current;
 
@@ -58,14 +56,7 @@ export function openLightbox(photos, startIndex, opener) {
     dialog.addEventListener('click', e => {
         if (e.target === dialog && !swiped) dialog.close();
     });
-    dialog.addEventListener('close', () => {
-        dialog.remove();
-        document.body.style.overflow = '';
-        opener.focus({ preventScroll: true });
-    });
 
     show(startIndex);
-    document.body.appendChild(dialog);
-    document.body.style.overflow = 'hidden';
-    dialog.showModal();
+    showDialog(dialog, opener);
 }

@@ -92,6 +92,15 @@ async function coverUrl(id, isbns) {
     return '';
 }
 
+// Match only real tags: a review can contain a bare "<" ("<10 early employees")
+const plain = html => html
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/?blockquote[^>]*>/gi, '\n\n')
+    .replace(/<\/?[a-z][^>]*>/gi, '')
+    .replace(/[^\S\n]*\n[^\S\n]*/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
 const isbn = s => s.replace(/[="]/g, '');   // the export writes ISBNs as ="978..." 
 
 const [csv] = process.argv.slice(2);
@@ -144,6 +153,7 @@ for (const { book, isbn10 } of rows) {
         cover,
         ...(cover ? await spineColor(cover.slice(1)) : { color: '#8a8a8a', ink: '#fafafa' }),
         url: `https://www.goodreads.com/book/show/${book.id}`,
+        ...(book.review && { review: plain(book.review) }),
     });
 }
 books.sort((a, b) => a.read.localeCompare(b.read));

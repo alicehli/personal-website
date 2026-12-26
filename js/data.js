@@ -320,7 +320,8 @@ export default {
     { word: "allumette", gloss: "a match", lang: "fr" },
   ],
 
-  // Lines from my Goodreads reviews, by book id, shown on the shelf's hover card
+  // Lines from my Goodreads reviews, by book id, handwritten above a book when it
+  // turns on the shelf; the full review is in the book's dialog
   reviewNotes: {
     "27220736": "I never thought that a business book in an industry I harbor no particular interest or feeling towards would move me to tears.",
     "59149035": "a beautiful, heartfelt exploration of grief, healing, and the strength that lies within each of us.",

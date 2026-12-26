@@ -1113,10 +1113,10 @@ a.stamp:focus-visible {
     color: var(--text-primary);
 }
 
-/* Long years scroll sideways; the top padding leaves room for hovered spines to lift */
+/* Long years scroll sideways; the top padding leaves room for a turned book to lift */
 .shelf-scroll {
     overflow-x: auto;
-    padding-top: 16px;
+    padding-top: 32px;
 }
 
 .shelf {
@@ -1125,7 +1125,7 @@ a.stamp:focus-visible {
     gap: 12px;
     width: max-content;
     min-width: 100%;
-    padding: 0 6px;
+    padding: 0 48px 0 6px;   /* the right side leaves room for the last book's cover */
     border-bottom: 3px solid var(--text-primary);
     margin-bottom: 26px;
 }
@@ -1160,13 +1160,44 @@ a.stamp:focus-visible {
     color: var(--text-muted);
 }
 
-/* The link holds the book's place on the shelf and never moves, so the pointer
-   stays over it while the coloured face lifts up out of the way */
+/* The button holds the book's place on the shelf and never moves, so the pointer
+   stays over it while the book inside lifts and turns */
 .spine {
+    position: relative;
     display: block;
     flex: none;
-    text-decoration: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
     outline: none;
+    perspective: 1200px;
+    --turn: translate(-16px, -12px) rotateY(-65deg) rotateZ(-2deg);
+}
+
+/* A book: the spine faces out, and the cover hangs off its right edge, edge-on
+   until the book turns */
+.book-object {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    pointer-events: none;
+    transition: transform 380ms cubic-bezier(.2, .75, .25, 1);
+}
+
+.book-cover {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: var(--cover-w);
+    height: 100%;
+    object-fit: cover;
+    background: var(--spine);   /* reads as the book while the cover loads */
+    transform: rotateY(90deg);
+    transform-origin: left;
+    backface-visibility: hidden;
 }
 
 /* Text runs bottom to top, like a real spine */
@@ -1188,12 +1219,25 @@ a.stamp:focus-visible {
     line-height: 1;
     white-space: nowrap;
     text-overflow: ellipsis;
-    transition: translate var(--transition-fast);
 }
 
-.spine:focus-visible .spine-face,
-.spine.active .spine-face {
-    translate: 0 -10px;
+.spine:focus-visible {
+    z-index: 1;
+}
+
+.spine:focus-visible .book-object {
+    transform: var(--turn);
+}
+
+/* Not on touch, where a tap would leave the book turned behind its dialog */
+@media (hover: hover) {
+    .spine:hover {
+        z-index: 1;
+    }
+
+    .spine:hover .book-object {
+        transform: var(--turn);
+    }
 }
 
 /* Five-star books: a pink ribbon hanging from the top (the face is rotated, so "bottom") */
@@ -1226,8 +1270,12 @@ a.stamp:focus-visible {
 
 /* The latest book lies on its side, so its face isn't turned like the others */
 .spine.latest {
-    position: relative;
+    --turn: translateY(-10px);
     margin-left: 6px;
+}
+
+.latest .book-cover {
+    display: none;
 }
 
 .latest .spine-face {
@@ -1268,72 +1316,32 @@ a.stamp:focus-visible {
     color: var(--accent-pink);
 }
 
-.book-card {
+.shelf-note {
     position: fixed;
     z-index: 1000;
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    width: min(320px, calc(100vw - 24px));
-    padding: 12px;
+    max-width: min(320px, calc(100vw - 24px));
+    padding: 6px 12px;
     background: var(--bg-primary);
-    border: 1px solid var(--border);
     border-radius: var(--border-radius);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+    font-family: var(--font-hand);
+    font-size: 1.4rem;
+    line-height: 1.15;
+    color: var(--accent-pink);
     pointer-events: none;
 }
 
-/* display: flex above would otherwise override the hidden attribute */
-.book-card[hidden] {
-    display: none;
-}
-
-.book-card img {
-    width: 72px;
-    flex: none;
-    border-radius: 3px;
-}
-
-.book-card-text {
-    display: grid;
-    gap: 4px;
-    min-width: 0;
-}
-
-.book-card-title {
-    font-family: var(--font-primary);
-    font-weight: 600;
-    font-size: 0.9rem;
-    line-height: 1.3;
-    color: var(--text-primary);
-}
-
-.book-card-meta {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-muted);
-}
-
-.book-card-note {
-    margin-top: 2px;
-    font-family: var(--font-hand);
-    font-size: 1.25rem;
-    line-height: 1.15;
-    color: var(--accent-pink);
-}
-
-.book-card-stars {
-    font-size: 0.8rem;
+.book-stars {
+    font-size: 1.1rem;
     letter-spacing: 1px;
     color: var(--accent-pink);
 }
 
-.book-card-stars-empty {
+.book-stars-empty {
     opacity: 0.25;
 }
 
 /* left half in the accent colour, right half matching the faded empty stars */
-.book-card-star-half {
+.book-stars-half {
     background: linear-gradient(90deg,
         var(--accent-pink) 50%,
         color-mix(in srgb, var(--accent-pink) 25%, transparent) 50%);
@@ -1342,8 +1350,142 @@ a.stamp:focus-visible {
     color: transparent;
 }
 
+/* A book pulled off the shelf. The dialog doesn't clip, so the book can fly in
+   from its spine; a long review scrolls in its own column */
+.book-dialog {
+    --dialog-h: min(80vh, 640px);
+    position: fixed;
+    inset: 0;
+    width: min(760px, calc(100vw - 32px));
+    max-width: none;
+    max-height: var(--dialog-h);
+    margin: auto;
+    padding: 0;
+    overflow: visible;
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius-large);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.book-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.book-dialog-panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 24px;
+    padding: 32px;
+}
+
+.book-dialog-close {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    z-index: 1;
+    border: 0;
+    background: none;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.book-dialog-close:hover {
+    color: var(--text-primary);
+}
+
+.book-dialog-stage {
+    position: relative;
+    z-index: 1;   /* over the text while it flies in */
+    margin: 12px 0 0 24px;
+    perspective: 1200px;
+    transform-origin: 0 0;
+}
+
+.book-dialog-stage .book-object {
+    transform: rotateY(-68deg) rotateZ(-3deg);
+}
+
+.book-dialog-stage .spine-face {
+    font-size: 15px;
+}
+
+.book-dialog-text {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    max-height: calc(var(--dialog-h) - 66px);   /* the panel's padding and the border */
+    overflow-y: auto;
+    font-size: 0.95rem;
+}
+
+.book-dialog-title {
+    padding-right: 24px;   /* clear of the close button */
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+
+.book-dialog-meta {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.book-dialog-review {
+    display: grid;
+    gap: 12px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 2px solid var(--accent-pink);
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+.book-dialog-link {
+    justify-self: start;
+    color: var(--text-primary);
+}
+
+/* Short screens too (a phone on its side), where the book is taller than the dialog */
+@media (max-width: 600px), (max-height: 440px) {
+    .book-dialog {
+        overflow-y: auto;
+    }
+
+    .book-dialog-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Spans both rows because sticky stops at the edge of its grid area */
+    .book-dialog-close {
+        position: sticky;
+        right: auto;
+        z-index: 2;
+        grid-area: 1 / 1 / span 2;
+        place-self: start end;
+        margin: -24px -18px 0 0;
+        background: var(--bg-primary);
+    }
+
+    /* The cover opens to the right of the spine, so shift left to centre the pair */
+    .book-dialog-stage {
+        grid-area: 1 / 1;
+        margin: 0 auto;
+        translate: calc(var(--cover-w) / -2) 0;
+    }
+
+    .book-dialog-text {
+        grid-area: 2 / 1;
+        max-height: none;
+        overflow: visible;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .spine-face {
+    .book-object {
         transition: none;
     }
 }

@@ -44,6 +44,7 @@ const SCATTER = [
     { x: -34, y: 27, r: 6 },
     { x: 36, y: 25, r: -6 },
     { x: 3, y: -38, r: 3 },
+    { x: -4, y: 38, r: -4 },
 ];
 
 function scatteredPolaroids() {

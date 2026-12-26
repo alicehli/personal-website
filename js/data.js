@@ -97,7 +97,7 @@ export default {
           before: "watched sunrise from a ",
           link: "hot air balloon over Cappadocia",
           after: "",
-          photo: "images/1_balloon.jpg",
+          photo: "images/2025_turkey/DSC06397.JPG",
           place: "Cappadocia, Turkey",
           caption: "Cappadocia, 2025",
         },

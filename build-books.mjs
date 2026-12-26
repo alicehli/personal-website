@@ -156,3 +156,4 @@ const perYear = Object.entries(Object.groupBy(books, b => b.read.slice(0, 4)))
 console.log(`Wrote ${library.length} books to data/library.json.`);
 console.log(`Wrote ${books.length} books to data/books.json (${perYear}).`);
 if (undated) console.log(`Skipped ${undated} books with no "date read" on Goodreads.`);
+console.log("Next: commit and push these files, then press Sync in the book galaxy (npm run dev in ~/dev/bookgraph).");

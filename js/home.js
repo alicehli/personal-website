@@ -9,6 +9,7 @@ import { sheets, bindSheet } from './sheets.js';
 
 const CYCLE_OUT_MS = 220;   // how long the old word takes to slide out
 const CYCLE_EVERY_MS = 2800;   // auto-rotation; a click moves on now and restarts the count
+const SHEET_LEAVE_DELAY_MS = 150;   // so crossing a phrase on the way to an open sheet doesn't put it away
 const FIRST_PHOTO_DELAY_MS = 1000;   // matches the hero text fading in
 
 // Matches the CSS breakpoint where the photo pile turns into the deck
@@ -145,7 +146,8 @@ function sizeByArea(card, media) {
  * Travel and type 2 fun lists, with a photo pile in the hero's right-hand column.
  * Hovering (or focusing, or tapping) an underlined phrase drops its polaroid on
  * top of the pile, where it develops; one already on the pile comes back to the top.
- * The passport and playbills are sheets on the same pile (see sheets.js).
+ * The passport and playbills are sheets on the same pile (see sheets.js), but they
+ * nearly cover it, so one steps aside as soon as anything else is asked for.
  */
 const PILE_TILT = [
     { r: -4, x: -10, y: 6 },
@@ -231,6 +233,14 @@ function renderHeroNotes() {
         return sheet;
     }
 
+    let openSheet = null;   // key of the sheet on the pile, if one is showing
+    let pending;
+
+    function putSheetAway() {
+        if (openSheet) cards.get(openSheet).classList.add('away');
+        openSheet = null;
+    }
+
     // Unlike a photo, a sheet has nothing to wait for or size, so it drops straight away
     function addSheet(key) {
         let card = cards.get(key);
@@ -239,7 +249,9 @@ function renderHeroNotes() {
             cards.set(key, card);
             pile.appendChild(card);
         }
+        card.classList.remove('away');
         card.style.zIndex = ++top;
+        openSheet = key;
     }
 
     // Narrow screens have no pile, so the sheet opens under the trigger's paragraph
@@ -258,18 +270,25 @@ function renderHeroNotes() {
         el.setAttribute('aria-expanded', open);
     }
 
-    function activate(el) {
+    function activate(el, { hover = false } = {}) {
         // Narrow screens use the deck, which follows taps instead (a scroll
         // on a touch screen can count as hovering whatever is under the finger)
         if (narrow.matches || active === el) return;
         deactivate();
         active = el;
         el.classList.add('active');
-        if (el.dataset.sheet) addSheet(el.dataset.sheet);
-        else addToPile(+el.dataset.shot);
+        const { sheet, shot } = el.dataset;
+        const show = () => {
+            if (openSheet !== sheet) putSheetAway();
+            if (sheet) addSheet(sheet);
+            else addToPile(+shot);
+        };
+        if (hover && openSheet && openSheet !== sheet) pending = setTimeout(show, SHEET_LEAVE_DELAY_MS);
+        else show();
     }
 
     function deactivate() {
+        clearTimeout(pending);
         active?.classList.remove('active');
         active = null;
     }
@@ -278,7 +297,7 @@ function renderHeroNotes() {
     const hero = $('.hero-content');
     hero.addEventListener('pointerover', e => {
         const el = e.target.closest('.note-trigger');
-        if (el) activate(el);
+        if (el) activate(el, { hover: true });
     });
     hero.addEventListener('pointerout', e => {
         if (e.pointerType === 'mouse' && e.target.closest('.note-trigger')) deactivate();
@@ -291,7 +310,11 @@ function renderHeroNotes() {
     hero.addEventListener('click', e => {
         const el = e.target.closest('.note-trigger');
         if (!el) return;
-        if (!narrow.matches) activate(el);
+        if (!narrow.matches) {
+            activate(el);
+            // Enter steps into the sheet: tabbing there would cross the photo phrases and put it away
+            if (el.dataset.sheet && e.detail === 0) $('a, button', cards.get(el.dataset.sheet)).focus();
+        }
         else if (el.dataset.sheet) toggleInlineSheet(el);
         else decks.forEach(deck => deck.showShot(+el.dataset.shot));
     });

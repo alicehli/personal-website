@@ -442,6 +442,15 @@ nav {
     left: 50%;
     width: 92cqw;
     transform: translate(-50%, -50%) rotate(var(--r));
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
+}
+
+/* Put away while something else is showing; hidden, so its links can't be reached */
+.pile-sheet.away {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(calc(-50% + 50px), calc(-50% - 30px)) rotate(calc(var(--r) + 8deg));
 }
 
 .pile-sheet.dropping {
@@ -815,6 +824,7 @@ a.stamp:focus-visible {
     }
 
     a.stamp,
+    .pile-sheet,
     .playbill,
     .cycle-current {
         transition: none;

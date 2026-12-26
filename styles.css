@@ -2016,59 +2016,228 @@ a.stamp:focus-visible {
     opacity: 1;
 }
 
-/* The dialog itself has no padding, so a click on it is a click outside the paper */
+/* The dialog fills the window, so a click that lands on it is a click outside the card */
 .postcard {
-    width: min(540px, calc(100vw - 32px));
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     max-width: none;
-    margin: auto;
-    padding: 0;
-    overflow: visible;
+    max-height: none;
+    padding: 56px 16px;
+    overflow: hidden auto;
     border: 0;
     background: none;
-    transform: rotate(-1deg);
-    animation: postcardDrop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.postcard[open] {
+    display: grid;
+    place-items: safe center;
+}
+
+.postcard::backdrop {
+    background: rgba(20, 12, 24, 0.86);
+}
+
+/* On its own dark disc, since a white polaroid can be behind it */
+.postcard .lightbox-close {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(20, 12, 24, 0.8);
+    font-size: 1.8rem;
+    opacity: 1;
+}
+
+/* The polaroids from the pile, loose around the card. --x and --y are from the window's middle */
+.postcard-scatter {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.scatter-polaroid {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(130px, 17vw, 270px);
+    padding: 10px 10px 4px;
+    background: #fdfdfb;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r));
+    animation: scatterIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) backwards;
+}
+
+.scatter-polaroid img {
+    display: block;
+    width: 100%;
+    max-height: 34vh;
+    object-fit: cover;
+}
+
+.scatter-polaroid .polaroid-caption {
+    font-size: clamp(1rem, 1.5vw, 1.4rem);
+}
+
+@keyframes scatterIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(0deg) scale(0.8);
+    }
+}
+
+/* Both sides share one grid cell, so the card is as tall as the taller one */
+.postcard-card {
+    position: relative;
+    display: grid;
+    width: min(720px, 100%);
+    min-height: min(480px, 100%);
+    transform-style: preserve-3d;
+    transform: perspective(1600px) rotate(-1.5deg);
+    transition: transform 0.7s cubic-bezier(0.4, 0.1, 0.2, 1);
+    animation: postcardDrop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s backwards;
+}
+
+.postcard-card.turned {
+    transform: perspective(1600px) rotate(1deg) rotateY(180deg);
 }
 
 @keyframes postcardDrop {
     from {
         opacity: 0;
-        transform: translate(40px, -30px) rotate(8deg);
+        transform: perspective(1600px) translate(40px, -30px) rotate(8deg);
     }
 }
 
-.postcard::backdrop {
-    background: rgba(0, 0, 0, 0.45);
+.postcard-front,
+.postcard-back {
+    grid-area: 1 / 1;
+    min-width: 0;
+    border-radius: 6px;
+    background: #fbf7ee;
+    font-family: var(--font-hand);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    backface-visibility: hidden;
 }
 
-.postcard-paper {
+.postcard-front {
     position: relative;
+    padding: 0;
+    border: 14px solid #fbf7ee;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Out of the flow, so the photo's own height doesn't stretch the card */
+.postcard-front img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+}
+
+.postcard-greeting {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 56px;
+    max-width: 11em;
+    font-size: clamp(32px, 6vw, 46px);
+    line-height: 1;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+
+.postcard-front .postcard-turn {
+    position: absolute;
+    right: 20px;
+    bottom: 14px;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+}
+
+.postcard-turn {
+    font-family: var(--font-hand);
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+.postcard-front:hover .postcard-turn,
+.postcard-back .postcard-turn:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.postcard-front:focus-visible,
+.postcard-back .postcard-turn:focus-visible {
+    outline: 2px solid var(--accent-pink);
+    outline-offset: 3px;
+}
+
+.postcard-back {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 36px 32px;
+    color: #3a2f25;
+    text-align: left;
+    outline: none;
+    transform: rotateY(180deg);
+}
+
+.postcard-note {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 32px;
-    min-height: min(320px, 60vw);
-    padding: 48px clamp(24px, 7vw, 44px) 32px;
-    border-radius: 6px;
-    background: #fbf7ee;
-    color: #3a2f25;
-    font-family: var(--font-hand);
-    font-size: clamp(25px, 6.5vw, 32px);
+    gap: 24px;
+    padding-right: 28px;
+    border-right: 1.5px solid rgba(58, 47, 37, 0.25);
+    font-size: clamp(30px, 2.6vw, 36px);
     line-height: 1.25;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
 }
 
-.postcard-close {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 44px;
-    height: 44px;
+.postcard-back .postcard-turn {
+    align-self: flex-start;
+    padding: 6px 0;
     border: 0;
     background: none;
-    font-size: 1.8rem;
-    line-height: 1;
-    color: #7a705d;
+    color: #7a1f3d;
     cursor: pointer;
+}
+
+.postcard-address {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding-left: 28px;
+}
+
+/* The visitor's own six stamps, where the postage goes */
+.postcard-postage {
+    --stamp: 76px;
+    display: grid;
+    grid-template-columns: repeat(3, var(--stamp));
+    gap: 10px;
+}
+
+.postcard-postage .stamp {
+    font-size: min(11.5px, calc(var(--stamp) * 1.6 / var(--len)));
+}
+
+/* They're inked once the card has been turned over, not while it still shows the picture */
+.postcard-card:not(.turned) .stamp {
+    animation: none;
+}
+
+.postcard-address .contact-links {
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid rgba(58, 47, 37, 0.25);
 }
 
 .postcard .contact-link {
@@ -2076,16 +2245,52 @@ a.stamp:focus-visible {
 }
 
 .postcard .contact-link svg {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
+}
+
+@media (max-width: 700px) {
+    .scatter-polaroid {
+        --k: 1.25;   /* further up and down, clear of a card that fills the width */
+        transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y) * var(--k))) rotate(var(--r));
+    }
+
+    .postcard-back {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding: 26px 24px;
+    }
+
+    .postcard-note {
+        gap: 12px;
+        padding: 0 0 14px;
+        border-right: 0;
+        border-bottom: 1.5px solid rgba(58, 47, 37, 0.25);
+        font-size: 27px;
+    }
+
+    .postcard-address {
+        padding: 0;
+    }
+
+    .postcard-postage {
+        justify-content: space-between;
+    }
+
+    .postcard-address .contact-links {
+        border-bottom: 0;
+        padding: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .postcard,
+    .postcard-card,
+    .scatter-polaroid,
     .visitor-passport.thunk {
         animation: none;
     }
 
+    .postcard-card,
     .visitor-note {
         transition: none;
     }

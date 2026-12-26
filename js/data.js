@@ -451,8 +451,14 @@ export default {
     earned: "+ {label}",
     allFound: "You found them all.",
   },
-  // Opens over the page once every stamp is earned; the contact icons follow the text
+  // Opens over the page once every stamp is earned: picture side first, then the note
+  // with the contact icons under it
   postcard: {
+    photo: "images/1_balloon.jpg",
+    place: "Hot air balloons over Cappadocia at sunrise",
+    greeting: "Greetings from my little corner of the internet C:",
+    turnOver: "turn me over",
+    turnBack: "back to the picture",
     text: "If you've made it this far, please message me your favourite book or one thing you're looking forward to this year :)",
   },
 

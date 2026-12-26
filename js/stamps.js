@@ -12,6 +12,9 @@ import { INKS, SHAPES } from './sheets.js';
 const STORAGE_KEY = 'visitor-stamps';
 const EARNED_NOTE_MS = 1500;
 const POSTCARD_DELAY_MS = 1500;   // so the toy that earned the last stamp is seen first
+const SCATTER_EVERY_MS = 70;
+const POSTAGE_DELAY_MS = 450;   // once the card has turned over
+const POSTAGE_EVERY_MS = 110;
 
 const STAMP_BY_SHEET = { passport: 'globetrotter', playbills: 'curtain', words: 'wordsmith' };
 const TRAVEL_PHRASES = '.note-trigger[data-group="travel"]';
@@ -25,27 +28,81 @@ function loadEarned() {
     }
 }
 
-function stampSpot({ label }, i, isEarned) {
+function stampSpot({ label }, i, isEarned, delay = 0) {
     if (!isEarned) {
         return `<button type="button" class="stamp-missing" data-index="${i}" aria-label="Missing stamp: ${esc(label)}">?</button>`;
     }
     const longestWord = Math.max(...label.split(' ').map(word => word.length));
     const tilt = i * 37 % 13 - 6;
-    return `<span class="stamp" style="--ink: ${INKS[i % INKS.length]}; --shape: ${SHAPES[i % SHAPES.length]}; --tilt: ${tilt}deg; --len: ${longestWord}; --delay: 0ms">${esc(label)}</span>`;
+    return `<span class="stamp" style="--ink: ${INKS[i % INKS.length]}; --shape: ${SHAPES[i % SHAPES.length]}; --tilt: ${tilt}deg; --len: ${longestWord}; --delay: ${delay}ms">${esc(label)}</span>`;
+}
+
+// Where the loose polaroids land around the postcard, from the middle of the window
+const SCATTER = [
+    { x: -36, y: -27, r: -9 },
+    { x: 35, y: -29, r: 7 },
+    { x: -34, y: 27, r: 6 },
+    { x: 36, y: 25, r: -6 },
+    { x: 3, y: -38, r: 3 },
+];
+
+function scatteredPolaroids() {
+    const { travel, type2Fun } = data.hero;
+    return [...travel.items, travel.home, ...type2Fun.items]
+        .filter(({ photo }) => photo && photo !== data.postcard.photo)
+        .slice(0, SCATTER.length)
+        .map(({ photo, caption }, i) => {
+            const { x, y, r } = SCATTER[i];
+            return `
+                <div class="scatter-polaroid" style="--x: ${x}vw; --y: ${y}vh; --r: ${r}deg; --delay: ${i * SCATTER_EVERY_MS}ms">
+                    <img src="${photo}" alt="" />
+                    <span class="polaroid-caption">${esc(caption)}</span>
+                </div>`;
+        }).join('');
 }
 
 function openPostcard(opener) {
+    const { photo, place, greeting, turnOver, turnBack, text } = data.postcard;
+    const postage = data.visitorStamps.map((s, i) => stampSpot(s, i, true, POSTAGE_DELAY_MS + i * POSTAGE_EVERY_MS));
+
     const dialog = document.createElement('dialog');
     dialog.className = 'postcard';
     dialog.setAttribute('aria-label', 'Postcard');
     dialog.innerHTML = `
-        <div class="postcard-paper">
-            <button type="button" class="postcard-close" aria-label="Close" autofocus>&times;</button>
-            <p>${esc(data.postcard.text)}</p>
-            <div class="contact-links">${data.contactLinks.map(contactLink).join('')}</div>
-        </div>`;
+        <div class="postcard-scatter" aria-hidden="true">${scatteredPolaroids()}</div>
+        <div class="postcard-card">
+            <button type="button" class="postcard-front" autofocus>
+                <img src="${photo}" alt="${esc(place)}" />
+                <span class="postcard-greeting">${esc(greeting)}</span>
+                <span class="postcard-turn">${esc(turnOver)} ↻</span>
+            </button>
+            <div class="postcard-back" tabindex="-1" inert>
+                <div class="postcard-note">
+                    <p>${esc(text)}</p>
+                    <button type="button" class="postcard-turn">↺ ${esc(turnBack)}</button>
+                </div>
+                <div class="postcard-address">
+                    <div class="postcard-postage">${postage.join('')}</div>
+                    <div class="contact-links">${data.contactLinks.map(contactLink).join('')}</div>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="lightbox-close" aria-label="Close">&times;</button>`;
 
-    $('.postcard-close', dialog).addEventListener('click', () => dialog.close());
+    const card = $('.postcard-card', dialog);
+    const front = $('.postcard-front', card);
+    const back = $('.postcard-back', card);
+    // The side facing away is inert, so its links can't be tabbed to
+    const turn = toBack => {
+        card.classList.toggle('turned', toBack);
+        front.inert = toBack;
+        back.inert = !toBack;
+        (toBack ? back : front).focus({ preventScroll: true });
+    };
+    front.addEventListener('click', () => turn(true));
+    $('.postcard-turn', back).addEventListener('click', () => turn(false));
+
+    $('.lightbox-close', dialog).addEventListener('click', () => dialog.close());
     // Selecting the text and letting go outside also ends in a click on the backdrop
     let pressedBackdrop = false;
     dialog.addEventListener('pointerdown', e => { pressedBackdrop = e.target === dialog; });

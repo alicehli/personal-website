@@ -52,6 +52,7 @@ function renderHero() {
 
     $('.hero-meta').innerHTML = `
         <span class="contact-links">${data.contactLinks.map(contactLink).join('')}</span>
+        <p class="hero-verse">“${hero.verse.text}” <span class="hero-verse-reference">${hero.verse.reference}</span></p>
     `;
 }
 

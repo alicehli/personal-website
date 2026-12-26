@@ -30,6 +30,11 @@ export default {
         { text: "notebook", color: "pink" },
       ],
     },
+    // Under the contact icons
+    verse: {
+      text: "We love because he first loved us.",
+      reference: "1 John 4:19",
+    },
     // Intro line: the word rotates through `words` on its own, and on click
     intro: {
       prefix: "Hello, I'm Alice! I'm a ",

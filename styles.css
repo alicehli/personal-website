@@ -973,10 +973,24 @@ a.stamp:focus-visible {
 
 .hero-meta {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
     margin-top: 1rem;
     opacity: 0;
     animation: fadeInUp 1s ease 1s forwards;
+}
+
+.hero-verse {
+    font-size: 1.05rem;
+    font-style: italic;
+    text-align: left;   /* in line with the icons on phones, where the hero is centred */
+    color: var(--text-secondary);
+}
+
+.hero-verse-reference {
+    font-size: 0.9em;
+    white-space: nowrap;
 }
 
 /* Sections */

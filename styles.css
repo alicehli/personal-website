@@ -1844,84 +1844,196 @@ a.stamp:focus-visible {
 }
 
 /* ==========================================================================
-   Books and Reading
+   Projects (see projects.js). The things are paper, so they look the same in both themes
    ========================================================================== */
-
-.reading-projects {
+.projects {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 3rem;
 }
 
-.reading-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.5rem;
-    border: 1px solid var(--border);
-    border-radius: var(--border-radius-large);
-    background: var(--bg-card);
+.project {
     color: var(--text-primary);
     text-decoration: none;
-    transition: transform var(--transition-medium), border-color var(--transition-medium);
 }
 
-.reading-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent-green);
-}
-
-.reading-card-title {
-    font-size: 1.25rem;
-    font-weight: 600;
-}
-
-.reading-card-blurb {
-    color: var(--text-secondary);
-    line-height: 1.6;
-    flex: 1;
-}
-
-/* The galaxy link: a little starfield, dark in both themes */
-.reading-galaxy {
-    margin-top: 3rem;
-}
-
-.galaxy-card {
+.project-stage {
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 2.5rem 2rem;
-    border-radius: var(--border-radius-large);
-    color: #ece6f0;
-    text-decoration: none;
-    background:
-        radial-gradient(1px 1px at 12% 30%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 28% 72%, #fff, transparent),
-        radial-gradient(1px 1px at 45% 18%, #fff, transparent),
-        radial-gradient(2px 2px at 63% 55%, #fbcfe8, transparent),
-        radial-gradient(1px 1px at 78% 25%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 88% 78%, #a7f3d0, transparent),
-        radial-gradient(1px 1px at 95% 40%, #fff, transparent),
-        radial-gradient(ellipse at 80% 20%, rgba(236, 72, 153, 0.35), transparent 60%),
-        radial-gradient(ellipse at 15% 90%, rgba(16, 185, 129, 0.25), transparent 55%),
-        #140f1c;
+    align-items: center;
+    justify-content: center;
+    height: clamp(320px, 30vw, 440px);
+    margin-bottom: 1.75rem;
+    container-type: size;
+}
+
+.thing {
+    position: relative;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.thing img {
+    display: block;
+    width: 100%;
+}
+
+.project-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.project-arrow {
+    display: inline-block;
+    color: var(--accent-green);
     transition: transform var(--transition-medium);
 }
 
-.galaxy-card:hover {
-    transform: translateY(-3px);
+.project-blurb {
+    max-width: 38ch;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
 }
 
-.galaxy-card-title {
-    font-size: 1.5rem;
-    font-weight: 600;
+/* Washi tape, green on the card and pink on the polaroid */
+.thing-card::before,
+.thing-polaroid::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: -12px;
+    left: 50%;
+    width: 90px;
+    height: 24px;
+    transform: translateX(-50%) rotate(-4deg);
+    background: repeating-linear-gradient(45deg, var(--tape) 0 6px, var(--tape-light) 6px 12px);
 }
 
-.galaxy-card-blurb {
-    color: #b3a8bd;
-    font-style: italic;
-    line-height: 1.6;
+.thing-card {
+    --tape: rgba(16, 185, 129, 0.4);
+    --tape-light: rgba(16, 185, 129, 0.26);
+    width: min(88cqw, 74cqh);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    transform: rotate(-3deg);
+}
+
+.card-pen {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--accent-pink);
+    stroke-width: 11;
+    stroke-linecap: round;
+}
+
+.card-pen path {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.05;
+    transition: stroke-dashoffset 0.7s ease-in-out;
+}
+
+/* Covers stand around the rim like seats; the one under the pointer is the pick */
+.thing-wheel {
+    --size: min(100cqw, 100cqh);
+    width: var(--size);
+    height: var(--size);
+}
+
+.wheel {
+    position: absolute;
+    inset: 0;
+    transition: transform 2.4s cubic-bezier(0.12, 0.7, 0.1, 1);
+}
+
+.wheel img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--size) * 0.165);
+    height: calc(var(--size) * 0.25);
+    margin: calc(var(--size) * -0.125) 0 0 calc(var(--size) * -0.0825);
+    object-fit: cover;
+    border-radius: 3px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    transform: rotate(calc(var(--i) * 360deg / var(--count))) translateY(calc(var(--size) * -0.34));
+}
+
+.wheel-hub {
+    position: absolute;
+    inset: 36%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fdfdfb 0 18%, #3a7d5d 19% 100%);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.wheel-pointer {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 50%;
+    width: 24px;
+    height: 20px;
+    transform: translateX(-50%);
+    background: var(--accent-pink);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.thing-polaroid {
+    --tape: rgba(236, 72, 153, 0.35);
+    --tape-light: rgba(236, 72, 153, 0.22);
+    width: min(86cqw, 72cqh);
+    padding: 12px 12px 10px;
+    background: #fdfdfb;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    transform: rotate(3deg);
+}
+
+.polaroid-window {
+    display: block;
+    overflow: hidden;
+    background: #14203a;
+}
+
+.polaroid-window img {
+    filter: brightness(1.25) saturate(1.3);
+    transition: transform 1.6s ease-out, filter 1.6s ease-out;
+}
+
+.project:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 12px;
+    border-radius: var(--border-radius);
+}
+
+.project:is(:hover, :focus-visible) {
+    .project-arrow { transform: translateX(4px); }
+    .thing-card { transform: rotate(-1deg) translateY(-6px); }
+    .card-pen path { stroke-dashoffset: 0; }
+    .wheel { transform: rotate(828deg); }
+    .thing-polaroid { transform: rotate(1deg) translateY(-6px); }
+    .polaroid-window img { transform: scale(1.18) rotate(-4deg); filter: brightness(1.7) saturate(1.5); }
+}
+
+@media (max-width: 900px) {
+    .projects {
+        grid-template-columns: minmax(0, 420px);
+        justify-content: center;
+        gap: 3.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .thing,
+    .wheel,
+    .card-pen path,
+    .polaroid-window img {
+        transition: none;
+    }
+
+    .project:is(:hover, :focus-visible) .wheel {
+        transform: none;
+    }
 }
 
 /* ==========================================================================

@@ -8,7 +8,7 @@ import { renderNav } from './nav.js';
 import { renderHome } from './home.js';
 import { initStamps } from './stamps.js';
 import { renderShelf } from './shelf.js';
-import { renderReading } from './reading.js';
+import { renderProjects } from './projects.js';
 import { renderTrips, renderGallery } from './photography.js';
 
 initTheme();
@@ -16,6 +16,6 @@ renderNav();
 renderHome();
 initStamps();
 renderShelf();
-renderReading();
+renderProjects();
 renderTrips();
 renderGallery();

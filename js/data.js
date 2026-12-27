@@ -421,21 +421,30 @@ export default {
     },
   ],
 
-  // Books and Reading: little web apps I've built around reading
-  readingProjects: [
+  // Projects page, in the order shown. `thing` picks how it's drawn (js/projects.js).
+  projects: [
+    {
+      title: "Resolution Bingo",
+      blurb: "New Year's resolutions, but make it bingo. Fill a card with goals, cross them off all year, and keep it on your lock screen.",
+      href: "https://bingo.alicehli.com",
+      thing: "bingoCard",
+    },
     {
       title: "Read Roulette",
-      blurb:
-        "Can't pick what to read next? Point it at a Goodreads want-to-read shelf (public profile or a CSV export) and let it spin.",
+      blurb: "Can't pick what to read next? Point it at your Goodreads want-to-read shelf and let it spin.",
       href: "https://readroulette.alicehli.com",
+      thing: "coverWheel",
+      // Goodreads ids of a few five-star reads
+      covers: ["46199", "70720", "39927096", "217163697", "50887097", "33413128", "28921", "17899948", "34066798", "18521"],
+    },
+    {
+      title: "Book Constellation",
+      blurb: "Every book I've ever read, as a galaxy. Each star is a book, and lines join the ones that share themes.",
+      href: "https://aliceinstories.com",
+      thing: "galaxyPolaroid",
+      caption: "my reading, from afar",
     },
   ],
-  // Every book I've ever read, as an interactive constellation
-  galaxy: {
-    href: "https://aliceinstories.com",
-    title: "Explore every book I've ever read",
-    blurb: "as a galaxy of stars",
-  },
 
   // Visitor passport: earned by poking around the home page (js/stamps.js); `hint` shows on a missing stamp
   visitorStamps: [
@@ -476,6 +485,6 @@ export default {
       icon: "camera",
       activeOn: ["/gallery"],
     },
-    { href: "/reading", label: "Reading", icon: "book" },
+    { href: "/projects", label: "Projects", icon: "shapes" },
   ],
 };

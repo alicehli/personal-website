@@ -10,6 +10,9 @@ import { $, esc } from './dom.js';
 const SLIP_OUT_MS = 450;
 const SHAKE_MS = 800;
 
+// Past this many characters the writing gets smaller, so it stays on the paper
+const LONG_SLIP = 110;
+
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const { categories } = data.jar;
@@ -40,7 +43,7 @@ function slipMarkup({ category, text }) {
     return `
         <div class="jar-slip" style="--paper: ${color}">
             <span class="jar-slip-category">${esc(label)}</span>
-            <span class="jar-slip-text">${esc(text)}</span>
+            <span class="jar-slip-text${text.length > LONG_SLIP ? ' long' : ''}">${esc(text)}</span>
         </div>`;
 }
 

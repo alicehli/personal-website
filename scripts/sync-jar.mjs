@@ -1,4 +1,4 @@
-// Fills the Nothing-to-do Jar: writes data/jar.json from my Obsidian note, then the slips in data/jar-more.md.
+// Fills the Wat-do Jar: writes data/jar.json from my Obsidian note, then the slips in data/jar-more.md.
 // Usage: node scripts/sync-jar.mjs "<path to the NoThInG tO dO Ideas note>"
 import { readFileSync, writeFileSync } from 'node:fs'
 import data from '../js/data.js'

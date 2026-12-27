@@ -445,14 +445,14 @@ export default {
       caption: "my reading, from afar",
     },
     {
-      title: "Nothing-to-do Jar",
+      title: "Wat-do Jar",
       blurb: "Bored? Shake the jar and do whatever the slip says.",
       href: "/jar",
       thing: "jar",
     },
   ],
 
-  // Nothing-to-do Jar: each key is categoryId() of a heading in my note (scripts/sync-jar.mjs)
+  // Wat-do Jar: each key is categoryId() of a heading in my note (scripts/sync-jar.mjs)
   jar: {
     categories: {
       "crafty": { label: "Crafty", color: "#ffe28a" },

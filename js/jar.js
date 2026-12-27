@@ -1,5 +1,5 @@
 /**
- * Nothing-to-do Jar: shaking it pops the lid and unfolds a paper slip with something to do.
+ * Wat-do Jar: shaking it pops the lid and unfolds a paper slip with something to do.
  * The slips come from data/jar.json (written by scripts/sync-jar.mjs).
  */
 

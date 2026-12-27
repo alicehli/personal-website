@@ -13,7 +13,7 @@ Every project on [/projects](https://www.alicehli.com/projects) passes five test
 
 ## Wat-do Jar
 
-[/jar](https://www.alicehli.com/jar) shakes out one paper slip at a time. The slips are my Obsidian note plus `data/jar-more.md`. After changing either one, rebuild `data/jar.json` (needs Node 24.2 or later):
+[/wat-do](https://www.alicehli.com/wat-do) shakes out one paper slip at a time. The slips are my Obsidian note plus `data/jar-more.md`. After changing either one, rebuild `data/jar.json` (needs Node 24.2 or later):
 
 ```
 node scripts/sync-jar.mjs "<path to the NoThInG tO dO Ideas note>"

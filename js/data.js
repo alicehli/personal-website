@@ -447,7 +447,7 @@ export default {
     {
       title: "Wat-do Jar",
       blurb: "Bored? Shake the jar and do whatever the slip says.",
-      href: "/jar",
+      href: "/wat-do",
       thing: "jar",
     },
   ],
@@ -507,6 +507,6 @@ export default {
       icon: "camera",
       activeOn: ["/gallery"],
     },
-    { href: "/projects", label: "Projects", icon: "shapes", activeOn: ["/jar"] },
+    { href: "/projects", label: "Projects", icon: "shapes", activeOn: ["/wat-do"] },
   ],
 };

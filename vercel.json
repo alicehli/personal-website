@@ -1,8 +1,5 @@
 {
-  "redirects": [
-    { "source": "/reading", "destination": "/projects", "permanent": true },
-    { "source": "/reading/", "destination": "/projects", "permanent": true }
-  ],
+  "redirects": [{ "source": "/reading(/?)", "destination": "/projects", "permanent": true }],
   "headers": [
     {
       "source": "/images/(.*\\.(?:jpe?g|JPE?G|png|PNG|mp4))",

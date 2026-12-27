@@ -1562,7 +1562,7 @@ a.stamp:focus-visible {
     }
 
     .nav-link {
-        padding: 0.6rem clamp(0.5rem, 2.8vw, 0.75rem);
+        padding: 0.6rem clamp(0.35rem, 5.6vw - 11px, 0.75rem);
         font-size: 1rem;
     }
     

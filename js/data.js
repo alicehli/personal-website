@@ -474,6 +474,6 @@ export default {
       icon: "camera",
       activeOn: ["/gallery"],
     },
-    { href: "/reading", label: "Books and Reading", shortLabel: "Books", icon: "book" },
+    { href: "/reading", label: "Reading", icon: "book" },
   ],
 };

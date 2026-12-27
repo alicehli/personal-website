@@ -1989,6 +1989,11 @@ a.stamp:focus-visible {
     transform: rotate(3deg);
 }
 
+.thing-jar {
+    width: min(74cqw, 64cqh);
+    transform-origin: 50% 100%;
+}
+
 .polaroid-window {
     display: block;
     overflow: hidden;
@@ -2013,6 +2018,7 @@ a.stamp:focus-visible {
     .wheel { transform: rotate(828deg); }
     .thing-polaroid { transform: rotate(1deg) translateY(-6px); }
     .polaroid-window img { transform: scale(1.18) rotate(-4deg); filter: brightness(1.7) saturate(1.5); }
+    .thing-jar { transform: rotate(-7deg); }
 }
 
 @media (max-width: 900px) {
@@ -2031,8 +2037,184 @@ a.stamp:focus-visible {
         transition: none;
     }
 
-    .project:is(:hover, :focus-visible) .wheel {
+    .project:is(:hover, :focus-visible) :is(.wheel, .thing-jar) {
         transform: none;
+    }
+}
+
+/* ==========================================================================
+   Nothing-to-do Jar (see jar.js). The pieces are placed in percentages of jar.svg, and
+   everything on a slip is sized by the slip's width, so the text fits at any size
+   ========================================================================== */
+.jar {
+    position: relative;
+    display: block;
+    aspect-ratio: 240 / 350;
+    transform-origin: 50% 97%;
+}
+
+.jar > * {
+    position: absolute;
+    display: block;
+}
+
+.jar .jar-slips,
+.jar .jar-glass {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.jar .jar-label {
+    left: 29%;
+    top: 44%;
+    width: 42%;
+    transform: rotate(-3deg);
+}
+
+.jar .jar-lid {
+    left: 20%;
+    top: 1%;
+    width: 60%;
+    transition: transform 0.35s;
+}
+
+.jar-page {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 420px);
+    justify-content: center;
+    align-items: center;
+    gap: 3rem 5rem;
+}
+
+.jar-shaker {
+    width: 100%;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.jar-shaker:focus-visible,
+.jar-button:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 6px;
+    border-radius: var(--border-radius);
+}
+
+.jar-shaker.shaking {
+    .jar { animation: jarWobble 0.6s ease-in-out; }
+    .jar-lid { transform: translate(20%, -135%) rotate(24deg); }
+}
+
+@keyframes jarWobble {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(-7deg); }
+    40% { transform: rotate(6deg); }
+    60% { transform: rotate(-4deg); }
+    80% { transform: rotate(2deg); }
+}
+
+/* Holds the slip's place, so the button doesn't move when the first one comes out */
+.jar-slip-space {
+    aspect-ratio: 420 / 260;
+    margin-bottom: 2rem;
+    container-type: inline-size;
+}
+
+/* slip.svg is white paper: it cuts the colour to its shape, then multiplies its lines over it */
+.jar-slip {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding: 5cqw 8cqw;
+    color: #2a2420;
+    filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.18));
+    transform: rotate(-2deg);
+    animation: slipUnfold 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.jar-slip::before,
+.jar-slip::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+}
+
+.jar-slip::before {
+    background: var(--paper);
+    mask: url("/images/jar/slip.svg") center / 100% 100%;
+}
+
+.jar-slip::after {
+    background: url("/images/jar/slip.svg") center / 100% 100%;
+    mix-blend-mode: multiply;
+}
+
+.jar-slip-category {
+    margin-bottom: 1.5cqw;
+    font-family: var(--font-primary);
+    font-size: max(13px, 3.3cqw);
+    font-weight: 600;
+    opacity: 0.75;
+}
+
+.jar-slip-text {
+    font-family: var(--font-hand);
+    font-size: 7.2cqw;
+    line-height: 1.1;
+}
+
+@keyframes slipUnfold {
+    0% { opacity: 0; transform: translate(-40px, 30px) rotate(10deg) scaleY(0.08); }
+    60% { opacity: 1; transform: rotate(-4deg) scaleY(1.04); }
+    100% { opacity: 1; transform: rotate(-2deg); }
+}
+
+.jar-button {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: var(--border-radius);
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    font: 600 1rem var(--font-primary);
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .jar-page {
+        grid-template-columns: minmax(0, 420px);
+        gap: 2rem;
+    }
+
+    .jar-shaker {
+        width: min(100%, 230px);
+        justify-self: center;
+    }
+
+    .jar-out {
+        text-align: center;
+    }
+
+    .jar-slip {
+        text-align: left;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jar-shaker.shaking .jar,
+    .jar-slip {
+        animation: none;
+    }
+
+    .jar .jar-lid {
+        transition: none;
     }
 }
 

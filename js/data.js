@@ -444,7 +444,30 @@ export default {
       thing: "galaxyPolaroid",
       caption: "my reading, from afar",
     },
+    {
+      title: "Nothing-to-do Jar",
+      blurb: "Bored? Shake the jar and do whatever the slip says.",
+      href: "/jar",
+      thing: "jar",
+    },
   ],
+
+  // Nothing-to-do Jar: what a slip's category is called and the paper it's on. The key is
+  // the heading in my note, as scripts/sync-jar.mjs spells it; the slips are in data/jar.json
+  jar: {
+    categories: {
+      "crafty": { label: "Crafty", color: "#ffe28a" },
+      "globally-minded": { label: "Globally minded", color: "#a8dcf0" },
+      "arts-culture": { label: "Arts & culture", color: "#f4b6c8" },
+      "languages": { label: "Languages", color: "#c9bdf5" },
+      "music": { label: "Music", color: "#ffc59a" },
+      "reading": { label: "Reading", color: "#d9c3a0" },
+      "kindness": { label: "Kindness", color: "#ffb3a7" },
+      "exercise": { label: "Exercise", color: "#b7e4a8" },
+      "mobile-only": { label: "On my phone", color: "#d6e4ee" },
+      "home-stuff-organization": { label: "Home stuff", color: "#e8dccb" },
+    },
+  },
 
   // Visitor passport: earned by poking around the home page (js/stamps.js); `hint` shows on a missing stamp
   visitorStamps: [
@@ -485,6 +508,6 @@ export default {
       icon: "camera",
       activeOn: ["/gallery"],
     },
-    { href: "/projects", label: "Projects", icon: "shapes" },
+    { href: "/projects", label: "Projects", icon: "shapes", activeOn: ["/jar"] },
   ],
 };

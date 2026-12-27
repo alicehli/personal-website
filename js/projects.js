@@ -1,10 +1,11 @@
 /**
  * Projects: each one is a thing left on the page (a paper card, a wheel of covers, a
- * polaroid) that moves a little when you hover, with its name and blurb underneath.
+ * polaroid, a jar) that moves a little when you hover, with its name and blurb underneath.
  */
 
 import data from './data.js';
 import { $, linkAttrs } from './dom.js';
+import { jarPieces } from './jar.js';
 
 // What each project looks like, by its `thing` in data.projects
 const THINGS = {
@@ -32,6 +33,7 @@ const THINGS = {
             <span class="polaroid-caption">${caption}</span>
         </span>
     `,
+    jar: () => `<span class="thing thing-jar">${jarPieces()}</span>`,
 };
 
 export function renderProjects() {

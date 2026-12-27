@@ -35,9 +35,11 @@ export default {
       text: "We love because he first loved us.",
       reference: "1 John 4:19",
     },
-    // Intro line: the word rotates through `words` on its own, and on click
+    // Intro line: the word rotates through `words` on its own, and on click.
+    // Where the line has to break, it breaks after the greeting
     intro: {
-      prefix: "Hello, I'm Alice! I'm a ",
+      greeting: "Hello, I'm Alice!",
+      prefix: "I'm a ",
       suffix: " in NYC.",
       words: [
         "software engineer",

@@ -75,10 +75,10 @@ function renderDescription({ text, expand }) {
  * or on click. The button is as wide as the longest word, so the line never moves.
  */
 function renderIntro() {
-    const { prefix, words, suffix } = data.hero.intro;
+    const { greeting, prefix, words, suffix } = data.hero.intro;
     const intro = $('.hero-intro');
     const sizers = words.map(w => `<span class="cycle-sizer" aria-hidden="true">${w}</span>`).join('');
-    intro.innerHTML = `${prefix}<button class="cycle-word" type="button" title="Click for another">${sizers}<span class="cycle-current" aria-live="polite">${words[0]}</span></button>${suffix}`;
+    intro.innerHTML = `<span class="intro-greeting">${greeting}</span> <span class="intro-sentence">${prefix}<button class="cycle-word" type="button" title="Click for another">${sizers}<span class="cycle-current" aria-live="polite">${words[0]}</span></button>${suffix}</span>`;
 
     const button = $('.cycle-word', intro);
     const word = $('.cycle-current', button);

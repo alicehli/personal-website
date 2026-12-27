@@ -10,6 +10,7 @@
     "color": "#4b505e",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/3153910",
+    "category": "fiction",
     "vibes": [
       "devotion",
       "tender",
@@ -27,6 +28,7 @@
     "color": "#edd4a2",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/59366244",
+    "category": "memoir",
     "vibes": [
       "dark humour",
       "complicated love",
@@ -56,6 +58,7 @@
     "color": "#be592f",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/55145261",
+    "category": "nonfiction",
     "vibes": [
       "everyday wonder",
       "musing",
@@ -85,6 +88,7 @@
     "color": "#605e85",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/18521",
+    "category": "nonfiction",
     "vibes": [
       "quiet fury",
       "independence",
@@ -102,6 +106,7 @@
     "color": "#bb9c15",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/25744928",
+    "category": "nonfiction",
     "vibes": [
       "focus",
       "slow mornings",
@@ -119,6 +124,7 @@
     "color": "#c6c9cc",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/957691",
+    "category": "fiction",
     "vibes": [
       "playful",
       "mischievous",
@@ -136,6 +142,7 @@
     "color": "#e4d2c9",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/33917107",
+    "category": "nonfiction",
     "vibes": [
       "urgent",
       "clear-eyed",
@@ -153,6 +160,7 @@
     "color": "#d48f41",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/13214",
+    "category": "memoir",
     "vibes": [
       "resilience",
       "finding a voice",
@@ -170,6 +178,7 @@
     "color": "#dc8271",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/13425570",
+    "category": "nonfiction",
     "vibes": [
       "crossroads",
       "purpose",
@@ -211,6 +220,7 @@
     "color": "#d3c9c1",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/3276686",
+    "category": "fiction",
     "vibes": [
       "longing",
       "dreamlike",
@@ -228,6 +238,7 @@
     "color": "#572316",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/27220736",
+    "category": "memoir",
     "vibes": [
       "restless",
       "scrappy",
@@ -258,6 +269,7 @@
     "color": "#352c1b",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/40611510",
+    "category": "memoir",
     "vibes": [
       "playful wisdom",
       "goodbyes",
@@ -287,6 +299,7 @@
     "color": "#635f6a",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/34066798",
+    "category": "fiction",
     "vibes": [
       "old-world charm",
       "grace",
@@ -304,6 +317,7 @@
     "color": "#ebe0c8",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/22738563",
+    "category": "nonfiction",
     "vibes": [
       "spirited",
       "warm",
@@ -333,6 +347,7 @@
     "color": "#9396b1",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/17204679",
+    "category": "memoir",
     "vibes": [
       "inner strength",
       "suffering",
@@ -350,6 +365,7 @@
     "color": "#9b141a",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/16299",
+    "category": "fiction",
     "vibes": [
       "suspicion",
       "guilty secrets",
@@ -379,6 +395,7 @@
     "color": "#a3a6a5",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/1617",
+    "category": "memoir",
     "vibes": [
       "bearing witness",
       "haunting",
@@ -396,6 +413,7 @@
     "color": "#2b7c42",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/32620332",
+    "category": "fiction",
     "vibes": [
       "glamour",
       "ambition",
@@ -413,6 +431,7 @@
     "color": "#357279",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/59149035",
+    "category": "memoir",
     "vibes": [
       "awe",
       "fragility",
@@ -479,6 +498,7 @@
     "color": "#3f6f8f",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/57390604",
+    "category": "fiction",
     "vibes": [
       "young love",
       "courage",
@@ -496,6 +516,7 @@
     "color": "#1f120f",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/17899948",
+    "category": "fiction",
     "vibes": [
       "jealousy",
       "unease",
@@ -537,6 +558,7 @@
     "color": "#9d5145",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/56109610",
+    "category": "nonfiction",
     "vibes": [
       "remembrance",
       "unflinching",
@@ -555,6 +577,7 @@
     "color": "#8b8882",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/64377781",
+    "category": "memoir",
     "vibes": [
       "endurance",
       "fear",
@@ -572,6 +595,7 @@
     "color": "#f8f7f8",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/3228917",
+    "category": "nonfiction",
     "vibes": [
       "luck",
       "surprising",
@@ -601,6 +625,7 @@
     "color": "#d9d1ca",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/41104077",
+    "category": "nonfiction",
     "vibes": [
       "eye-opening",
       "righteous anger",
@@ -630,6 +655,7 @@
     "color": "#e26339",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/6493208",
+    "category": "nonfiction",
     "vibes": [
       "injustice",
       "legacy",
@@ -648,6 +674,7 @@
     "color": "#d8c72c",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/36288143",
+    "category": "nonfiction",
     "vibes": [
       "frustration",
       "ambition",
@@ -677,6 +704,7 @@
     "color": "#bbbd79",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/28921",
+    "category": "fiction",
     "vibes": [
       "quiet regret",
       "duty",
@@ -694,6 +722,7 @@
     "color": "#4f8d43",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/31409135",
+    "category": "nonfiction",
     "vibes": [
       "betrayal",
       "courage",
@@ -725,6 +754,7 @@
     "color": "#e02a27",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/54814676",
+    "category": "memoir",
     "vibes": [
       "grief",
       "comfort food",
@@ -742,6 +772,7 @@
     "color": "#25575e",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/50196744",
+    "category": "memoir",
     "vibes": [
       "reclaiming",
       "courage",
@@ -760,6 +791,7 @@
     "color": "#6a191a",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/278227",
+    "category": "nonfiction",
     "vibes": [
       "wry",
       "small luxuries",
@@ -777,6 +809,7 @@
     "color": "#99a2a0",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/46041199",
+    "category": "fiction",
     "vibes": [
       "quiet rage",
       "everyday",
@@ -794,6 +827,7 @@
     "color": "#6d645c",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/108428",
+    "category": "nonfiction",
     "vibes": [
       "radical",
       "imagination",
@@ -824,6 +858,7 @@
     "color": "#937973",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/80571",
+    "category": "nonfiction",
     "vibes": [
       "brilliance",
       "moral weight",
@@ -842,6 +877,7 @@
     "color": "#f2ece5",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/60321447",
+    "category": "nonfiction",
     "vibes": [
       "rivalry",
       "tiny things",
@@ -871,6 +907,7 @@
     "color": "#e4e6e3",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/41881472",
+    "category": "nonfiction",
     "vibes": [
       "patience",
       "contentment",
@@ -888,6 +925,7 @@
     "color": "#886c62",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/60784614",
+    "category": "nonfiction",
     "vibes": [
       "outrage",
       "hidden costs",
@@ -917,6 +955,7 @@
     "color": "#453a3b",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/122765395",
+    "category": "nonfiction",
     "vibes": [
       "obsession",
       "chaos",
@@ -934,6 +973,7 @@
     "color": "#5497b5",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/26077627",
+    "category": "memoir",
     "vibes": [
       "raw",
       "doubt",
@@ -951,6 +991,7 @@
     "color": "#8fdac1",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/41795733",
+    "category": "nonfiction",
     "vibes": [
       "curiosity",
       "late bloomers",
@@ -968,6 +1009,7 @@
     "color": "#389993",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/13650513",
+    "category": "nonfiction",
     "vibes": [
       "hard questions",
       "consolation",
@@ -986,6 +1028,7 @@
     "color": "#dda872",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/35133922",
+    "category": "memoir",
     "vibes": [
       "self-invention",
       "family ties",
@@ -1017,6 +1060,7 @@
     "color": "#32211d",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/18386",
+    "category": "fiction",
     "vibes": [
       "mortality",
       "regret",
@@ -1047,6 +1091,7 @@
     "color": "#ddecf8",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/34563938",
+    "category": "memoir",
     "vibes": [
       "standing firm",
       "unwelcome",
@@ -1077,6 +1122,7 @@
     "color": "#090808",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/61358638",
+    "category": "nonfiction",
     "vibes": [
       "uncomfortable",
       "call to action",
@@ -1094,6 +1140,7 @@
     "color": "#f3e5d1",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/20696006",
+    "category": "nonfiction",
     "vibes": [
       "dignity",
       "gentle",
@@ -1123,6 +1170,7 @@
     "color": "#b3b4b4",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/11472",
+    "category": "nonfiction",
     "vibes": [
       "disbelief",
       "moral reckoning",
@@ -1165,6 +1213,7 @@
     "color": "#7fa49d",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/33413128",
+    "category": "fiction",
     "vibes": [
       "belonging",
       "small-town hearts",
@@ -1206,6 +1255,7 @@
     "color": "#766855",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/1232",
+    "category": "fiction",
     "vibes": [
       "bookish",
       "mystery",
@@ -1235,6 +1285,7 @@
     "color": "#d0d476",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/11138",
+    "category": "nonfiction",
     "vibes": [
       "thoughtful",
       "belief",
@@ -1252,6 +1303,7 @@
     "color": "#676260",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/44525305",
+    "category": "memoir",
     "vibes": [
       "calm",
       "leadership",
@@ -1282,6 +1334,7 @@
     "color": "#15646f",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/61796680",
+    "category": "nonfiction",
     "vibes": [
       "practical",
       "quiet frustration",
@@ -1311,6 +1364,7 @@
     "color": "#ee8e47",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/59900070",
+    "category": "memoir",
     "vibes": [
       "friendship",
       "youth",
@@ -1329,6 +1383,7 @@
     "color": "#e9e2ca",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/54785515",
+    "category": "nonfiction",
     "vibes": [
       "letting go",
       "enough",
@@ -1347,6 +1402,7 @@
     "color": "#7f7e6b",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/128029",
+    "category": "fiction",
     "vibes": [
       "sisterhood",
       "sacrifice",
@@ -1364,6 +1420,7 @@
     "color": "#311912",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/18176747",
+    "category": "nonfiction",
     "vibes": [
       "sleepless nights",
       "blunt",
@@ -1381,6 +1438,7 @@
     "color": "#f7e24f",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/58784468",
+    "category": "memoir",
     "vibes": [
       "highs and lows",
       "candour",
@@ -1412,6 +1470,7 @@
     "color": "#bd3f2d",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/127305853",
+    "category": "fiction",
     "vibes": [
       "courage",
       "coming home",
@@ -1430,6 +1489,7 @@
     "color": "#958384",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/39873868",
+    "category": "memoir",
     "vibes": [
       "hunger to learn",
       "perseverance",
@@ -1487,6 +1547,7 @@
     "color": "#df362d",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/182095845",
+    "category": "memoir",
     "vibes": [
       "heartbreak",
       "fragments",
@@ -1504,6 +1565,7 @@
     "color": "#2f2e32",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/53239311",
+    "category": "memoir",
     "vibes": [
       "gratitude",
       "kindness",
@@ -1521,6 +1583,7 @@
     "color": "#89a0a2",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/12158480",
+    "category": "nonfiction",
     "vibes": [
       "big ideas",
       "who gets a say",
@@ -1550,6 +1613,7 @@
     "color": "#084668",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/50887097",
+    "category": "nonfiction",
     "vibes": [
       "chaos",
       "wonder",
@@ -1567,6 +1631,7 @@
     "color": "#090806",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/902",
+    "category": "fiction",
     "vibes": [
       "puzzles",
       "quirky",
@@ -1584,6 +1649,7 @@
     "color": "#f9f9f9",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/97412",
+    "category": "nonfiction",
     "vibes": [
       "ancient wisdom",
       "wasted hours",
@@ -1601,6 +1667,7 @@
     "color": "#a97767",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/195888874",
+    "category": "fiction",
     "vibes": [
       "sisters",
       "on the run",
@@ -1618,6 +1685,7 @@
     "color": "#464544",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/51152447",
+    "category": "nonfiction",
     "vibes": [
       "unspoken rules",
       "sobering",
@@ -1636,6 +1704,7 @@
     "color": "#0aaeee",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/57271519",
+    "category": "nonfiction",
     "vibes": [
       "beginnings",
       "practical",
@@ -1653,6 +1722,7 @@
     "color": "#c86742",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/4373",
+    "category": "memoir",
     "vibes": [
       "innocence lost",
       "survival",
@@ -1671,6 +1741,7 @@
     "color": "#a1a1a2",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/1858013",
+    "category": "nonfiction",
     "vibes": [
       "honest doubt",
       "big questions",
@@ -1689,6 +1760,7 @@
     "color": "#949391",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/53916142",
+    "category": "nonfiction",
     "vibes": [
       "wild places",
       "urgent",
@@ -1706,6 +1778,7 @@
     "color": "#050606",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/41160292",
+    "category": "fiction",
     "vibes": [
       "mind-bending",
       "fate",
@@ -1736,6 +1809,7 @@
     "color": "#f0eb70",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/52701044",
+    "category": "memoir",
     "vibes": [
       "ambition",
       "feelings",
@@ -1754,6 +1828,7 @@
     "color": "#c1843a",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/19073499",
+    "category": "nonfiction",
     "vibes": [
       "fierce love",
       "prophetic",
@@ -1795,6 +1870,7 @@
     "color": "#eed668",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/220341389",
+    "category": "nonfiction",
     "vibes": [
       "preventable",
       "compassion",
@@ -1812,6 +1888,7 @@
     "color": "#7497c1",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/223436601",
+    "category": "memoir",
     "vibes": [
       "jaw-dropping",
       "complicity",
@@ -1829,6 +1906,7 @@
     "color": "#d3aa8c",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/52845775",
+    "category": "nonfiction",
     "vibes": [
       "prickly",
       "self-doubt",
@@ -1846,6 +1924,7 @@
     "color": "#57727b",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/217163697",
+    "category": "fiction",
     "vibes": [
       "loyalty",
       "mischief",
@@ -1863,6 +1942,7 @@
     "color": "#aa977c",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/60097022",
+    "category": "nonfiction",
     "vibes": [
       "old grudges",
       "mercy",
@@ -1892,6 +1972,7 @@
     "color": "#8da1ac",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/34051011",
+    "category": "fiction",
     "vibes": [
       "generational",
       "sacrifice",
@@ -1909,6 +1990,7 @@
     "color": "#eb9572",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/222725518",
+    "category": "nonfiction",
     "vibes": [
       "ambition",
       "power struggles",
@@ -1926,6 +2008,7 @@
     "color": "#a02d2e",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/13589149",
+    "category": "nonfiction",
     "vibes": [
       "purpose",
       "calling",
@@ -1955,6 +2038,7 @@
     "color": "#4f77a0",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/29780253",
+    "category": "memoir",
     "vibes": [
       "mischief",
       "a fierce mother",
@@ -1984,6 +2068,7 @@
     "color": "#b6d3da",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/43352954",
+    "category": "fiction",
     "vibes": [
       "enemies to lovers",
       "yearning",
@@ -2001,6 +2086,7 @@
     "color": "#8b513f",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/193388249",
+    "category": "nonfiction",
     "vibes": [
       "greed",
       "conspiracy",
@@ -2030,6 +2116,7 @@
     "color": "#ede8e6",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/24885533",
+    "category": "fiction",
     "vibes": [
       "bittersweet",
       "magic",
@@ -2059,6 +2146,7 @@
     "color": "#f4ece4",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/25899336",
+    "category": "memoir",
     "vibes": [
       "meaning",
       "time running out",
@@ -2113,6 +2201,7 @@
     "color": "#2d238d",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/60318890",
+    "category": "fiction",
     "vibes": [
       "community",
       "forgiveness",
@@ -2130,6 +2219,7 @@
     "color": "#555f6f",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/10884247",
+    "category": "memoir",
     "vibes": [
       "melancholy",
       "tenderness",
@@ -2147,6 +2237,7 @@
     "color": "#f24134",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/213870084",
+    "category": "nonfiction",
     "vibes": [
       "moral clarity",
       "anguish",
@@ -2165,6 +2256,7 @@
     "color": "#f5e2bc",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/34104392",
+    "category": "memoir",
     "vibes": [
       "ordinary joy",
       "tenderness",
@@ -2182,6 +2274,7 @@
     "color": "#b9d1d3",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/39927096",
+    "category": "fiction",
     "vibes": [
       "heartache",
       "awkward",
@@ -2211,6 +2304,7 @@
     "color": "#4e453c",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/58429156",
+    "category": "nonfiction",
     "vibes": [
       "beauty",
       "brokenness",
@@ -2228,6 +2322,7 @@
     "color": "#6083a7",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/52949264",
+    "category": "nonfiction",
     "vibes": [
       "facing fear",
       "comfort",
@@ -2245,6 +2340,7 @@
     "color": "#f4d107",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/56802275",
+    "category": "fiction",
     "vibes": [
       "stubborn",
       "mothers",
@@ -2262,6 +2358,7 @@
     "color": "#477aba",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/18693771",
+    "category": "nonfiction",
     "vibes": [
       "gentle",
       "memory",
@@ -2279,6 +2376,7 @@
     "color": "#73746e",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/41880609",
+    "category": "fiction",
     "vibes": [
       "poetic",
       "unsent",
@@ -2296,6 +2394,7 @@
     "color": "#be592f",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/61111274",
+    "category": "memoir",
     "vibes": [
       "chosen family",
       "faith",
@@ -2325,6 +2424,7 @@
     "color": "#63514d",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/1886",
+    "category": "fiction",
     "vibes": [
       "witty",
       "slow burn",
@@ -2342,6 +2442,7 @@
     "color": "#d49739",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/53914938",
+    "category": "fiction",
     "vibes": [
       "secrets",
       "friendship",
@@ -2359,6 +2460,7 @@
     "color": "#e6c815",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/209615830",
+    "category": "memoir",
     "vibes": [
       "big dreams",
       "homecoming",
@@ -2388,6 +2490,7 @@
     "color": "#f6eee8",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/242376245",
+    "category": "fiction",
     "vibes": [
       "kindness",
       "strangers",
@@ -2406,6 +2509,7 @@
     "color": "#2c3441",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/144405196",
+    "category": "memoir",
     "vibes": [
       "wonder",
       "starting over",
@@ -2423,6 +2527,7 @@
     "color": "#e4a871",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/70720",
+    "category": "fiction",
     "vibes": [
       "loneliness",
       "childlike",
@@ -2453,6 +2558,7 @@
     "color": "#d1ddea",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/46199",
+    "category": "nonfiction",
     "vibes": [
       "solitude",
       "patience",
@@ -2471,6 +2577,7 @@
     "color": "#86d3e3",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/406235",
+    "category": "fiction",
     "vibes": [
       "desire",
       "shame",
@@ -2488,6 +2595,7 @@
     "color": "#ae9b83",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/57032570",
+    "category": "memoir",
     "vibes": [
       "sudden loss",
       "raw",
@@ -2505,6 +2613,7 @@
     "color": "#1d4566",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/242693052",
+    "category": "fiction",
     "vibes": [
       "reunion",
       "memory",
@@ -2522,6 +2631,7 @@
     "color": "#5eb4df",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/30631883",
+    "category": "fiction",
     "vibes": [
       "lost childhood",
       "nostalgia",
@@ -2539,6 +2649,7 @@
     "color": "#e7e0d3",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/223001257",
+    "category": "fiction",
     "vibes": [
       "second chances",
       "prickly",
@@ -2580,6 +2691,7 @@
     "color": "#999594",
     "ink": "#1a1a1a",
     "url": "https://www.goodreads.com/book/show/15688",
+    "category": "fiction",
     "vibes": [
       "detached",
       "sunlit",

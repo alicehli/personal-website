@@ -30,12 +30,12 @@ The art is a stand-in. To swap in a drawing, replace its file in `images/jar/` a
 
 ## Blind Date with a Book
 
-[/book-date](https://www.alicehli.com/book-date) wraps one of my four- and five-star books in brown paper, with three vibe terms on it. Pull the twine and rip the paper to see which book it is.
+[/book-date](https://www.alicehli.com/book-date) lays out four of my four- and five-star books in brown paper, each with three vibe terms on it. Pick one, pull the twine and rip the paper to see which book it is. The tags sort the parcels by kind, and "Four more" lays out new ones.
 
-The terms are each book's `vibes` in `data/books.json`. I edit them there by hand: three per book, 18 characters at most, and none that share a word with the title or author. They're moods and feelings, not places, plots or subjects, so the book stays a surprise. A book without good vibes is never wrapped.
+The terms are each book's `vibes` in `data/books.json`. I edit them there by hand: three per book, 18 characters at most, and none that share a word with the title or author. They're moods and feelings, not places, plots or subjects, so the book stays a surprise. Each book's `category` is `fiction`, `memoir` or `nonfiction`; poetry counts as fiction. A book missing either is never wrapped.
 
-- `node build-books.mjs export.csv` keeps the vibes and lists any new favourites that need some.
-- `node --test` names every book whose vibes are missing or give it away.
+- `node build-books.mjs export.csv` keeps both and lists any new favourites that need them.
+- `node --test` names every book with a missing category, or with vibes that are missing or give it away.
 
 The art is a stand-in. To swap in a drawing, replace its file in `images/blind-date/` and keep its `viewBox` (`0 0 260 360` for both):
 

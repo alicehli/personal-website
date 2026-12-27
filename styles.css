@@ -2247,8 +2247,8 @@ a.stamp:focus-visible {
 
 /* ==========================================================================
    Blind Date with a Book (see book-date.js). The words are sized by the parcel's width,
-   so they stay clear of the twine at any size. Each transition and animation time here
-   matches a timer in book-date.js
+   so they stay clear of the twine at any size. The twine's and the
+   halves' transition times match timers in book-date.js
    ========================================================================== */
 .parcel {
     position: relative;
@@ -2288,11 +2288,122 @@ a.stamp:focus-visible {
     transform-origin: 72% 30%;
 }
 
-.book-date-page {
+.book-date-shelf,
+.book-date-parcel {
     display: grid;
     justify-items: center;
     gap: 1.5rem;
     text-align: center;
+}
+
+.book-date-page [hidden] {
+    display: none;
+}
+
+.date-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+/* Paper luggage tags, with a punched hole */
+.date-tag {
+    min-height: 44px;
+    padding: 0 18px 0 32px;
+    border: 0;
+    background: radial-gradient(circle at 17px 50%, transparent 4px, #f0e2c4 4.5px);
+    color: #3a2a1c;
+    font: 500 1.4rem / 1 var(--font-hand);
+    clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.date-tag[aria-pressed="true"] {
+    background-image: radial-gradient(circle at 17px 50%, transparent 4px, #c98b5a 4.5px);
+}
+
+/* Drawn inside, because the clip would cut an outside outline off */
+.date-tag:focus-visible {
+    outline: 2px solid #3a2a1c;
+    outline-offset: -5px;
+}
+
+.date-picks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+    max-width: 1040px;
+    padding: 0.5rem 0;
+}
+
+.date-pick {
+    position: relative;
+    width: calc((100% - 6rem) / 4);
+    aspect-ratio: 260 / 360;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: transform 0.3s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.date-pick:hover {
+    transform: translateY(-6px) rotate(-1deg);
+}
+
+.date-pick:focus-visible,
+.date-put-back:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 6px;
+    border-radius: var(--border-radius);
+}
+
+.date-pick-cover {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.22));
+}
+
+.date-put-back {
+    min-height: 44px;
+    margin-top: -0.75rem;
+    padding: 0 12px;
+    border: 0;
+    background: none;
+    color: var(--text-secondary);
+    font: 500 1rem var(--font-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .date-picks {
+        gap: 1.25rem 1rem;
+        max-width: 520px;
+    }
+
+    .date-pick {
+        width: calc((100% - 1rem) / 2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .date-pick,
+    .date-tag {
+        transition: none;
+    }
+
+    .date-pick:hover {
+        transform: none;
+    }
 }
 
 .book-date-stage {
@@ -2380,16 +2491,8 @@ a.stamp:focus-visible {
     font-weight: 600;
 }
 
-.date-card.leaving {
-    animation: dateLeave 0.45s ease-in forwards;
-}
-
 .parcel.arriving {
     animation: dateArrive 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15);
-}
-
-@keyframes dateLeave {
-    to { opacity: 0; transform: translateX(-40%) rotate(-8deg); }
 }
 
 @keyframes dateArrive {

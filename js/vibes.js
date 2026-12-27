@@ -1,7 +1,10 @@
 /**
- * The rules for a book's vibe words, and which book is wrapped next. No imports, because
+ * The rules for a book's vibe words and category, and which books are laid out next. No imports, because
  * the blind date page, build-books.mjs and scripts/vibes.test.mjs all load this file.
  */
+
+// Each favourite's `category` in data/books.json, with the tag it shows under
+export const CATEGORIES = { fiction: 'Fiction', memoir: 'Memoir', nonfiction: 'Nonfiction' };
 
 const FAVOURITE_RATING = 4;
 const VIBES_PER_BOOK = 3;
@@ -35,6 +38,8 @@ const hasVibes = book => Boolean(book.vibes?.length);
 export function vibeProblems(book) {
     const problems = [];
     if (!book.cover) problems.push('no cover');
+    if (!book.category) problems.push('no category');
+    else if (!Object.hasOwn(CATEGORIES, book.category)) problems.push(`unknown category "${book.category}"`);
     if (!hasVibes(book)) {
         problems.push('no vibes');
     } else {
@@ -50,18 +55,30 @@ export function vibeProblems(book) {
     return problems.map(problem => `${book.id} ${book.title}: ${problem}`);
 }
 
-export const needsVibes = books => books.filter(book => isFavourite(book) && !hasVibes(book));
+// Favourites still missing a hand-written field
+export const needsWords = books => books.filter(book => isFavourite(book) && !(hasVibes(book) && book.category));
 
 export const isWrappable = book => isFavourite(book) && vibeProblems(book).length === 0;
 
-// Picks a book not in `seen` (ids, oldest first). Once all are seen it starts over,
-// leaving out only the last one shown. Returns the new `seen` along with the book.
-export function nextDate(pool, seen) {
-    const known = seen.filter(id => pool.some(book => book.id === id));
-    const unseen = pool.filter(book => !known.includes(book.id));
-    const startOver = unseen.length === 0;
-    const others = pool.filter(book => book.id !== known.at(-1));
-    const choices = startOver ? (others.length ? others : pool) : unseen;
-    const book = choices[Math.floor(Math.random() * choices.length)];
-    return { book, seen: startOver ? [book.id] : [...known, book.id] };
+const shuffled = list => list
+    .map(item => ({ item, order: Math.random() }))
+    .sort((a, b) => a.order - b.order)
+    .map(({ item }) => item);
+
+// Picks up to `count` books to lay out, given the ids already `seen` (laid out, oldest first)
+// and `opened`. Passed-over books come back once the rest of the pool has been seen, and opened
+// ones only when nothing else is left. Returns the new `seen` and `opened` along with the books.
+export function dealBooks(pool, { seen, opened }, count) {
+    const inPool = id => pool.some(book => book.id === id);
+    if (pool.every(book => opened.includes(book.id))) opened = opened.filter(id => !inPool(id));
+    const unopened = pool.filter(book => !opened.includes(book.id));
+    let choices = unopened.filter(book => !seen.includes(book.id));
+    if (!choices.length) {
+        const justSeen = seen.filter(inPool).slice(-count);
+        const others = unopened.filter(book => !justSeen.includes(book.id));
+        choices = others.length >= count ? others : unopened;
+        seen = seen.filter(id => !inPool(id));
+    }
+    const books = shuffled(choices).slice(0, count);
+    return { books, seen: [...seen, ...books.map(book => book.id)], opened };
 }

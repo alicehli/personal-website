@@ -1,14 +1,17 @@
 /**
- * Blind Date with a Book: a parcel with three vibe words on it. Dragging the twine up pulls
- * it off, and dragging sideways rips the paper to show which of my favourites is inside.
- * The books and their vibes come from data/books.json; js/vibes.js decides which can be wrapped.
+ * Blind Date with a Book: a few parcels, each with three vibe words on it. Picking one brings
+ * it forward; dragging the twine up pulls it off, and dragging sideways rips the paper to show
+ * which of my favourites is inside. The books, their categories and their vibes come from
+ * data/books.json; js/vibes.js decides which can be wrapped and which are laid out next.
  */
 
 import { stars } from './book.js';
 import { $, esc, linkAttrs, reducedMotion } from './dom.js';
-import { isWrappable, nextDate } from './vibes.js';
+import { CATEGORIES, dealBooks, isWrappable } from './vibes.js';
 
-const SEEN_KEY = 'book-date-seen';
+const STORAGE_KEY = 'book-date';
+const PARCELS_SHOWN = 4;
+const EVERYTHING = 'everything';   // the tag that mixes all the categories
 
 const TWINE_OFF_PX = 60;
 const RIP_OPEN_PX = 90;
@@ -18,7 +21,6 @@ const CARD_SHOWS_PX = 2;
 // These match the transitions and animations in styles.css
 const TWINE_MS = 400;
 const FALL_MS = 600;
-const LEAVE_MS = 450;
 
 const paperPieces = words => `
     <img src="/images/blind-date/parcel.svg" alt="" />
@@ -60,18 +62,24 @@ const cardMarkup = ({ title, author, rating, cover, color, url }) => `
         <div><a ${linkAttrs(url)}>See it on Goodreads &rarr;</a></div>
     </div>`;
 
-// Storage can be blocked; then a reload just forgets which books were shown
-function loadSeen() {
+const pickMarkup = ({ id, title, vibes, cover }, isOpened) => `
+    <button type="button" class="date-pick" data-id="${id}" aria-label="${esc(isOpened ? `${title}, opened` : vibes.join(', '))}">
+        ${isOpened ? `<img class="date-pick-cover" src="${cover}" alt="" />` : parcelPieces(vibes)}
+    </button>`;
+
+// Storage can be blocked; then a reload just forgets which books were laid out and opened
+function loadVisit() {
     try {
-        return JSON.parse(sessionStorage.getItem(SEEN_KEY)) ?? [];
+        const { seen, opened } = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
+        return { seen, opened };
     } catch {
-        return [];
+        return { seen: [], opened: [] };
     }
 }
 
-function saveSeen(seen) {
+function saveVisit(visit) {
     try {
-        sessionStorage.setItem(SEEN_KEY, JSON.stringify(seen));
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(visit));
     } catch {}
 }
 
@@ -94,14 +102,31 @@ export async function renderBookDate() {
     }
 
     page.innerHTML = `
-        <div class="book-date-stage"></div>
-        <button type="button" class="book-date-button"></button>
+        <div class="book-date-shelf">
+            <div class="date-tags" role="group" aria-label="Kind of book">
+                ${Object.entries({ [EVERYTHING]: 'Surprise me', ...CATEGORIES })
+                    .map(([id, label]) => `<button type="button" class="date-tag" data-category="${id}">${label}</button>`).join('')}
+            </div>
+            <div class="date-picks"></div>
+            <button type="button" class="book-date-button date-more">Four more</button>
+        </div>
+        <div class="book-date-parcel" hidden>
+            <div class="book-date-stage"></div>
+            <button type="button" class="book-date-button date-step"></button>
+            <button type="button" class="date-put-back">Put it back</button>
+        </div>
         <p class="book-date-live" aria-live="polite"></p>`;
 
     const stage = $('.book-date-stage', page);
-    const button = $('.book-date-button', page);
+    const button = $('.date-step', page);
+    const putBack = $('.date-put-back', page);
+    const shelfView = $('.book-date-shelf', page);
+    const parcelView = $('.book-date-parcel', page);
+    const picks = $('.date-picks', page);
     const live = $('.book-date-live', page);
-    let seen = loadSeen();
+    const visit = loadVisit();
+    const laidOut = {};   // the books on show under each tag, so switching back finds the same ones
+    let category = EVERYTHING;
     let book;
     let state;            // 'wrapped' (twine on), 'loose' (twine off) or 'open'
     let busy = false;     // an animation is running, so presses are ignored
@@ -110,14 +135,52 @@ export async function renderBookDate() {
 
     const halves = () => [...stage.querySelectorAll('.parcel-half')];
 
-    function wrap() {
-        ({ book, seen } = nextDate(books, seen));
-        saveSeen(seen);
-        state = 'wrapped';
-        stage.classList.add('wrapped');
-        stage.innerHTML = parcelPieces(book.vibes);
-        button.textContent = 'Pull the twine';
+    function drawPicks() {
+        picks.innerHTML = laidOut[category].map(b => pickMarkup(b, visit.opened.includes(b.id))).join('');
+    }
+
+    function layOutMore() {
+        const pool = category === EVERYTHING ? books : books.filter(b => b.category === category);
+        const { books: dealt, ...next } = dealBooks(pool, visit, PARCELS_SHOWN);
+        Object.assign(visit, next);
+        saveVisit(visit);
+        laidOut[category] = dealt;
+        drawPicks();
+        if (!reducedMotion.matches) picks.querySelectorAll('.parcel').forEach(parcel => parcel.classList.add('arriving'));
+    }
+
+    function chooseCategory(id) {
+        category = id;
+        for (const tag of page.querySelectorAll('.date-tag')) tag.setAttribute('aria-pressed', tag.dataset.category === id);
+        if (laidOut[id]) drawPicks();
+        else layOutMore();
+    }
+
+    function bringForward(id) {
+        book = laidOut[category].find(b => b.id === id);
+        shelfView.hidden = true;
+        parcelView.hidden = false;
+        if (visit.opened.includes(id)) {
+            openAtOnce();
+        } else {
+            state = 'wrapped';
+            putBack.hidden = false;
+            stage.classList.add('wrapped');
+            stage.innerHTML = parcelPieces(book.vibes);
+            if (!reducedMotion.matches) $('.parcel', stage).classList.add('arriving');
+            button.textContent = 'Pull the twine';
+        }
+        button.focus();
+    }
+
+    function backToShelf() {
+        if (busy) return;
+        drag = null;
         live.textContent = '';
+        parcelView.hidden = true;
+        shelfView.hidden = false;
+        drawPicks();
+        $(`[data-id="${book.id}"]`, picks).focus();
     }
 
     function loosen() {
@@ -129,7 +192,10 @@ export async function renderBookDate() {
     function open() {
         state = 'open';
         stage.classList.remove('wrapped');
-        button.textContent = 'Another date';
+        putBack.hidden = true;
+        button.textContent = 'Back to the parcels';
+        if (!visit.opened.includes(book.id)) visit.opened.push(book.id);
+        saveVisit(visit);
         live.textContent = `It's ${book.title} by ${book.author}`;
     }
 
@@ -183,27 +249,10 @@ export async function renderBookDate() {
         });
     }
 
-    function wrapAnother() {
-        wrap();
-        live.textContent = `A new date: ${book.vibes.join(', ')}`;
-    }
-
-    function anotherDate() {
-        if (reducedMotion.matches) {
-            wrapAnother();
-            return;
-        }
-        $('.date-card', stage).classList.add('leaving');
-        animate(LEAVE_MS, () => {
-            wrapAnother();
-            $('.parcel', stage).classList.add('arriving');
-        });
-    }
-
     function nextStep() {
         if (busy) return;
         drag = null;   // another finger may still be holding the parcel
-        if (state === 'open') anotherDate();
+        if (state === 'open') backToShelf();
         else if (reducedMotion.matches) openAtOnce();
         else if (state === 'wrapped') pullTwineOff();
         else tearOpen();
@@ -269,6 +318,20 @@ export async function renderBookDate() {
         nextStep();
     });
     button.addEventListener('click', nextStep);
+    putBack.addEventListener('click', backToShelf);
 
-    wrap();
+    $('.date-tags', page).addEventListener('click', e => {
+        const tag = e.target.closest('.date-tag');
+        if (tag) chooseCategory(tag.dataset.category);
+    });
+    $('.date-more', page).addEventListener('click', () => {
+        layOutMore();
+        live.textContent = `New parcels: ${laidOut[category].map(b => b.vibes.join(', ')).join('; ')}`;
+    });
+    picks.addEventListener('click', e => {
+        const pick = e.target.closest('.date-pick');
+        if (pick) bringForward(pick.dataset.id);
+    });
+
+    chooseCategory(EVERYTHING);
 }

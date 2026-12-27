@@ -167,6 +167,10 @@ nav {
     transition: var(--transition-fast);
 }
 
+.nav-label-short {
+    display: none;
+}
+
 .nav-link:hover .nav-icon,
 .nav-link.active .nav-icon {
     opacity: 1;
@@ -1528,26 +1532,38 @@ a.stamp:focus-visible {
 
 /* Responsive */
 @media (max-width: 768px) {
+    /* Everything sized in rem comes down a notch together */
+    html {
+        font-size: 92%;
+    }
+
+    /* One line: short words without their icons, and the theme toggle at the end */
     nav {
-        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 0.75rem 1rem;
     }
 
     .theme-toggle {
         position: static;
-        order: 2;
+        padding: 0.75rem;
     }
 
     .nav-links {
-        gap: 0.25rem;
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
+        gap: 0;
+    }
+
+    .nav-icon,
+    .nav-label {
+        display: none;
+    }
+
+    .nav-label-short {
+        display: inline;
     }
 
     .nav-link {
-        padding: 0.5rem 0.75rem;
-        font-size: 0.8rem;
+        padding: 0.6rem clamp(0.5rem, 2.8vw, 0.75rem);
+        font-size: 1rem;
     }
     
     .hero {

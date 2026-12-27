@@ -463,16 +463,17 @@ export default {
   },
 
   // Navigation. A link is active on its own path and anything below it, plus any `activeOn` paths.
-  // Links starting with http(s) open in a new tab.
+  // Links starting with http(s) open in a new tab. `shortLabel` shows on phones, where the nav is one line.
   navLinks: [
     { href: "/", label: "Home", icon: "home" },
     { href: "/writing", label: "Writing", icon: "fileText" },
     {
       href: "/photography",
       label: "Photography",
+      shortLabel: "Photos",
       icon: "camera",
       activeOn: ["/gallery"],
     },
-    { href: "/reading", label: "Books and Reading", icon: "book" },
+    { href: "/reading", label: "Books and Reading", shortLabel: "Books", icon: "book" },
   ],
 };

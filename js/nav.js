@@ -25,7 +25,8 @@ export function renderNav() {
         <li>
             <a ${linkAttrs(link.href)} class="nav-link${isActive(link, path) ? ' active' : ''}">
                 <span class="nav-icon">${icon(link.icon)}</span>
-                ${link.label}
+                <span class="nav-label">${link.label}</span>
+                <span class="nav-label-short">${link.shortLabel ?? link.label}</span>
             </a>
         </li>
     `).join('');

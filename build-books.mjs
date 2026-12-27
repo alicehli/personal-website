@@ -8,10 +8,12 @@
 // Usage: node build-books.mjs export.csv
 //
 // The export blanks or resets "Date Read" for rereads, so a book already on the
-// shelf keeps the later of its old date and the export's.
+// shelf keeps the later of its old date and the export's. Vibes are written by hand in
+// data/books.json, so each book keeps its own.
 
 import { mkdir, writeFile, readFile, access, rm } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
+import { needsVibes } from './js/vibes.js';
 
 const SINCE = '2023-01-01';         // first day shown on the shelf
 const COVER_DIR = 'images/book-covers/goodreads';
@@ -142,6 +144,7 @@ for (const { book, isbn10 } of rows) {
     if (book.exclusiveShelf !== 'read') continue;
     if (!book.read) { undated++; continue; }
     if (book.read < SINCE) continue;
+    const vibes = previous.get(book.id)?.vibes;
     const cover = await saveCover(book.id, () => coverUrl(book.id, [book.isbn13, isbn10].filter(Boolean)));
     books.push({
         id: book.id,
@@ -153,6 +156,7 @@ for (const { book, isbn10 } of rows) {
         cover,
         ...(cover ? await spineColor(cover.slice(1)) : { color: '#8a8a8a', ink: '#fafafa' }),
         url: `https://www.goodreads.com/book/show/${book.id}`,
+        ...(vibes && { vibes }),
         ...(book.review && { review: plain(book.review) }),
     });
 }
@@ -167,3 +171,9 @@ console.log(`Wrote ${library.length} books to data/library.json.`);
 console.log(`Wrote ${books.length} books to data/books.json (${perYear}).`);
 if (undated) console.log(`Skipped ${undated} books with no "date read" on Goodreads.`);
 console.log("Next: commit and push these files, then press Sync in the book galaxy (npm run dev in ~/dev/bookgraph).");
+
+const unwritten = needsVibes(books);
+if (unwritten.length) {
+    console.log(`${unwritten.length} four- or five-star ${unwritten.length === 1 ? 'book needs' : 'books need'} vibes in data/books.json:`);
+    for (const { id, title, author } of unwritten) console.log(`  ${id}  ${title} — ${author}`);
+}

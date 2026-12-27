@@ -1351,7 +1351,8 @@ a.stamp:focus-visible {
 .book-stars {
     font-size: 1.1rem;
     letter-spacing: 1px;
-    color: var(--accent-pink);
+    --star-color: var(--accent-pink);
+    color: var(--star-color);
 }
 
 .book-stars-empty {
@@ -1361,8 +1362,8 @@ a.stamp:focus-visible {
 /* left half in the accent colour, right half matching the faded empty stars */
 .book-stars-half {
     background: linear-gradient(90deg,
-        var(--accent-pink) 50%,
-        color-mix(in srgb, var(--accent-pink) 25%, transparent) 50%);
+        var(--star-color) 50%,
+        color-mix(in srgb, var(--star-color) 25%, transparent) 50%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -1994,6 +1995,14 @@ a.stamp:focus-visible {
     transform-origin: 50% 100%;
 }
 
+.thing-parcel {
+    width: min(60cqw, 82cqh);
+}
+
+.thing-parcel .parcel-twine {
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 .polaroid-window {
     display: block;
     overflow: hidden;
@@ -2019,6 +2028,15 @@ a.stamp:focus-visible {
     .thing-polaroid { transform: rotate(1deg) translateY(-6px); }
     .polaroid-window img { transform: scale(1.18) rotate(-4deg); filter: brightness(1.7) saturate(1.5); }
     .thing-jar { transform: rotate(-7deg); }
+    .thing-parcel { transform: rotate(-2deg) translateY(-6px); }
+    .thing-parcel .parcel-twine { transform: translate(6%, -8%) rotate(8deg); }
+}
+
+/* Half-width columns, so a last row of two can sit in the middle */
+@media (min-width: 901px) {
+    .projects { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .project { grid-column: span 2; }
+    .project:nth-child(3n + 1):nth-last-child(2) { grid-column: 2 / span 2; }
 }
 
 @media (max-width: 900px) {
@@ -2033,11 +2051,12 @@ a.stamp:focus-visible {
     .thing,
     .wheel,
     .card-pen path,
-    .polaroid-window img {
+    .polaroid-window img,
+    .thing-parcel .parcel-twine {
         transition: none;
     }
 
-    .project:is(:hover, :focus-visible) :is(.wheel, .thing-jar) {
+    .project:is(:hover, :focus-visible) :is(.wheel, .thing-jar, .thing-parcel, .thing-parcel .parcel-twine) {
         transform: none;
     }
 }
@@ -2098,7 +2117,8 @@ a.stamp:focus-visible {
 }
 
 .jar-shaker:focus-visible,
-.jar-button:focus-visible {
+.jar-button:focus-visible,
+.book-date-button:focus-visible {
     outline: 2px solid var(--accent-green);
     outline-offset: 6px;
     border-radius: var(--border-radius);
@@ -2182,7 +2202,8 @@ a.stamp:focus-visible {
     100% { opacity: 1; transform: rotate(-2deg); }
 }
 
-.jar-button {
+.jar-button,
+.book-date-button {
     min-height: 44px;
     padding: 0 20px;
     border: 0;
@@ -2222,6 +2243,168 @@ a.stamp:focus-visible {
     .jar .jar-lid {
         transition: none;
     }
+}
+
+/* ==========================================================================
+   Blind Date with a Book (see book-date.js). The words are sized by the parcel's width,
+   so they stay clear of the twine at any size. Each transition and animation time here
+   matches a timer in book-date.js
+   ========================================================================== */
+.parcel {
+    position: relative;
+    display: block;
+    aspect-ratio: 260 / 360;
+    container-type: inline-size;
+    filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.22));
+}
+
+/* No pointer events, so holding a finger down doesn't open the phone's image menu */
+.parcel img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.parcel-words {
+    position: absolute;
+    left: 8.46%;
+    bottom: 9%;
+    color: #3a2a1c;
+    font: 500 8.846cqw / 1.35 var(--font-hand);
+    text-align: left;
+    white-space: nowrap;
+    transform: rotate(-3deg);
+    transform-origin: 0 50%;
+}
+
+.parcel-words > span {
+    display: block;
+}
+
+.parcel .parcel-twine {
+    transform-origin: 72% 30%;
+}
+
+.book-date-page {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.book-date-stage {
+    position: relative;
+    width: min(100%, 320px);
+    aspect-ratio: 260 / 360;
+}
+
+/* Only while wrapped, so the open card scrolls the page as usual */
+.book-date-stage.wrapped {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.book-date-stage.wrapped:active {
+    cursor: grabbing;
+}
+
+.book-date-stage > * {
+    position: absolute;
+    inset: 0;
+}
+
+.book-date-stage .easing {
+    transition: transform 0.25s ease-out;
+}
+
+.parcel .parcel-twine.pulling {
+    opacity: 0;
+    transform: translate(18%, -40%) rotate(14deg);
+    transition: transform 0.4s ease-in, opacity 0.4s ease-in;
+}
+
+.parcel-half.falling {
+    opacity: 0;
+    transition: transform 0.6s cubic-bezier(0.3, 0.1, 0.6, 1), opacity 0.6s ease-in;
+}
+
+/* Hidden until the paper opens, so nothing gives the book away early. It hides again only
+   once a snap back has closed the gap */
+.date-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+    border: 6px solid var(--book-color);
+    border-radius: 6px;
+    background: #fdf8ef;
+    color: #2a2420;
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    line-height: 1.25;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+    visibility: hidden;
+    transition: visibility 0s 0.25s;
+}
+
+.date-card.showing {
+    visibility: visible;
+    transition: none;
+}
+
+.date-card img {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    margin-bottom: 4px;
+    object-fit: contain;
+}
+
+.date-card-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.date-card .book-stars {
+    --star-color: #9a6a08;
+}
+
+.date-card a {
+    color: inherit;
+    font-weight: 600;
+}
+
+.date-card.leaving {
+    animation: dateLeave 0.45s ease-in forwards;
+}
+
+.parcel.arriving {
+    animation: dateArrive 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+@keyframes dateLeave {
+    to { opacity: 0; transform: translateX(-40%) rotate(-8deg); }
+}
+
+@keyframes dateArrive {
+    from { opacity: 0; transform: translateY(-30px) rotate(6deg); }
+}
+
+.book-date-live {
+    min-height: 1.6em;
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* While wrapped it only reads the parcel's words to screen readers */
+.book-date-stage.wrapped ~ .book-date-live {
+    opacity: 0;
 }
 
 /* ==========================================================================

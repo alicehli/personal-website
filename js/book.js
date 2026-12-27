@@ -23,7 +23,7 @@ const formatDate = iso => {
 };
 
 // Goodreads allows half stars (3.5); draw the half as a star filled to 50%
-const stars = rating => {
+export const stars = rating => {
     const full = Math.floor(rating), half = rating % 1 ? 1 : 0;
     return `<span class="book-stars" role="img" aria-label="${rating} out of 5">${'★'.repeat(full)}${half ? '<span class="book-stars-half">★</span>' : ''}`
         + `<span class="book-stars-empty">${'★'.repeat(5 - full - half)}</span></span>`;

@@ -27,3 +27,17 @@ The art is a stand-in. To swap in a drawing, replace its file in `images/jar/` a
 - `lid.svg`: the lid on its own, so it can pop off (`0 0 144 34`)
 - `label.svg`: the "wat do?" label, with the words as paths, not text (`0 0 100 50`)
 - `slip.svg`: one blank slip on white paper, which code tints and writes on (`0 0 420 260`)
+
+## Blind Date with a Book
+
+[/book-date](https://www.alicehli.com/book-date) wraps one of my four- and five-star books in brown paper, with three vibe words on it. Pull the twine and rip the paper to see which book it is.
+
+The words are each book's `vibes` in `data/books.json`. I edit them there by hand: three per book, 18 characters at most, and none that share a word with the title or author. A book without good vibes is never wrapped.
+
+- `node build-books.mjs export.csv` keeps the vibes and lists any new favourites that need some.
+- `node --test` names every book whose vibes are missing or give it away.
+
+The art is a stand-in. To swap in a drawing, replace its file in `images/blind-date/` and keep its `viewBox` (`0 0 260 360` for both):
+
+- `parcel.svg`: the wrapped book, with the lower left clear, because code writes the words there
+- `twine.svg`: the twine on its own, so it can slide off. It crosses at the top right and is see-through everywhere else

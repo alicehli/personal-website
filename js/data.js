@@ -450,6 +450,12 @@ export default {
       href: "/wat-do",
       thing: "jar",
     },
+    {
+      title: "Blind Date with a Book",
+      blurb: "Unwrap one of my favourite books without knowing what it is. All you get is three words.",
+      href: "/book-date",
+      thing: "parcel",
+    },
   ],
 
   // Wat-do Jar: each key is categoryId() of a heading in my note (scripts/sync-jar.mjs)
@@ -507,6 +513,6 @@ export default {
       icon: "camera",
       activeOn: ["/gallery"],
     },
-    { href: "/projects", label: "Projects", icon: "shapes", activeOn: ["/wat-do"] },
+    { href: "/projects", label: "Projects", icon: "shapes", activeOn: ["/wat-do", "/book-date"] },
   ],
 };

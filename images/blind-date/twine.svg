@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 360">
+  <g fill="none" stroke="#e8d7b4" stroke-width="5" stroke-linecap="round">
+    <path d="M188 9C186 120 190 240 187 351"/>
+    <path d="M10 110C90 106 170 113 251 108"/>
+    <path d="M188 110C160 80 150 70 166 62C180 58 186 90 188 110C200 84 214 60 226 70C236 82 210 98 188 110"/>
+    <path d="M188 110C176 130 168 150 160 170M188 110C200 132 210 148 222 160"/>
+  </g>
+  <path d="M188 9C186 120 190 240 187 351M10 110C90 106 170 113 251 108" fill="none" stroke="#8a6a3a" stroke-opacity=".6" stroke-width="1.5"/>
+</svg>

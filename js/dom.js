@@ -23,6 +23,8 @@ export const contactLink = link => {
 // Matches the CSS breakpoint where the photo pile turns into the deck
 export const narrow = matchMedia('(max-width: 900px)');
 
+export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
 // Opens a modal <dialog> that is removed on close. `opener` gets focus back; it's
 // passed in because Safari doesn't focus a clicked button, so document.activeElement
 // can't be relied on.

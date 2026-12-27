@@ -452,8 +452,7 @@ export default {
     },
   ],
 
-  // Nothing-to-do Jar: what a slip's category is called and the paper it's on. The key is
-  // the heading in my note, as scripts/sync-jar.mjs spells it; the slips are in data/jar.json
+  // Nothing-to-do Jar: each key is categoryId() of a heading in my note (scripts/sync-jar.mjs)
   jar: {
     categories: {
       "crafty": { label: "Crafty", color: "#ffe28a" },

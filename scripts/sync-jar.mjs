@@ -10,13 +10,14 @@ export const categoryId = (heading) =>
     .replace(/^-|-$/g, '')
 
 // Links into the vault mean nothing to a visitor, so a sentence holding one is dropped
-const withoutVaultLinks = (text) =>
-  text
-    .split(/(?<=[.!?])\s+/)
+const withoutVaultLinks = (text) => {
+  if (!text.includes('[[')) return text
+  return text
+    .split(/(?<=[.!?])\s+(?![^[]*\]\])/) // not inside a link, whose title can hold a full stop
     .filter((sentence) => !sentence.includes('[['))
     .join(' ')
+}
 
-/** The slips in a note, in order. Throws on a heading that isn't in data.jar.categories. */
 export function parseSlips(text) {
   const slips = []
   let category

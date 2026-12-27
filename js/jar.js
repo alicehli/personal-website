@@ -4,7 +4,7 @@
  */
 
 import data from './data.js';
-import { $, esc } from './dom.js';
+import { $, esc, reducedMotion } from './dom.js';
 
 // The slip comes out near the end of the 0.6s wobble; the lid goes back once it's out
 const SLIP_OUT_MS = 450;
@@ -12,8 +12,6 @@ const SHAKE_MS = 800;
 
 // Past this many characters the writing gets smaller, so it stays on the paper
 const LONG_SLIP = 110;
-
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const { categories } = data.jar;
 
@@ -28,7 +26,6 @@ function folded() {
     }).join('');
 }
 
-// The jar as a picture, shared with the projects page
 export const jarPieces = () => `
     <span class="jar">
         <svg class="jar-slips" viewBox="0 0 240 350" aria-hidden="true">${folded()}</svg>

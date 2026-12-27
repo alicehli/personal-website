@@ -17,7 +17,7 @@ const NOTE = `**Crafty**
 - ${LONG}
 `
 
-test('reads bold and # headings, and keeps the slips in order', () => {
+test('reads both heading styles, drops vault-link sentences and indented bullets, keeps long slips word for word', () => {
   assert.deepEqual(parseSlips(NOTE), [
     { category: 'crafty', text: 'Knit a hat!' },
     { category: 'mobile-only', text: 'Duolingo!' },
@@ -26,16 +26,12 @@ test('reads bold and # headings, and keeps the slips in order', () => {
   ])
 })
 
-test('drops a sentence with a vault link and keeps the text before it', () => {
-  assert.equal(parseSlips(NOTE)[0].text, 'Knit a hat!')
+test('drops a whole link whose title holds a full stop', () => {
+  assert.equal(parseSlips('## Crafty\n- Draw it! See [[Dr. Seuss ideas]] now.')[0].text, 'Draw it!')
 })
 
-test('skips an indented bullet', () => {
-  assert.ok(!parseSlips(NOTE).some((slip) => slip.text.includes('Sock inspo')))
-})
-
-test('keeps a long slip word for word', () => {
-  assert.equal(parseSlips(NOTE).at(-1).text, LONG)
+test('keeps the spacing of a slip with no link', () => {
+  assert.equal(parseSlips('## Crafty\n- Two  spaces.  Kept?')[0].text, 'Two  spaces.  Kept?')
 })
 
 test('refuses an unknown heading, naming it', () => {

@@ -425,13 +425,13 @@ export default {
   projects: [
     {
       title: "Resolution Bingo",
-      blurb: "New Year's resolutions, but make it bingo. Fill a card with goals, cross them off all year, and keep it on your lock screen.",
+      blurb: "Make your New Year's resolutions as a gamified bingo card!",
       href: "https://bingo.alicehli.com",
       thing: "bingoCard",
     },
     {
       title: "Read Roulette",
-      blurb: "Can't pick what to read next? Point it at your Goodreads want-to-read shelf and let it spin.",
+      blurb: "Can't pick what to read next? Point it at your Goodreads want-to-read shelf and let it rip.",
       href: "https://readroulette.alicehli.com",
       thing: "coverWheel",
       // Goodreads ids of a few five-star reads
@@ -439,7 +439,7 @@ export default {
     },
     {
       title: "Book Constellation",
-      blurb: "Every book I've ever read, as a galaxy. Each star is a book, and lines join the ones that share themes.",
+      blurb: "Every book I've read, represented in a galaxy. A star is a book, and books are thematically joined together.",
       href: "https://aliceinstories.com",
       thing: "galaxyPolaroid",
       caption: "my reading, from afar",

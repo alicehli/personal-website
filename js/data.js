@@ -446,13 +446,13 @@ export default {
     },
     {
       title: "Wat-do Jar",
-      blurb: "Bored? Shake the jar and do whatever the slip says.",
+      blurb: "Bored? Pull a slip from the jar and do what it says!",
       href: "/wat-do",
       thing: "jar",
     },
     {
       title: "Blind Date with a Book",
-      blurb: "Unwrap one of my favourite books without knowing what it is. All you get is three words.",
+      blurb: "Unwrap one of my favourite books without knowing what it is!",
       href: "/book-date",
       thing: "parcel",
     },

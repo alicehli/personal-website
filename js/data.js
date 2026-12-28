@@ -506,7 +506,7 @@ export default {
     greeting: "Greetings from my little corner of the internet C:",
     turnOver: "turn me over",
     turnBack: "back to the picture",
-    text: "If you've made it this far, please share your dankest meme",
+    text: "If you've made it this far, please share your dankest meme, your favourite book or one thing you're looking forward to this year!",
   },
 
   // Navigation. A link is active on its own path and anything below it, plus any `activeOn` paths.

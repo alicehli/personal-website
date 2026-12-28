@@ -1,7 +1,6 @@
 /**
- * Projects: each one is a thing left on the page (a paper card, a wheel of covers, a
- * polaroid, a jar, a parcel) that moves a little when you hover, with its name and blurb
- * underneath.
+ * Projects: each one is a thing left on the page that moves a little when you hover, with
+ * its name and blurb underneath.
  */
 
 import data from './data.js';

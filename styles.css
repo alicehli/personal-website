@@ -1036,6 +1036,10 @@ a.stamp:focus-visible {
     margin-bottom: 0.5rem;
 }
 
+.section-subtitle a {
+    white-space: nowrap;
+}
+
 /* Placeholder text ("Coming soon", "Trip not found") */
 .placeholder {
     text-align: center;

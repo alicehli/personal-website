@@ -11,6 +11,16 @@ import { parcelPieces } from './book-date.js';
 
 // What each project looks like, by its `thing` in data.projects
 const THINGS = {
+    wrappedBook: () => `
+        <span class="thing thing-book">
+            <span class="wrapped-page"><i></i><i></i><i></i><i></i></span>
+            <span class="wrapped-cover">
+                <span class="wrapped-title">Alice's<br />2026</span>
+                <small>BOOKSHELF WRAPPED</small>
+                <span class="wrapped-pile"><i></i><i></i><i></i></span>
+            </span>
+        </span>
+    `,
     // The pen line through the middle row is drawn on hover
     bingoCard: () => `
         <span class="thing thing-card">

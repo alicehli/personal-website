@@ -432,6 +432,12 @@ export default {
   // Projects page, in the order shown. `thing` picks how it's drawn (js/projects.js).
   projects: [
     {
+      title: "Bookshelf Wrapped",
+      blurb: "Your year in books, bound into a little book you can flip through and share.",
+      href: "https://bookshelfwrapped.com",
+      thing: "wrappedBook",
+    },
+    {
       title: "Resolution Bingo",
       blurb: "Make your goals as a gamified bingo card!",
       href: "https://bingo.alicehli.com",

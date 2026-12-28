@@ -2007,6 +2007,72 @@ a.stamp:focus-visible {
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* The closed book from bookshelfwrapped.com, whose cover lifts on hover */
+.thing-book {
+    width: min(68cqw, 60cqh);
+    aspect-ratio: 240 / 372;
+    container-type: inline-size;
+    perspective: 900px;
+    transform: rotate(-3deg);
+}
+
+.wrapped-page,
+.wrapped-cover {
+    position: absolute;
+    inset: 0;
+    border-radius: 3px 10px 10px 3px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.wrapped-page {
+    display: flex;
+    flex-direction: column;
+    gap: 9cqw;
+    padding: 22cqw 12cqw;
+    background: #fffdf8;
+}
+
+.wrapped-page i {
+    border-bottom: 2px dotted #9fb9d3;
+}
+
+.wrapped-cover {
+    display: flex;
+    flex-direction: column;
+    gap: 4cqw;
+    padding: 12cqw 10cqw 10cqw 14cqw;
+    background: #c9dcef;
+    box-shadow: inset 6cqw 0 0 rgba(0, 0, 0, 0.07), 0 8px 24px rgba(0, 0, 0, 0.18);
+    color: #23324a;
+    transform-origin: left center;
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.wrapped-title {
+    font: 500 15cqw/1.02 Georgia, serif;
+}
+
+.wrapped-cover small {
+    font: 500 4.6cqw var(--font-mono, monospace);
+    letter-spacing: 0.12em;
+}
+
+.wrapped-pile {
+    width: 34cqw;
+    margin: auto 0 0 auto;
+}
+
+.wrapped-pile i {
+    display: block;
+    height: 4cqw;
+    margin-top: 1px;
+    border-radius: 2px 1px 1px 2px;
+    background: #f5dcc4;
+}
+
+.wrapped-pile i:nth-child(2) { margin-left: 5%; background: #f3e7b8; }
+.wrapped-pile i:nth-child(3) { background: #2f5d8a; }
+
 .polaroid-window {
     display: block;
     overflow: hidden;
@@ -2034,6 +2100,7 @@ a.stamp:focus-visible {
     .thing-jar { transform: rotate(-7deg); }
     .thing-parcel { transform: rotate(-2deg) translateY(-6px); }
     .thing-parcel .parcel-twine { transform: translate(6%, -8%) rotate(8deg); }
+    .wrapped-cover { transform: rotateY(-32deg); }
 }
 
 /* Half-width columns, so a last row of two can sit in the middle */
@@ -2056,7 +2123,8 @@ a.stamp:focus-visible {
     .wheel,
     .card-pen path,
     .polaroid-window img,
-    .thing-parcel .parcel-twine {
+    .thing-parcel .parcel-twine,
+    .wrapped-cover {
         transition: none;
     }
 

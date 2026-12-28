@@ -433,7 +433,7 @@ export default {
   projects: [
     {
       title: "Resolution Bingo",
-      blurb: "Make your New Year's resolutions as a gamified bingo card!",
+      blurb: "Make your goals as a gamified bingo card!",
       href: "https://bingo.alicehli.com",
       thing: "bingoCard",
     },
@@ -506,7 +506,7 @@ export default {
     greeting: "Greetings from my little corner of the internet C:",
     turnOver: "turn me over",
     turnBack: "back to the picture",
-    text: "If you've made it this far, please message me your favourite book or one thing you're looking forward to this year :)",
+    text: "If you've made it this far, please share your dankest meme",
   },
 
   // Navigation. A link is active on its own path and anything below it, plus any `activeOn` paths.

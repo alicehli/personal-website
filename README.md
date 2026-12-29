@@ -11,6 +11,10 @@ Every project on [/projects](https://www.alicehli.com/projects) passes five test
 4. It's made from my lists.
 5. It ships in a week.
 
+## What search engines see
+
+The scripts build the nav, hero, bookshelf, projects and trips in the browser, so `node build-pages.mjs` writes the same markup into the HTML, along with each page's title, description, canonical, Open Graph and JSON-LD tags, `robots.txt` and `sitemap.xml`. Run it after changing `js/data.js` or `data/books.json` and commit what it writes; `node --test` fails while a page is out of date. Titles and descriptions live in `PAGES` in `build-pages.mjs`. The link preview image is `images/og.jpg` (1200x630), a screenshot of the home page.
+
 ## Wat-do Jar
 
 [/wat-do](https://www.alicehli.com/wat-do) shakes out one paper slip at a time. The slips are my Obsidian note plus `data/jar-more.md`. After changing either one, rebuild `data/jar.json` (needs Node 24.2 or later):

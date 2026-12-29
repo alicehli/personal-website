@@ -11,7 +11,11 @@ export function renderTrips() {
     const grid = $('.trips-grid');
     if (!grid) return;
 
-    grid.innerHTML = data.photoTrips.map(trip => `
+    grid.innerHTML = tripsMarkup();
+}
+
+export function tripsMarkup() {
+    return data.photoTrips.map(trip => `
         <a href="/gallery?trip=${trip.slug}" class="trip-card">
             <img src="/${trip.folder}/thumbs/${trip.cover}" alt="${trip.title}" loading="lazy" />
             <div class="trip-card-overlay">
@@ -33,7 +37,7 @@ export async function renderGallery() {
         return;
     }
 
-    document.title = `${trip.title} - Alice Li`;
+    document.title = `${trip.title} | Alice Li`;
     $('.gallery-subtitle').textContent = `${trip.title}, ${trip.year}`;
     $('.gallery-title').textContent = trip.title;
 

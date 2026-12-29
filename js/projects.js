@@ -52,7 +52,11 @@ export function renderProjects() {
     const list = $('.projects');
     if (!list) return;
 
-    list.innerHTML = data.projects.map(project => `
+    list.innerHTML = projectsMarkup();
+}
+
+export function projectsMarkup() {
+    return data.projects.map(project => `
         <a ${linkAttrs(project.href)} class="project">
             <span class="project-stage">${THINGS[project.thing](project)}</span>
             <h3 class="project-title">${project.title} <span class="project-arrow" aria-hidden="true">&rarr;</span></h3>

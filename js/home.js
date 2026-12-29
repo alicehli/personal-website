@@ -34,29 +34,43 @@ const withSheets = text => text.replace(/\{(\w+)\}/g, (_, key) => sheetTrigger(k
 
 const accent = (text, color) => `<span class="accent-${color}">${text}</span>`;
 
-function renderHero() {
+/**
+ * The hero's markup before any script runs, by the selector of the element it fills.
+ * build-pages.mjs writes it into index.html; renderHome writes the same on load.
+ */
+export function heroMarkup() {
     const { hero } = data;
-
-    $('.hero-subtitle').textContent = hero.subtitle;
-    $('.hero-title').innerHTML =
-        `${hero.title.text} ${hero.title.accents.map(a => accent(a.text, a.color)).join(' / ')}`;
-
-    renderDescription(hero.description);
-
-    $('.hero-meta').innerHTML = `
+    const { greeting, prefix, words, suffix } = hero.intro;
+    const sizers = words.map(w => `<span class="cycle-sizer" aria-hidden="true">${w}</span>`).join('');
+    const { text, expand } = hero.description;
+    return {
+        '.hero-subtitle': hero.subtitle,
+        '.hero-title': `${hero.title.text} ${hero.title.accents.map(a => accent(a.text, a.color)).join(' / ')}`,
+        '.hero-intro': `<span class="intro-greeting">${greeting}</span> <span class="intro-sentence">${prefix}<button class="cycle-word" type="button" title="Click for another">${sizers}<span class="cycle-current" aria-live="polite">${words[0]}</span></button>${suffix}</span>`,
+        '.hero-description': text.replace(/\{(\w+)\}/g, (_, key) =>
+            `<button class="stretch accent-${expand[key].color}" type="button" data-key="${key}">${expand[key].label}</button>`),
+        '.hero-notes': notesMarkup().html,
+        '.hero-meta': `
         <span class="contact-links">${data.contactLinks.map(contactLink).join('')}</span>
         <p class="hero-verse">“${hero.verse.text}” <span class="hero-verse-reference">${hero.verse.reference}</span></p>
-    `;
+    `,
+    };
+}
+
+function renderHero() {
+    const markup = heroMarkup();
+    $('.hero-subtitle').textContent = markup['.hero-subtitle'];
+    for (const selector of ['.hero-title', '.hero-meta']) $(selector).innerHTML = markup[selector];
+    renderDescription(data.hero.description, markup['.hero-description']);
 }
 
 /**
  * Stretchtext: a short sentence whose coloured phrases open up into the longer
  * version when clicked.
  */
-function renderDescription({ text, expand }) {
+function renderDescription({ expand }, markup) {
     const description = $('.hero-description');
-    description.innerHTML = text.replace(/\{(\w+)\}/g, (_, key) =>
-        `<button class="stretch accent-${expand[key].color}" type="button" data-key="${key}">${expand[key].label}</button>`);
+    description.innerHTML = markup;
 
     description.addEventListener('click', e => {
         const button = e.target.closest('.stretch');
@@ -75,10 +89,9 @@ function renderDescription({ text, expand }) {
  * or on click. The button is as wide as the longest word, so the line never moves.
  */
 function renderIntro() {
-    const { greeting, prefix, words, suffix } = data.hero.intro;
+    const { words } = data.hero.intro;
     const intro = $('.hero-intro');
-    const sizers = words.map(w => `<span class="cycle-sizer" aria-hidden="true">${w}</span>`).join('');
-    intro.innerHTML = `<span class="intro-greeting">${greeting}</span> <span class="intro-sentence">${prefix}<button class="cycle-word" type="button" title="Click for another">${sizers}<span class="cycle-current" aria-live="polite">${words[0]}</span></button>${suffix}</span>`;
+    intro.innerHTML = heroMarkup()['.hero-intro'];
 
     const button = $('.cycle-word', intro);
     const word = $('.cycle-current', button);
@@ -151,7 +164,8 @@ const PILE_TILT = [
     { r: 2, x: -12, y: 4 },
 ];
 
-function renderHeroNotes() {
+// The travel and type 2 fun lists, and every photo or video their phrases put on the pile
+function notesMarkup() {
     const { travel, type2Fun } = data.hero;
 
     // Everything that can go on the pile, in the order it appears in the text
@@ -166,8 +180,7 @@ function renderHeroNotes() {
         ? trigger(item.text, { ...item, alt: item.caption, group: 'fun' })
         : item.text;
 
-    const notes = $('.hero-notes');
-    notes.innerHTML = `
+    const html = `
         <div class="hero-notes-text">
             <p class="travel-intro">${withSheets(travel.intro)}</p>
             <ul>${travel.items.map(p => `<li>${placeLine(p)}</li>`).join('')}</ul>
@@ -176,6 +189,13 @@ function renderHeroNotes() {
             <ul>${type2Fun.items.map(item => `<li>${funLine(item)}</li>`).join('')}</ul>
         </div>
     `;
+    return { html, shots };
+}
+
+function renderHeroNotes() {
+    const { html, shots } = notesMarkup();
+    const notes = $('.hero-notes');
+    notes.innerHTML = html;
 
     // The pile sits beside the whole hero, not just these lists (see .hero-content)
     const pile = document.createElement('div');

@@ -3,8 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Alice Li - Photography">
-    <title>Photography - Alice Li</title>
+    <!-- build:head -->
+    <title>Photography | Alice Li</title>
+    <meta name="description" content="Photos from Alice Li’s trips: South Korea 2026, China 2026, Japan 2026, Turkey 2025, Canada 2025, Washington, DC 2025, Peeps 202X." />
+    <link rel="canonical" href="https://www.alicehli.com/photography" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alice Li" />
+    <meta property="og:title" content="Photography | Alice Li" />
+    <meta property="og:description" content="Photos from Alice Li’s trips: South Korea 2026, China 2026, Japan 2026, Turkey 2025, Canada 2025, Washington, DC 2025, Peeps 202X." />
+    <meta property="og:url" content="https://www.alicehli.com/photography" />
+    <meta property="og:image" content="https://www.alicehli.com/images/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Alice Li’s little corner of the internet" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Photography | Alice Li" />
+    <meta name="twitter:description" content="Photos from Alice Li’s trips: South Korea 2026, China 2026, Japan 2026, Turkey 2025, Canada 2025, Washington, DC 2025, Peeps 202X." />
+    <meta name="twitter:image" content="https://www.alicehli.com/images/og.jpg" />
+    <!-- /build:head -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +30,39 @@
 </head>
 <body>
     <nav>
-        <ul class="nav-links"></ul>
+        <ul class="nav-links"><!-- build:nav -->
+        <li>
+            <a href="/" class="nav-link">
+                <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                <span class="nav-label">Home</span>
+                <span class="nav-label-short">Home</span>
+            </a>
+        </li>
+    
+        <li>
+            <a href="/writing" class="nav-link">
+                <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>
+                <span class="nav-label">Writing</span>
+                <span class="nav-label-short">Writing</span>
+            </a>
+        </li>
+    
+        <li>
+            <a href="/photography" class="nav-link active">
+                <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><circle cx="12" cy="12" r="3"/></svg></span>
+                <span class="nav-label">Photography</span>
+                <span class="nav-label-short">Photos</span>
+            </a>
+        </li>
+    
+        <li>
+            <a href="/projects" class="nav-link">
+                <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.5 17 10H7z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></svg></span>
+                <span class="nav-label">Projects</span>
+                <span class="nav-label-short">Projects</span>
+            </a>
+        </li>
+    <!-- /build:nav --></ul>
     </nav>
 
     <section id="photography" class="portfolio-section">
@@ -22,9 +70,63 @@
             <div class="section-subtitle">Places I've been, things I've seen...</div>
             <h2 class="section-title">Photography</h2>
         </div>
-        <div class="trips-grid">
-            <!-- Populated by JavaScript -->
-        </div>
+        <div class="trips-grid"><!-- build:trips -->
+        <a href="/gallery?trip=south_korea" class="trip-card">
+            <img src="/images/2026_skorea/thumbs/DSC01006.JPG" alt="South Korea" loading="lazy" />
+            <div class="trip-card-overlay">
+                <h3 class="trip-card-title">South Korea</h3>
+                <span class="trip-card-year">2026</span>
+            </div>
+        </a>
+    
+        <a href="/gallery?trip=china" class="trip-card">
+            <img src="/images/2026_china/thumbs/DSC08391.JPG" alt="China" loading="lazy" />
+            <div class="trip-card-overlay">
+                <h3 class="trip-card-title">China</h3>
+                <span class="trip-card-year">2026</span>
+            </div>
+        </a>
+    
+        <a href="/gallery?trip=japan" class="trip-card">
+            <img src="/images/2026_japan/thumbs/DSC08808.JPG" alt="Japan" loading="lazy" />
+            <div class="trip-card-overlay">
+                <h3 class="trip-card-title">Japan</h3>
+                <span class="trip-card-year">2026</span>
+            </div>
+        </a>
+    
+        <a href="/gallery?trip=turkey" class="trip-card">
+            <img src="/images/2025_turkey/thumbs/DSC06397.JPG" alt="Turkey" loading="lazy" />
+            <div class="trip-card-overlay">
+                <h3 class="trip-card-title">Turkey</h3>
+                <span class="trip-card-year">2025</span>
+            </div>
+        </a>
+    
+        <a href="/gallery?trip=canada" class="trip-card">
+            <img src="/images/2025_canada/thumbs/DSC03704.JPG" alt="Canada" loading="lazy" />
+            <div class="trip-card-overlay">
+                <h3 class="trip-card-title">Canada</h3>
+                <span class="trip-card-year">2025</span>
+            </div>
+        </a>
+    
+        <a href="/gallery?trip=dc" class="trip-card">
+            <img src="/images/2025_dc/thumbs/DSC03411.JPG" alt="Washington, DC" loading="lazy" />
+            <div class="trip-card-overlay">
+                <h3 class="trip-card-title">Washington, DC</h3>
+                <span class="trip-card-year">2025</span>
+            </div>
+        </a>
+    
+        <a href="/gallery?trip=peeps" class="trip-card">
+            <img src="/images/202X_peeps/thumbs/DSC03195.JPG" alt="Peeps" loading="lazy" />
+            <div class="trip-card-overlay">
+                <h3 class="trip-card-title">Peeps</h3>
+                <span class="trip-card-year">202X</span>
+            </div>
+        </a>
+    <!-- /build:trips --></div>
     </section>
 
     <script type="module" src="/js/main.js"></script>

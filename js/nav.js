@@ -18,10 +18,13 @@ function isActive(link, path) {
 
 export function renderNav() {
     const list = $('.nav-links');
-    if (!list) return;
+    if (list) list.innerHTML = navMarkup(window.location.pathname);
+}
 
-    const path = normalize(window.location.pathname);
-    list.innerHTML = data.navLinks.map(link => `
+// The nav's links, with the one for `pathname` marked active
+export function navMarkup(pathname) {
+    const path = normalize(pathname);
+    return data.navLinks.map(link => `
         <li>
             <a ${linkAttrs(link.href)} class="nav-link${isActive(link, path) ? ' active' : ''}">
                 <span class="nav-icon">${icon(link.icon)}</span>

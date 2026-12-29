@@ -55,6 +55,13 @@ function shelfRow(year, books, latest) {
         </div>`;
 }
 
+// One shelf per year, newest year first
+export function shelfMarkup(books) {
+    const years = [...groupBy(books, b => b.read.slice(0, 4))].sort(([a], [b]) => b.localeCompare(a));
+    const latest = books.at(-1);   // books.json runs oldest to newest
+    return years.map(([year, list]) => shelfRow(year, list, latest)).join('');
+}
+
 export async function renderShelf() {
     const shelf = $('.bookshelf');
     if (!shelf) return;
@@ -70,9 +77,7 @@ export async function renderShelf() {
     }
 
     const byId = new Map(books.map(b => [b.id, b]));
-    const years = [...groupBy(books, b => b.read.slice(0, 4))].sort(([a], [b]) => b.localeCompare(a));
-    const latest = books.at(-1);   // books.json runs oldest to newest
-    shelf.innerHTML = years.map(([year, list]) => shelfRow(year, list, latest)).join('');
+    shelf.innerHTML = shelfMarkup(books);
 
     shelf.addEventListener('pointerover', onSpine(loadCover));
     shelf.addEventListener('focusin', onSpine(loadCover));

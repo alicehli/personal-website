@@ -20,10 +20,14 @@ export const contactLink = link => {
     return `<a ${linkAttrs(href)} class="contact-link" title="${link.email || link.label}">${icon(link.icon)}</a>`;
 };
 
-// Matches the CSS breakpoint where the photo pile turns into the deck
-export const narrow = matchMedia('(max-width: 900px)');
+// build-pages.mjs imports these modules in Node, where there is no screen: there
+// no query matches
+const media = query => globalThis.matchMedia?.(query) ?? { matches: false, addEventListener() {} };
 
-export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// Matches the CSS breakpoint where the photo pile turns into the deck
+export const narrow = media('(max-width: 900px)');
+
+export const reducedMotion = media('(prefers-reduced-motion: reduce)');
 
 // Opens a modal <dialog> that is removed on close. `opener` gets focus back; it's
 // passed in because Safari doesn't focus a clicked button, so document.activeElement

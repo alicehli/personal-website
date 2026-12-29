@@ -3,7 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alice Li - Software & Stories</title>
+    <!-- build:head -->
+    <title>Alice Li | Software Engineer</title>
+    <meta name="description" content="Alice Li is a software engineer in NYC, originally from Vancouver. She studied Computer Science and International Business at UBC and Politics and Government at Sciences Po, and builds playful projects about books and goals." />
+    <link rel="canonical" href="https://www.alicehli.com/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Alice Li" />
+    <meta property="og:title" content="Alice Li | Software Engineer" />
+    <meta property="og:description" content="Alice Li is a software engineer in NYC, originally from Vancouver. She studied Computer Science and International Business at UBC and Politics and Government at Sciences Po, and builds playful projects about books and goals." />
+    <meta property="og:url" content="https://www.alicehli.com/" />
+    <meta property="og:image" content="https://www.alicehli.com/images/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Alice Li’s little corner of the internet" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alice Li | Software Engineer" />
+    <meta name="twitter:description" content="Alice Li is a software engineer in NYC, originally from Vancouver. She studied Computer Science and International Business at UBC and Politics and Government at Sciences Po, and builds playful projects about books and goals." />
+    <meta name="twitter:image" content="https://www.alicehli.com/images/og.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://www.alicehli.com/","mainEntity":{"@type":"Person","name":"Alice Li","url":"https://www.alicehli.com/","jobTitle":"Software Engineer","homeLocation":{"@type":"Place","name":"New York, NY"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of British Columbia","sameAs":"https://www.ubc.ca"},{"@type":"CollegeOrUniversity","name":"Sciences Po","sameAs":"https://www.sciencespo.fr"}],"sameAs":["https://www.linkedin.com/in/alicehli/","https://github.com/alicehli","https://www.goodreads.com/alicehl"]}}</script>
+    <!-- /build:head -->
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -23,27 +41,64 @@
   <body>
     <!-- Navigation -->
     <nav>
-      <ul class="nav-links"></ul>
+      <ul class="nav-links"><!-- build:nav -->
+        <li>
+            <a href="/" class="nav-link active">
+                <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                <span class="nav-label">Home</span>
+                <span class="nav-label-short">Home</span>
+            </a>
+        </li>
+    
+        <li>
+            <a href="/writing" class="nav-link">
+                <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>
+                <span class="nav-label">Writing</span>
+                <span class="nav-label-short">Writing</span>
+            </a>
+        </li>
+    
+        <li>
+            <a href="/photography" class="nav-link">
+                <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><circle cx="12" cy="12" r="3"/></svg></span>
+                <span class="nav-label">Photography</span>
+                <span class="nav-label-short">Photos</span>
+            </a>
+        </li>
+    
+        <li>
+            <a href="/projects" class="nav-link">
+                <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.5 17 10H7z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></svg></span>
+                <span class="nav-label">Projects</span>
+                <span class="nav-label-short">Projects</span>
+            </a>
+        </li>
+    <!-- /build:nav --></ul>
     </nav>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
       <div class="hero-content">
-        <div class="hero-subtitle"><!-- Populated by JavaScript --></div>
-        <h1 class="hero-title"><!-- Populated by JavaScript --></h1>
-        <p class="hero-intro"><!-- Populated by JavaScript --></p>
+        <div class="hero-subtitle"><!-- build:hero-subtitle -->Welcome to my little corner of the internet C:<!-- /build:hero-subtitle --></div>
+        <h1 class="hero-title"><!-- build:hero-title -->My little <span class="accent-green">gallery</span> / <span class="accent-pink">notebook</span><!-- /build:hero-title --></h1>
+        <p class="hero-intro"><!-- build:hero-intro --><span class="intro-greeting">Hello, I'm Alice!</span> <span class="intro-sentence">I'm a <button class="cycle-word" type="button" title="Click for another"><span class="cycle-sizer" aria-hidden="true">software engineer</span><span class="cycle-sizer" aria-hidden="true">Canadian</span><span class="cycle-sizer" aria-hidden="true">Christian</span><span class="cycle-sizer" aria-hidden="true">fitness enthusiast</span><span class="cycle-current" aria-live="polite">software engineer</span></button> in NYC.</span><!-- /build:hero-intro --></p>
 
-        <div class="hero-description" id="hero-description">
-          <!-- Populated by JavaScript -->
-        </div>
+        <div class="hero-description" id="hero-description"><!-- build:hero-description -->I love <button class="stretch accent-green" type="button" data-key="arts">the arts</button>. I studied <button class="stretch accent-pink" type="button" data-key="politics">Politics and Government</button> and <button class="stretch accent-green" type="button" data-key="cs">Computer Science and International Business</button>.<!-- /build:hero-description --></div>
 
-        <div class="hero-notes">
-          <!-- Populated by JavaScript -->
+        <div class="hero-notes"><!-- build:hero-notes -->
+        <div class="hero-notes-text">
+            <p class="travel-intro">I'm always thinking about where I can explore next. I've been to <button type="button" class="note-trigger sheet-trigger" data-sheet="passport">30+ countries</button>, and <i>recently</i> I've:</p>
+            <ul><li>taken a <span class="note-trigger" tabindex="0" data-shot="0" data-group="travel">weekend trip to Dresden</span> from Berlin</li><li>watched sunrise from a <span class="note-trigger" tabindex="0" data-shot="1" data-group="travel">hot air balloon over Cappadocia</span></li><li>walked to <span class="note-trigger" tabindex="0" data-shot="2" data-group="travel">Tokyo Tower under the cherry blossoms</span></li><li><span class="note-trigger" tabindex="0" data-shot="3" data-group="travel">gotten engaged on the west coast of Mexico</span></li></ul>
+            <p>And I always make sure to go <span class="note-trigger" tabindex="0" data-shot="4" data-group="travel">home to Vancouver</span>.</p>
+            <p class="fun-intro">I'm also a sucker for type 2 (2.5?) fun. <i>Lately</i>, I've:</p>
+            <ul><li><span class="note-trigger" tabindex="0" data-shot="5" data-group="fun" data-video>been perfecting my backflip</span></li><li>started running in 2026 and recently finished my third half of the year!</li><li><span class="note-trigger" tabindex="0" data-shot="6" data-group="fun">climbed Half Dome</span></li><li><span class="note-trigger" tabindex="0" data-shot="7" data-group="fun">completed the Salkantay Trek in Peru</span></li><li><span class="note-trigger" tabindex="0" data-shot="8" data-group="fun" data-video>bungee jumped in Montreal</span></li></ul>
         </div>
+    <!-- /build:hero-notes --></div>
 
-        <div class="hero-meta">
-          <!-- Populated by JavaScript -->
-        </div>
+        <div class="hero-meta"><!-- build:hero-meta -->
+        <span class="contact-links"><a href="mailto:alicehli999 [at] gmail.com" class="contact-link" title="alicehli999 [at] gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a><a href="https://www.linkedin.com/in/alicehli/" target="_blank" rel="noopener noreferrer" class="contact-link" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://github.com/alicehli" target="_blank" rel="noopener noreferrer" class="contact-link" title="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a><a href="https://www.goodreads.com/alicehl" target="_blank" rel="noopener noreferrer" class="contact-link" title="Goodreads"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="16" width="18" height="5" rx="1"/><rect x="5" y="11" width="15" height="5" rx="1"/><rect x="4" y="6" width="14" height="5" rx="1"/><line x1="7" y1="16" x2="7" y2="21"/><line x1="16" y1="11" x2="16" y2="16"/><line x1="8" y1="6" x2="8" y2="11"/></svg></a></span>
+        <p class="hero-verse">“We love because he first loved us.” <span class="hero-verse-reference">1 John 4:19</span></p>
+    <!-- /build:hero-meta --></div>
       </div>
     </section>
 
@@ -53,7 +108,559 @@
         <div class="section-subtitle">every book I've read since 2023 · <a href="https://bookshelfwrapped.com/alice" target="_blank" rel="noopener noreferrer" class="note-trigger title-link" title="My year in books, as a story">my 2026, wrapped</a></div>
         <h2 class="section-title"><a href="https://aliceinstories.com" target="_blank" rel="noopener noreferrer" class="note-trigger title-link" title="Explore every book I've ever read">Reading is one of my only personality traits</a></h2>
       </div>
-      <div class="bookshelf"><!-- Populated by JavaScript --></div>
+      <div class="bookshelf"><!-- build:bookshelf -->
+        <div class="shelf-year">
+            <div class="shelf-label"><span class="shelf-label-year">2026</span>30 books</div>
+            <div class="shelf-scroll">
+                <div class="shelf">
+                    <span class="bookend"></span>
+                    
+                        <div class="shelf-month">
+                            <button type="button" class="spine five-star"
+        data-id="39927096" aria-label="Less by Andrew Sean Greer"
+        style="width: 22px; height: 155.825px; --cover-w: 103px"><span class="book-object" style="--spine: #b9d1d3; --ink: #1a1a1a"><span class="spine-face">Less</span><img class="book-cover" data-src="/images/book-covers/goodreads/39927096.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="40277241" aria-label="Brief Answers to the Big Questions by Stephen W. Hawking"
+        style="width: 22px; height: 173.4px; --cover-w: 114px"><span class="book-object" style="--spine: #084e94; --ink: #fafafa"><span class="spine-face">Brief Answers to the Big Questions</span><img class="book-cover" data-src="/images/book-covers/goodreads/40277241.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="58429156" aria-label="Rembrandt is in the Wind: Learning to Love Art through the Eyes of Faith by Russ Ramsey"
+        style="width: 22px; height: 173.4px; --cover-w: 114px"><span class="book-object" style="--spine: #4e453c; --ink: #fafafa"><span class="spine-face">Rembrandt is in the Wind</span><img class="book-cover" data-src="/images/book-covers/goodreads/58429156.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="52949264" aria-label="On Death (How to Find God) by Timothy J. Keller"
+        style="width: 16px; height: 143.2px; --cover-w: 95px"><span class="book-object" style="--spine: #6083a7; --ink: #fafafa"><span class="spine-face">On Death (How to Find God)</span><img class="book-cover" data-src="/images/book-covers/goodreads/52949264.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="56802275" aria-label="Elena Knows by Claudia Piñeiro"
+        style="width: 17px; height: 170.575px; --cover-w: 113px"><span class="book-object" style="--spine: #f4d107; --ink: #1a1a1a"><span class="spine-face">Elena Knows</span><img class="book-cover" data-src="/images/book-covers/goodreads/56802275.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Jan</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="18693771" aria-label="The Body Keeps the Score: Brain, Mind, and Body in the Healing of Trauma by Bessel van der Kolk"
+        style="width: 31px; height: 160.6px; --cover-w: 106px"><span class="book-object" style="--spine: #477aba; --ink: #fafafa"><span class="spine-face">The Body Keeps the Score</span><img class="book-cover" data-src="/images/book-covers/goodreads/18693771.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="41880609" aria-label="On Earth We're Briefly Gorgeous by Ocean Vuong"
+        style="width: 21px; height: 164.15px; --cover-w: 108px"><span class="book-object" style="--spine: #73746e; --ink: #fafafa"><span class="spine-face">On Earth We're Briefly Gorgeous</span><img class="book-cover" data-src="/images/book-covers/goodreads/41880609.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="61111274" aria-label="Hijab Butch Blues by Lamya H."
+        style="width: 23px; height: 156.1px; --cover-w: 103px"><span class="book-object" style="--spine: #be592f; --ink: #fafafa"><span class="spine-face">Hijab Butch Blues</span><img class="book-cover" data-src="/images/book-covers/goodreads/61111274.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Feb</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="13079982" aria-label="Fahrenheit 451 by Ray Bradbury"
+        style="width: 21px; height: 182.225px; --cover-w: 120px"><span class="book-object" style="--spine: #c0412a; --ink: #fafafa"><span class="spine-face">Fahrenheit 451</span><img class="book-cover" data-src="/images/book-covers/goodreads/13079982.jpg" alt="" /></span></button><button type="button" class="spine five-star"
+        data-id="1886" aria-label="Pride and Prejudice by Jane Austen"
+        style="width: 30px; height: 151.2px; --cover-w: 100px"><span class="book-object" style="--spine: #63514d; --ink: #fafafa"><span class="spine-face">Pride and Prejudice</span><img class="book-cover" data-src="/images/book-covers/goodreads/1886.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="53914938" aria-label="The Rose Code by Kate Quinn"
+        style="width: 40px; height: 165.4px; --cover-w: 109px"><span class="book-object" style="--spine: #d49739; --ink: #1a1a1a"><span class="spine-face">The Rose Code</span><img class="book-cover" data-src="/images/book-covers/goodreads/53914938.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Mar</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="209615830" aria-label="Viewfinder: A Memoir of Seeing and Being Seen by Jon M. Chu"
+        style="width: 24px; height: 174.6px; --cover-w: 115px"><span class="book-object" style="--spine: #e6c815; --ink: #1a1a1a"><span class="spine-face">Viewfinder</span><img class="book-cover" data-src="/images/book-covers/goodreads/209615830.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Apr</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="52283963" aria-label="The Mom Test: How to talk to customers &amp; learn if your business is a good idea when everyone is lying to you by Rob Fitzpatrick"
+        style="width: 16px; height: 161.45px; --cover-w: 107px"><span class="book-object" style="--spine: #df2774; --ink: #fafafa"><span class="spine-face">The Mom Test</span><img class="book-cover" data-src="/images/book-covers/goodreads/52283963.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="242376245" aria-label="Theo of Golden by Allen Levi"
+        style="width: 27px; height: 149.6px; --cover-w: 99px"><span class="book-object" style="--spine: #f6eee8; --ink: #1a1a1a"><span class="spine-face">Theo of Golden</span><img class="book-cover" data-src="/images/book-covers/goodreads/242376245.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="144405196" aria-label="The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI by Fei-Fei Li"
+        style="width: 25px; height: 166.4px; --cover-w: 110px"><span class="book-object" style="--spine: #2c3441; --ink: #fafafa"><span class="spine-face">The Worlds I See</span><img class="book-cover" data-src="/images/book-covers/goodreads/144405196.jpg" alt="" /></span></button><button type="button" class="spine five-star noted"
+        data-id="70720" aria-label="Le Petit Prince by Antoine de Saint-Exupéry"
+        style="width: 16px; height: 152.075px; --cover-w: 100px"><span class="book-object" style="--spine: #e4a871; --ink: #1a1a1a"><span class="spine-face">Le Petit Prince</span><img class="book-cover" data-src="/images/book-covers/goodreads/70720.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="11869272" aria-label="Behind the Beautiful Forevers: Life, Death, and Hope in a Mumbai Undercity by Katherine Boo"
+        style="width: 23px; height: 155.95px; --cover-w: 103px"><span class="book-object" style="--spine: #c4bca4; --ink: #1a1a1a"><span class="spine-face">Behind the Beautiful Forevers</span><img class="book-cover" data-src="/images/book-covers/goodreads/11869272.jpg" alt="" /></span></button><button type="button" class="spine five-star noted"
+        data-id="46199" aria-label="Letters to a Young Poet by Rainer Maria Rilke"
+        style="width: 15px; height: 178px; --cover-w: 117px"><span class="book-object" style="--spine: #d1ddea; --ink: #1a1a1a"><span class="spine-face">Letters to a Young Poet</span><img class="book-cover" data-src="/images/book-covers/goodreads/46199.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="406235" aria-label="Giovanni’s Room by James Baldwin"
+        style="width: 18px; height: 171.45px; --cover-w: 113px"><span class="book-object" style="--spine: #86d3e3; --ink: #1a1a1a"><span class="spine-face">Giovanni’s Room</span><img class="book-cover" data-src="/images/book-covers/goodreads/406235.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="57032570" aria-label="Notes on Grief by Chimamanda Ngozi Adichie"
+        style="width: 15px; height: 160.15px; --cover-w: 106px"><span class="book-object" style="--spine: #ae9b83; --ink: #1a1a1a"><span class="spine-face">Notes on Grief</span><img class="book-cover" data-src="/images/book-covers/goodreads/57032570.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="242693052" aria-label="Whistler by Ann Patchett"
+        style="width: 23px; height: 174.375px; --cover-w: 115px"><span class="book-object" style="--spine: #1d4566; --ink: #fafafa"><span class="spine-face">Whistler</span><img class="book-cover" data-src="/images/book-covers/goodreads/242693052.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="30631883" aria-label="Petit pays by Gaël Faye"
+        style="width: 20px; height: 145.6px; --cover-w: 96px"><span class="book-object" style="--spine: #5eb4df; --ink: #1a1a1a"><span class="spine-face">Petit pays</span><img class="book-cover" data-src="/images/book-covers/goodreads/30631883.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="223001257" aria-label="The Correspondent by Virginia Evans"
+        style="width: 23px; height: 183.125px; --cover-w: 121px"><span class="book-object" style="--spine: #e7e0d3; --ink: #1a1a1a"><span class="spine-face">The Correspondent</span><img class="book-cover" data-src="/images/book-covers/goodreads/223001257.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Oct</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="201114" aria-label="Sold by Patricia McCormick"
+        style="width: 22px; height: 164.7px; --cover-w: 109px"><span class="book-object" style="--spine: #7a5627; --ink: #fafafa"><span class="spine-face">Sold</span><img class="book-cover" data-src="/images/book-covers/goodreads/201114.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="18050143" aria-label="Zero to One: Notes on Startups, or How to Build the Future by Peter Thiel"
+        style="width: 19px; height: 153.875px; --cover-w: 102px"><span class="book-object" style="--spine: #6f8fb3; --ink: #fafafa"><span class="spine-face">Zero to One</span><img class="book-cover" data-src="/images/book-covers/goodreads/18050143.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="15688" aria-label="L'Étranger by Albert Camus"
+        style="width: 18px; height: 171.6px; --cover-w: 113px"><span class="book-object" style="--spine: #999594; --ink: #1a1a1a"><span class="spine-face">L'Étranger</span><img class="book-cover" data-src="/images/book-covers/goodreads/15688.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="43459657" aria-label="Silver in the Wood by Emily Tesh"
+        style="width: 15px; height: 178.8px; --cover-w: 118px"><span class="book-object" style="--spine: #151310; --ink: #fafafa"><span class="spine-face">Silver in the Wood</span><img class="book-cover" data-src="/images/book-covers/goodreads/43459657.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Nov</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="62919732" aria-label="Lady Tan's Circle of Women by Lisa See"
+        style="width: 26px; height: 166.8px; --cover-w: 110px"><span class="book-object" style="--spine: #9a7354; --ink: #fafafa"><span class="spine-face">Lady Tan's Circle of Women</span><img class="book-cover" data-src="/images/book-covers/goodreads/62919732.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="18416714" aria-label="Like Water for Chocolate by Laura Esquivel"
+        style="width: 21px; height: 155.125px; --cover-w: 102px"><span class="book-object" style="--spine: #938a57; --ink: #fafafa"><span class="spine-face">Like Water for Chocolate</span><img class="book-cover" data-src="/images/book-covers/goodreads/18416714.jpg" alt="" /></span></button><button type="button" class="spine latest"
+        data-id="5326" aria-label="A Christmas Carol by Charles Dickens"
+        style="width: 171.6px; height: 18px; --cover-w: 113px"><span class="book-object" style="--spine: #987155; --ink: #fafafa"><span class="spine-face">A Christmas Carol</span><img class="book-cover" data-src="/images/book-covers/goodreads/5326.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Dec</span>
+                        </div>
+                    <span class="bookend bookend-right"></span>
+                </div>
+            </div>
+        </div>
+        <div class="shelf-year">
+            <div class="shelf-label"><span class="shelf-label-year">2025</span>36 books</div>
+            <div class="shelf-scroll">
+                <div class="shelf">
+                    <span class="bookend"></span>
+                    
+                        <div class="shelf-month">
+                            <button type="button" class="spine noted"
+        data-id="51152447" aria-label="Caste: The Origins of Our Discontents by Isabel Wilkerson"
+        style="width: 32px; height: 187.9px; --cover-w: 124px"><span class="book-object" style="--spine: #464544; --ink: #fafafa"><span class="spine-face">Caste</span><img class="book-cover" data-src="/images/book-covers/goodreads/51152447.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="57271519" aria-label="The Missing README: A Guide for the New Software Engineer by Chris Riccomini"
+        style="width: 23px; height: 147.2px; --cover-w: 97px"><span class="book-object" style="--spine: #0aaeee; --ink: #fafafa"><span class="spine-face">The Missing README</span><img class="book-cover" data-src="/images/book-covers/goodreads/57271519.jpg" alt="" /></span></button><button type="button" class="spine five-star noted"
+        data-id="4373" aria-label="First They Killed My Father: A Daughter of Cambodia Remembers by Loung Ung"
+        style="width: 21px; height: 181.95px; --cover-w: 120px"><span class="book-object" style="--spine: #c86742; --ink: #fafafa"><span class="spine-face">First They Killed My Father</span><img class="book-cover" data-src="/images/book-covers/goodreads/4373.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="1858013" aria-label="The Reason for God: Belief in an Age of Skepticism by Timothy J. Keller"
+        style="width: 23px; height: 165.325px; --cover-w: 109px"><span class="book-object" style="--spine: #a1a1a2; --ink: #1a1a1a"><span class="spine-face">The Reason for God</span><img class="book-cover" data-src="/images/book-covers/goodreads/1858013.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Jan</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="53916142" aria-label="A Life on Our Planet: My Witness Statement and a Vision for the Future by David Attenborough"
+        style="width: 22px; height: 146.65px; --cover-w: 97px"><span class="book-object" style="--spine: #949391; --ink: #fafafa"><span class="spine-face">A Life on Our Planet</span><img class="book-cover" data-src="/images/book-covers/goodreads/53916142.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Feb</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine five-star noted"
+        data-id="41160292" aria-label="Exhalation by Ted Chiang"
+        style="width: 27px; height: 158.2px; --cover-w: 104px"><span class="book-object" style="--spine: #050606; --ink: #fafafa"><span class="spine-face">Exhalation</span><img class="book-cover" data-src="/images/book-covers/goodreads/41160292.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="9717" aria-label="The Unbearable Lightness of Being by Milan Kundera"
+        style="width: 24px; height: 156.85px; --cover-w: 104px"><span class="book-object" style="--spine: #99592c; --ink: #fafafa"><span class="spine-face">The Unbearable Lightness of Being</span><img class="book-cover" data-src="/images/book-covers/goodreads/9717.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="52701044" aria-label="Girl Decoded: A Scientist's Quest to Reclaim Our Humanity by Bringing Emotional Intelligence to Technology by Rana El Kaliouby"
+        style="width: 22px; height: 164.8px; --cover-w: 109px"><span class="book-object" style="--spine: #f0eb70; --ink: #1a1a1a"><span class="spine-face">Girl Decoded</span><img class="book-cover" data-src="/images/book-covers/goodreads/52701044.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Mar</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="19073499" aria-label="The Fire Next Time by James Baldwin"
+        style="width: 15px; height: 151.6px; --cover-w: 100px"><span class="book-object" style="--spine: #c1843a; --ink: #fafafa"><span class="spine-face">The Fire Next Time</span><img class="book-cover" data-src="/images/book-covers/goodreads/19073499.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="214331246" aria-label="Sunrise on the Reaping (The Hunger Games) by Suzanne Collins"
+        style="width: 27px; height: 149.55px; --cover-w: 99px"><span class="book-object" style="--spine: #543849; --ink: #fafafa"><span class="spine-face">Sunrise on the Reaping (The Hunger Games)</span><img class="book-cover" data-src="/images/book-covers/goodreads/214331246.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Apr</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="44428950" aria-label="That Will Never Work: The Birth of Netflix and the Amazing Life of an Idea by Marc Randolph"
+        style="width: 25px; height: 157.4px; --cover-w: 104px"><span class="book-object" style="--spine: #f3ebeb; --ink: #1a1a1a"><span class="spine-face">That Will Never Work</span><img class="book-cover" data-src="/images/book-covers/goodreads/44428950.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="220341389" aria-label="Everything Is Tuberculosis: The History and Persistence of Our Deadliest Infection by John Green"
+        style="width: 19px; height: 144.95px; --cover-w: 96px"><span class="book-object" style="--spine: #eed668; --ink: #1a1a1a"><span class="spine-face">Everything Is Tuberculosis</span><img class="book-cover" data-src="/images/book-covers/goodreads/220341389.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">May</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="223436601" aria-label="Careless People: A Cautionary Tale of Power, Greed, and Lost Idealism by Sarah Wynn-Williams"
+        style="width: 27px; height: 185.55px; --cover-w: 122px"><span class="book-object" style="--spine: #7497c1; --ink: #fafafa"><span class="spine-face">Careless People</span><img class="book-cover" data-src="/images/book-covers/goodreads/223436601.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="52845775" aria-label="Minor Feelings: An Asian American Reckoning by Cathy Park Hong"
+        style="width: 20px; height: 163.225px; --cover-w: 108px"><span class="book-object" style="--spine: #d3aa8c; --ink: #1a1a1a"><span class="spine-face">Minor Feelings</span><img class="book-cover" data-src="/images/book-covers/goodreads/52845775.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Jun</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine five-star"
+        data-id="217163697" aria-label="My Friends by Fredrik Backman"
+        style="width: 30px; height: 150.9px; --cover-w: 100px"><span class="book-object" style="--spine: #57727b; --ink: #fafafa"><span class="spine-face">My Friends</span><img class="book-cover" data-src="/images/book-covers/goodreads/217163697.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="60097022" aria-label="Forgive: Why Should I and How Can I? by Timothy J. Keller"
+        style="width: 21px; height: 182.25px; --cover-w: 120px"><span class="book-object" style="--spine: #aa977c; --ink: #1a1a1a"><span class="spine-face">Forgive</span><img class="book-cover" data-src="/images/book-covers/goodreads/60097022.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Jul</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="60811826" aria-label="I Who Have Never Known Men by Jacqueline Harpman"
+        style="width: 18px; height: 144.325px; --cover-w: 95px"><span class="book-object" style="--spine: #cc7464; --ink: #fafafa"><span class="spine-face">I Who Have Never Known Men</span><img class="book-cover" data-src="/images/book-covers/goodreads/60811826.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Aug</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="34051011" aria-label="Pachinko by Min Jin Lee"
+        style="width: 33px; height: 170.4px; --cover-w: 112px"><span class="book-object" style="--spine: #8da1ac; --ink: #1a1a1a"><span class="spine-face">Pachinko</span><img class="book-cover" data-src="/images/book-covers/goodreads/34051011.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="222725518" aria-label="Empire of AI: Dreams and Nightmares in Sam Altman's OpenAI by Karen Hao"
+        style="width: 33px; height: 170.525px; --cover-w: 113px"><span class="book-object" style="--spine: #eb9572; --ink: #1a1a1a"><span class="spine-face">Empire of AI</span><img class="book-cover" data-src="/images/book-covers/goodreads/222725518.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Sep</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="13589149" aria-label="Every Good Endeavor: Connecting Your Work to God's Plan for the World by Timothy J. Keller"
+        style="width: 23px; height: 147.2px; --cover-w: 97px"><span class="book-object" style="--spine: #a02d2e; --ink: #fafafa"><span class="spine-face">Every Good Endeavor</span><img class="book-cover" data-src="/images/book-covers/goodreads/13589149.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="157981748" aria-label="Supercommunicators: How to Unlock the Secret Language of Connection by Charles Duhigg"
+        style="width: 25px; height: 157px; --cover-w: 104px"><span class="book-object" style="--spine: #eadfdc; --ink: #1a1a1a"><span class="spine-face">Supercommunicators</span><img class="book-cover" data-src="/images/book-covers/goodreads/157981748.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="29780253" aria-label="Born a Crime: Stories from a South African Childhood by Trevor Noah"
+        style="width: 23px; height: 174.225px; --cover-w: 115px"><span class="book-object" style="--spine: #4f77a0; --ink: #fafafa"><span class="spine-face">Born a Crime</span><img class="book-cover" data-src="/images/book-covers/goodreads/29780253.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="157095669" aria-label="Hidden Potential: The Science of Achieving Greater Things by Adam Grant"
+        style="width: 24px; height: 183.6px; --cover-w: 121px"><span class="book-object" style="--spine: #f3e6e1; --ink: #1a1a1a"><span class="spine-face">Hidden Potential</span><img class="book-cover" data-src="/images/book-covers/goodreads/157095669.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="43352954" aria-label="This Is How You Lose the Time War by Amal El-Mohtar"
+        style="width: 20px; height: 154.225px; --cover-w: 102px"><span class="book-object" style="--spine: #b6d3da; --ink: #1a1a1a"><span class="spine-face">This Is How You Lose the Time War</span><img class="book-cover" data-src="/images/book-covers/goodreads/43352954.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="193388249" aria-label="Killers of the Flower Moon: The Osage Murders and the Birth of the FBI by David Grann"
+        style="width: 25px; height: 175.45px; --cover-w: 116px"><span class="book-object" style="--spine: #8b513f; --ink: #fafafa"><span class="spine-face">Killers of the Flower Moon</span><img class="book-cover" data-src="/images/book-covers/goodreads/193388249.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Oct</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="27161156" aria-label="Hillbilly Elegy: A Memoir of a Family and Culture in Crisis by J.D. Vance"
+        style="width: 22px; height: 164.6px; --cover-w: 109px"><span class="book-object" style="--spine: #898f8b; --ink: #fafafa"><span class="spine-face">Hillbilly Elegy</span><img class="book-cover" data-src="/images/book-covers/goodreads/27161156.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="24885533" aria-label="The Paper Menagerie and Other Stories by Ken Liu"
+        style="width: 30px; height: 160.25px; --cover-w: 106px"><span class="book-object" style="--spine: #ede8e6; --ink: #1a1a1a"><span class="spine-face">The Paper Menagerie and Other Stories</span><img class="book-cover" data-src="/images/book-covers/goodreads/24885533.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="223736214" aria-label="Breakneck: China's Quest to Engineer the Future by Dan Wang"
+        style="width: 23px; height: 165.2px; --cover-w: 109px"><span class="book-object" style="--spine: #9e998e; --ink: #1a1a1a"><span class="spine-face">Breakneck</span><img class="book-cover" data-src="/images/book-covers/goodreads/223736214.jpg" alt="" /></span></button><button type="button" class="spine five-star noted"
+        data-id="25899336" aria-label="When Breath Becomes Air by Paul Kalanithi"
+        style="width: 19px; height: 172.2px; --cover-w: 114px"><span class="book-object" style="--spine: #f4ece4; --ink: #1a1a1a"><span class="spine-face">When Breath Becomes Air</span><img class="book-cover" data-src="/images/book-covers/goodreads/25899336.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="42201995" aria-label="The Stationery Shop by Marjan Kamali"
+        style="width: 24px; height: 174.8px; --cover-w: 115px"><span class="book-object" style="--spine: #52515d; --ink: #fafafa"><span class="spine-face">The Stationery Shop</span><img class="book-cover" data-src="/images/book-covers/goodreads/42201995.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Nov</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="41338863" aria-label="The Deal of a Lifetime and Other Stories by Fredrik Backman"
+        style="width: 15px; height: 160.975px; --cover-w: 106px"><span class="book-object" style="--spine: #758492; --ink: #fafafa"><span class="spine-face">The Deal of a Lifetime and Other Stories</span><img class="book-cover" data-src="/images/book-covers/goodreads/41338863.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="36373463" aria-label="Us Against You by Fredrik Backman"
+        style="width: 30px; height: 160.2px; --cover-w: 106px"><span class="book-object" style="--spine: #2e5a9e; --ink: #fafafa"><span class="spine-face">Us Against You</span><img class="book-cover" data-src="/images/book-covers/goodreads/36373463.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="60318890" aria-label="The Winners by Fredrik Backman"
+        style="width: 40px; height: 183.775px; --cover-w: 121px"><span class="book-object" style="--spine: #2d238d; --ink: #fafafa"><span class="spine-face">The Winners</span><img class="book-cover" data-src="/images/book-covers/goodreads/60318890.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="10884247" aria-label="Swing Low: A Life by Miriam Toews"
+        style="width: 21px; height: 182px; --cover-w: 120px"><span class="book-object" style="--spine: #555f6f; --ink: #fafafa"><span class="spine-face">Swing Low</span><img class="book-cover" data-src="/images/book-covers/goodreads/10884247.jpg" alt="" /></span></button><button type="button" class="spine five-star noted"
+        data-id="213870084" aria-label="One Day, Everyone Will Have Always Been Against This by Omar El Akkad"
+        style="width: 19px; height: 163.2px; --cover-w: 108px"><span class="book-object" style="--spine: #f24134; --ink: #fafafa"><span class="spine-face">One Day, Everyone Will Have Always Been Against This</span><img class="book-cover" data-src="/images/book-covers/goodreads/213870084.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="34104392" aria-label="The Bright Hour: A Memoir of Living and Dying by Nina Riggs"
+        style="width: 23px; height: 174.2px; --cover-w: 115px"><span class="book-object" style="--spine: #f5e2bc; --ink: #1a1a1a"><span class="spine-face">The Bright Hour</span><img class="book-cover" data-src="/images/book-covers/goodreads/34104392.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Dec</span>
+                        </div>
+                    <span class="bookend bookend-right"></span>
+                </div>
+            </div>
+        </div>
+        <div class="shelf-year">
+            <div class="shelf-label"><span class="shelf-label-year">2024</span>42 books</div>
+            <div class="shelf-scroll">
+                <div class="shelf">
+                    <span class="bookend"></span>
+                    
+                        <div class="shelf-month">
+                            <button type="button" class="spine noted"
+        data-id="13650513" aria-label="The Problem of Pain by C.S. Lewis"
+        style="width: 17px; height: 180.05px; --cover-w: 119px"><span class="book-object" style="--spine: #389993; --ink: #fafafa"><span class="spine-face">The Problem of Pain</span><img class="book-cover" data-src="/images/book-covers/goodreads/13650513.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="35133922" aria-label="Educated by Tara Westover"
+        style="width: 26px; height: 148.8px; --cover-w: 98px"><span class="book-object" style="--spine: #dda872; --ink: #1a1a1a"><span class="spine-face">Educated</span><img class="book-cover" data-src="/images/book-covers/goodreads/35133922.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Jan</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine noted"
+        data-id="60654349" aria-label="Weyward by Emilia Hart"
+        style="width: 25px; height: 148.225px; --cover-w: 98px"><span class="book-object" style="--spine: #7b7f51; --ink: #fafafa"><span class="spine-face">Weyward</span><img class="book-cover" data-src="/images/book-covers/goodreads/60654349.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Feb</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine noted"
+        data-id="18386" aria-label="The Death of Ivan Ilych by Leo Tolstoy"
+        style="width: 15px; height: 151.15px; --cover-w: 100px"><span class="book-object" style="--spine: #32211d; --ink: #fafafa"><span class="spine-face">The Death of Ivan Ilych</span><img class="book-cover" data-src="/images/book-covers/goodreads/18386.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="6514" aria-label="The Bell Jar by Sylvia Plath"
+        style="width: 23px; height: 174.35px; --cover-w: 115px"><span class="book-object" style="--spine: #cebc6f; --ink: #1a1a1a"><span class="spine-face">The Bell Jar</span><img class="book-cover" data-src="/images/book-covers/goodreads/6514.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Mar</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="34563938" aria-label="Reset: My Fight for Inclusion and Lasting Change by Ellen Pao"
+        style="width: 22px; height: 173.85px; --cover-w: 115px"><span class="book-object" style="--spine: #ddecf8; --ink: #1a1a1a"><span class="spine-face">Reset</span><img class="book-cover" data-src="/images/book-covers/goodreads/34563938.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="91274427" aria-label="What You Are Looking for Is in the Library by Michiko Aoyama"
+        style="width: 24px; height: 147.6px; --cover-w: 97px"><span class="book-object" style="--spine: #908682; --ink: #fafafa"><span class="spine-face">What You Are Looking for Is in the Library</span><img class="book-cover" data-src="/images/book-covers/goodreads/91274427.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="61358638" aria-label="Poverty, by America by Matthew Desmond"
+        style="width: 23px; height: 174.1px; --cover-w: 115px"><span class="book-object" style="--spine: #090808; --ink: #fafafa"><span class="spine-face">Poverty, by America</span><img class="book-cover" data-src="/images/book-covers/goodreads/61358638.jpg" alt="" /></span></button><button type="button" class="spine five-star"
+        data-id="20696006" aria-label="Being Mortal: Medicine and What Matters in the End by Atul Gawande"
+        style="width: 23px; height: 174.05px; --cover-w: 115px"><span class="book-object" style="--spine: #f3e5d1; --ink: #1a1a1a"><span class="spine-face">Being Mortal</span><img class="book-cover" data-src="/images/book-covers/goodreads/20696006.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Apr</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="40603783" aria-label="The Defining Decade: Why Your Twenties Matter—And How to Make the Most of Them Now by Meg Jay"
+        style="width: 22px; height: 164.825px; --cover-w: 109px"><span class="book-object" style="--spine: #eff0f1; --ink: #1a1a1a"><span class="spine-face">The Defining Decade</span><img class="book-cover" data-src="/images/book-covers/goodreads/40603783.jpg" alt="" /></span></button><button type="button" class="spine five-star"
+        data-id="11472" aria-label="We Wish to Inform You That Tomorrow We Will Be Killed With Our Families: Stories from Rwanda by Philip Gourevitch"
+        style="width: 26px; height: 148.9px; --cover-w: 98px"><span class="book-object" style="--spine: #b3b4b4; --ink: #1a1a1a"><span class="spine-face">We Wish to Inform You That Tomorrow We Will Be Killed With Our Families</span><img class="book-cover" data-src="/images/book-covers/goodreads/11472.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="39860114" aria-label="Thanks a Thousand: A Gratitude Journey by A.J. Jacobs"
+        style="width: 17px; height: 171px; --cover-w: 113px"><span class="book-object" style="--spine: #ceb228; --ink: #1a1a1a"><span class="spine-face">Thanks a Thousand</span><img class="book-cover" data-src="/images/book-covers/goodreads/39860114.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="50403472" aria-label="Blockchain Chicken Farm: And Other Stories of Tech in China's Countryside by Xiaowei Wang"
+        style="width: 22px; height: 146.4px; --cover-w: 97px"><span class="book-object" style="--spine: #70756a; --ink: #fafafa"><span class="spine-face">Blockchain Chicken Farm</span><img class="book-cover" data-src="/images/book-covers/goodreads/50403472.jpg" alt="" /></span></button><button type="button" class="spine five-star"
+        data-id="33413128" aria-label="Beartown by Fredrik Backman"
+        style="width: 30px; height: 168.8px; --cover-w: 111px"><span class="book-object" style="--spine: #7fa49d; --ink: #1a1a1a"><span class="spine-face">Beartown</span><img class="book-cover" data-src="/images/book-covers/goodreads/33413128.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">May</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="210009" aria-label="Leadership on the Line: Staying Alive through the Dangers of Leading by Ronald A. Heifetz"
+        style="width: 21px; height: 146.3px; --cover-w: 97px"><span class="book-object" style="--spine: #e8b908; --ink: #1a1a1a"><span class="spine-face">Leadership on the Line</span><img class="book-cover" data-src="/images/book-covers/goodreads/210009.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="23403781" aria-label="Garden City: Work, Rest, and the Art of Being Human by John Mark Comer"
+        style="width: 25px; height: 157.05px; --cover-w: 104px"><span class="book-object" style="--spine: #d6d3c6; --ink: #1a1a1a"><span class="spine-face">Garden City</span><img class="book-cover" data-src="/images/book-covers/goodreads/23403781.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="1232" aria-label="The Shadow of the Wind by Carlos Ruiz Zafón"
+        style="width: 32px; height: 152.175px; --cover-w: 100px"><span class="book-object" style="--spine: #766855; --ink: #fafafa"><span class="spine-face">The Shadow of the Wind</span><img class="book-cover" data-src="/images/book-covers/goodreads/1232.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="4865" aria-label="How to Win Friends &amp; Influence People by Dale Carnegie"
+        style="width: 23px; height: 147.2px; --cover-w: 97px"><span class="book-object" style="--spine: #e95f5e; --ink: #fafafa"><span class="spine-face">How to Win Friends &amp; Influence People</span><img class="book-cover" data-src="/images/book-covers/goodreads/4865.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Jun</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="11138" aria-label="Mere Christianity by C.S. Lewis"
+        style="width: 19px; height: 180.775px; --cover-w: 119px"><span class="book-object" style="--spine: #d0d476; --ink: #1a1a1a"><span class="spine-face">Mere Christianity</span><img class="book-cover" data-src="/images/book-covers/goodreads/11138.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="44525305" aria-label="The Ride of a Lifetime: Lessons Learned from 15 Years as CEO of the Walt Disney Company by Robert Iger"
+        style="width: 22px; height: 173.8px; --cover-w: 115px"><span class="book-object" style="--spine: #676260; --ink: #fafafa"><span class="spine-face">The Ride of a Lifetime</span><img class="book-cover" data-src="/images/book-covers/goodreads/44525305.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="25135194" aria-label="Prisoners of Geography by Tim Marshall"
+        style="width: 22px; height: 173.4px; --cover-w: 114px"><span class="book-object" style="--spine: #6bb1d5; --ink: #1a1a1a"><span class="spine-face">Prisoners of Geography</span><img class="book-cover" data-src="/images/book-covers/goodreads/25135194.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Jul</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="61796680" aria-label="Recoding America: Why Government Is Failing in the Digital Age and How We Can Do Better by Jennifer Pahlka"
+        style="width: 25px; height: 157.4px; --cover-w: 104px"><span class="book-object" style="--spine: #15646f; --ink: #fafafa"><span class="spine-face">Recoding America</span><img class="book-cover" data-src="/images/book-covers/goodreads/61796680.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="112974860" aria-label="How to Know a Person: The Art of Seeing Others Deeply and Being Deeply Seen by David Brooks"
+        style="width: 24px; height: 156.65px; --cover-w: 103px"><span class="book-object" style="--spine: #ad4841; --ink: #fafafa"><span class="spine-face">How to Know a Person</span><img class="book-cover" data-src="/images/book-covers/goodreads/112974860.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="59900070" aria-label="Stay True by Hua Hsu"
+        style="width: 19px; height: 172.2px; --cover-w: 114px"><span class="book-object" style="--spine: #ee8e47; --ink: #1a1a1a"><span class="spine-face">Stay True</span><img class="book-cover" data-src="/images/book-covers/goodreads/59900070.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="54785515" aria-label="Four Thousand Weeks: Time Management for Mortals by Oliver Burkeman"
+        style="width: 21px; height: 182.125px; --cover-w: 120px"><span class="book-object" style="--spine: #e9e2ca; --ink: #1a1a1a"><span class="spine-face">Four Thousand Weeks</span><img class="book-cover" data-src="/images/book-covers/goodreads/54785515.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="128029" aria-label="A Thousand Splendid Suns by Khaled Hosseini"
+        style="width: 27px; height: 149.3px; --cover-w: 99px"><span class="book-object" style="--spine: #7f7e6b; --ink: #fafafa"><span class="spine-face">A Thousand Splendid Suns</span><img class="book-cover" data-src="/images/book-covers/goodreads/128029.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="18176747" aria-label="The Hard Thing About Hard Things: Building a Business When There Are No Easy Answers―Straight Talk on the Challenges of Entrepreneurship by Ben Horowitz"
+        style="width: 24px; height: 147.6px; --cover-w: 97px"><span class="book-object" style="--spine: #311912; --ink: #fafafa"><span class="spine-face">The Hard Thing About Hard Things</span><img class="book-cover" data-src="/images/book-covers/goodreads/18176747.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Aug</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine noted"
+        data-id="58784468" aria-label="Burn Rate: Launching a Startup and Losing My Mind by Andy Dunn"
+        style="width: 24px; height: 174.6px; --cover-w: 115px"><span class="book-object" style="--spine: #f7e24f; --ink: #1a1a1a"><span class="spine-face">Burn Rate</span><img class="book-cover" data-src="/images/book-covers/goodreads/58784468.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="40745" aria-label="Mindset: The New Psychology of Success by Carol S. Dweck"
+        style="width: 23px; height: 146.9px; --cover-w: 97px"><span class="book-object" style="--spine: #e6e8e9; --ink: #1a1a1a"><span class="spine-face">Mindset</span><img class="book-cover" data-src="/images/book-covers/goodreads/40745.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Sep</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine noted"
+        data-id="127305853" aria-label="The Women by Kristin Hannah"
+        style="width: 31px; height: 187.775px; --cover-w: 124px"><span class="book-object" style="--spine: #bd3f2d; --ink: #fafafa"><span class="spine-face">The Women</span><img class="book-cover" data-src="/images/book-covers/goodreads/127305853.jpg" alt="" /></span></button><button type="button" class="spine five-star noted"
+        data-id="39873868" aria-label="Out of the Gobi: My Story of China and America by Weijian Shan"
+        style="width: 33px; height: 179.525px; --cover-w: 118px"><span class="book-object" style="--spine: #958384; --ink: #fafafa"><span class="spine-face">Out of the Gobi</span><img class="book-cover" data-src="/images/book-covers/goodreads/39873868.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="17290807" aria-label="The Design of Everyday Things by Donald A. Norman"
+        style="width: 27px; height: 176.2px; --cover-w: 116px"><span class="book-object" style="--spine: #cbb73f; --ink: #1a1a1a"><span class="spine-face">The Design of Everyday Things</span><img class="book-cover" data-src="/images/book-covers/goodreads/17290807.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Oct</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine noted"
+        data-id="58733693" aria-label="Remarkably Bright Creatures by Shelby Van Pelt"
+        style="width: 26px; height: 167px; --cover-w: 110px"><span class="book-object" style="--spine: #4496af; --ink: #fafafa"><span class="spine-face">Remarkably Bright Creatures</span><img class="book-cover" data-src="/images/book-covers/goodreads/58733693.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="54503521" aria-label="A Thousand Brains: A New Theory of Intelligence by Jeff Hawkins"
+        style="width: 23px; height: 183.2px; --cover-w: 121px"><span class="book-object" style="--spine: #f2f2f2; --ink: #1a1a1a"><span class="spine-face">A Thousand Brains</span><img class="book-cover" data-src="/images/book-covers/goodreads/54503521.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="182095845" aria-label="Here After by Amy Lin"
+        style="width: 22px; height: 146.5px; --cover-w: 97px"><span class="book-object" style="--spine: #df362d; --ink: #fafafa"><span class="spine-face">Here After</span><img class="book-cover" data-src="/images/book-covers/goodreads/182095845.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="53239311" aria-label="The Happiest Man on Earth by Eddie Jaku"
+        style="width: 19px; height: 154px; --cover-w: 102px"><span class="book-object" style="--spine: #2f2e32; --ink: #fafafa"><span class="spine-face">The Happiest Man on Earth</span><img class="book-cover" data-src="/images/book-covers/goodreads/53239311.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Nov</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="12158480" aria-label="Why Nations Fail: The Origins of Power, Prosperity, and Poverty by Daron Acemoğlu"
+        style="width: 34px; height: 189.225px; --cover-w: 125px"><span class="book-object" style="--spine: #89a0a2; --ink: #1a1a1a"><span class="spine-face">Why Nations Fail</span><img class="book-cover" data-src="/images/book-covers/goodreads/12158480.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="52891090" aria-label="Gentle and Lowly: The Heart of Christ for Sinners and Sufferers by Dane C. Ortlund"
+        style="width: 20px; height: 172.6px; --cover-w: 114px"><span class="book-object" style="--spine: #a2a297; --ink: #1a1a1a"><span class="spine-face">Gentle and Lowly</span><img class="book-cover" data-src="/images/book-covers/goodreads/52891090.jpg" alt="" /></span></button><button type="button" class="spine five-star"
+        data-id="50887097" aria-label="Why Fish Don’t Exist: A Story of Loss, Love, and the Hidden Order of Life by Lulu Miller"
+        style="width: 20px; height: 181.625px; --cover-w: 120px"><span class="book-object" style="--spine: #084668; --ink: #fafafa"><span class="spine-face">Why Fish Don’t Exist</span><img class="book-cover" data-src="/images/book-covers/goodreads/50887097.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="902" aria-label="The Westing Game by Ellen Raskin"
+        style="width: 18px; height: 144.55px; --cover-w: 95px"><span class="book-object" style="--spine: #090806; --ink: #fafafa"><span class="spine-face">The Westing Game</span><img class="book-cover" data-src="/images/book-covers/goodreads/902.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="97412" aria-label="On the Shortness of Life: Life Is Long if You Know How to Use It (Penguin Great Ideas) by Seneca"
+        style="width: 15px; height: 169.65px; --cover-w: 112px"><span class="book-object" style="--spine: #f9f9f9; --ink: #1a1a1a"><span class="spine-face">On the Shortness of Life</span><img class="book-cover" data-src="/images/book-covers/goodreads/97412.jpg" alt="" /></span></button><button type="button" class="spine five-star"
+        data-id="195888874" aria-label="Daughters of Shandong by Eve J. Chung"
+        style="width: 28px; height: 186px; --cover-w: 123px"><span class="book-object" style="--spine: #a97767; --ink: #fafafa"><span class="spine-face">Daughters of Shandong</span><img class="book-cover" data-src="/images/book-covers/goodreads/195888874.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Dec</span>
+                        </div>
+                    <span class="bookend bookend-right"></span>
+                </div>
+            </div>
+        </div>
+        <div class="shelf-year">
+            <div class="shelf-label"><span class="shelf-label-year">2023</span>62 books</div>
+            <div class="shelf-scroll">
+                <div class="shelf">
+                    <span class="bookend"></span>
+                    
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="3153910" aria-label="The Art of Racing in the Rain by Garth Stein"
+        style="width: 25px; height: 175.4px; --cover-w: 116px"><span class="book-object" style="--spine: #4b505e; --ink: #fafafa"><span class="spine-face">The Art of Racing in the Rain</span><img class="book-cover" data-src="/images/book-covers/goodreads/3153910.jpg" alt="" /></span></button><button type="button" class="spine five-star"
+        data-id="59366244" aria-label="I'm Glad My Mom Died by Jennette McCurdy"
+        style="width: 24px; height: 165.675px; --cover-w: 109px"><span class="book-object" style="--spine: #edd4a2; --ink: #1a1a1a"><span class="spine-face">I'm Glad My Mom Died</span><img class="book-cover" data-src="/images/book-covers/goodreads/59366244.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="20170404" aria-label="Station Eleven by Emily St. John Mandel"
+        style="width: 25px; height: 166.325px; --cover-w: 110px"><span class="book-object" style="--spine: #33292c; --ink: #fafafa"><span class="spine-face">Station Eleven</span><img class="book-cover" data-src="/images/book-covers/goodreads/20170404.jpg" alt="" /></span></button><button type="button" class="spine five-star"
+        data-id="55145261" aria-label="The Anthropocene Reviewed: Essays on a Human-Centered Planet by John Green"
+        style="width: 24px; height: 174.6px; --cover-w: 115px"><span class="book-object" style="--spine: #be592f; --ink: #fafafa"><span class="spine-face">The Anthropocene Reviewed</span><img class="book-cover" data-src="/images/book-covers/goodreads/55145261.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="6396997" aria-label="The Old Man and the Sea by Ernest Hemingway"
+        style="width: 16px; height: 179.2px; --cover-w: 118px"><span class="book-object" style="--spine: #277377; --ink: #fafafa"><span class="spine-face">The Old Man and the Sea</span><img class="book-cover" data-src="/images/book-covers/goodreads/6396997.jpg" alt="" /></span></button><button type="button" class="spine five-star"
+        data-id="18521" aria-label="A Room of One’s Own by Virginia Woolf"
+        style="width: 15px; height: 160.8px; --cover-w: 106px"><span class="book-object" style="--spine: #605e85; --ink: #fafafa"><span class="spine-face">A Room of One’s Own</span><img class="book-cover" data-src="/images/book-covers/goodreads/18521.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="25744928" aria-label="Deep Work: Rules for Focused Success in a Distracted World by Cal Newport"
+        style="width: 23px; height: 183.4px; --cover-w: 121px"><span class="book-object" style="--spine: #bb9c15; --ink: #1a1a1a"><span class="spine-face">Deep Work</span><img class="book-cover" data-src="/images/book-covers/goodreads/25744928.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="957691" aria-label="Exercices de style by Raymond Queneau"
+        style="width: 17px; height: 144px; --cover-w: 95px"><span class="book-object" style="--spine: #c6c9cc; --ink: #1a1a1a"><span class="spine-face">Exercices de style</span><img class="book-cover" data-src="/images/book-covers/goodreads/957691.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="33917107" aria-label="On Tyranny: Twenty Lessons from the Twentieth Century by Timothy Snyder"
+        style="width: 16px; height: 170.175px; --cover-w: 112px"><span class="book-object" style="--spine: #e4d2c9; --ink: #1a1a1a"><span class="spine-face">On Tyranny</span><img class="book-cover" data-src="/images/book-covers/goodreads/33917107.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="13214" aria-label="I Know Why the Caged Bird Sings by Maya Angelou"
+        style="width: 23px; height: 156.225px; --cover-w: 103px"><span class="book-object" style="--spine: #d48f41; --ink: #1a1a1a"><span class="spine-face">I Know Why the Caged Bird Sings</span><img class="book-cover" data-src="/images/book-covers/goodreads/13214.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="13425570" aria-label="How Will You Measure Your Life? by Clayton M. Christensen"
+        style="width: 21px; height: 164px; --cover-w: 108px"><span class="book-object" style="--spine: #dc8271; --ink: #1a1a1a"><span class="spine-face">How Will You Measure Your Life?</span><img class="book-cover" data-src="/images/book-covers/goodreads/13425570.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="1352562" aria-label="Alcools by Guillaume Apollinaire"
+        style="width: 19px; height: 144.75px; --cover-w: 96px"><span class="book-object" style="--spine: #e8e5e9; --ink: #1a1a1a"><span class="spine-face">Alcools</span><img class="book-cover" data-src="/images/book-covers/goodreads/1352562.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Jan</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="286957" aria-label="The Yellow Wall-Paper by Charlotte Perkins Gilman"
+        style="width: 15px; height: 141.55px; --cover-w: 93px"><span class="book-object" style="--spine: #b89853; --ink: #1a1a1a"><span class="spine-face">The Yellow Wall-Paper</span><img class="book-cover" data-src="/images/book-covers/goodreads/286957.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="3276686" aria-label="Capitale de la douleur by Paul Éluard"
+        style="width: 20px; height: 181.675px; --cover-w: 120px"><span class="book-object" style="--spine: #d3c9c1; --ink: #1a1a1a"><span class="spine-face">Capitale de la douleur</span><img class="book-cover" data-src="/images/book-covers/goodreads/3276686.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="27220736" aria-label="Shoe Dog: A Memoir by the Creator of Nike by Phil Knight"
+        style="width: 28px; height: 168px; --cover-w: 111px"><span class="book-object" style="--spine: #572316; --ink: #fafafa"><span class="spine-face">Shoe Dog</span><img class="book-cover" data-src="/images/book-covers/goodreads/27220736.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="22628" aria-label="The Perks of Being a Wallflower by Stephen Chbosky"
+        style="width: 21px; height: 146px; --cover-w: 96px"><span class="book-object" style="--spine: #c9dd13; --ink: #1a1a1a"><span class="spine-face">The Perks of Being a Wallflower</span><img class="book-cover" data-src="/images/book-covers/goodreads/22628.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="40611510" aria-label="The Last Lecture by Randy Pausch"
+        style="width: 20px; height: 181.425px; --cover-w: 120px"><span class="book-object" style="--spine: #352c1b; --ink: #fafafa"><span class="spine-face">The Last Lecture</span><img class="book-cover" data-src="/images/book-covers/goodreads/40611510.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="26198890" aria-label="Only Humans Need Apply: Winners and Losers in the Age of Smart Machines – Thriving with Technology in an Automated Future by Thomas H. Davenport"
+        style="width: 23px; height: 156.2px; --cover-w: 103px"><span class="book-object" style="--spine: #d1c8b8; --ink: #1a1a1a"><span class="spine-face">Only Humans Need Apply</span><img class="book-cover" data-src="/images/book-covers/goodreads/26198890.jpg" alt="" /></span></button><button type="button" class="spine five-star"
+        data-id="34066798" aria-label="A Gentleman in Moscow by Amor Towles"
+        style="width: 33px; height: 152.375px; --cover-w: 101px"><span class="book-object" style="--spine: #635f6a; --ink: #fafafa"><span class="spine-face">A Gentleman in Moscow</span><img class="book-cover" data-src="/images/book-covers/goodreads/34066798.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="22738563" aria-label="We Should All Be Feminists by Chimamanda Ngozi Adichie"
+        style="width: 15px; height: 141.3px; --cover-w: 93px"><span class="book-object" style="--spine: #ebe0c8; --ink: #1a1a1a"><span class="spine-face">We Should All Be Feminists</span><img class="book-cover" data-src="/images/book-covers/goodreads/22738563.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Feb</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="58916147" aria-label="Tomorrow, and Tomorrow, and Tomorrow by Gabrielle Zevin"
+        style="width: 29px; height: 186.45px; --cover-w: 123px"><span class="book-object" style="--spine: #a5aaa1; --ink: #1a1a1a"><span class="spine-face">Tomorrow, and Tomorrow, and Tomorrow</span><img class="book-cover" data-src="/images/book-covers/goodreads/58916147.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="17204679" aria-label="Man's Search for Meaning by Viktor E. Frankl"
+        style="width: 19px; height: 144.7px; --cover-w: 96px"><span class="book-object" style="--spine: #9396b1; --ink: #1a1a1a"><span class="spine-face">Man's Search for Meaning</span><img class="book-cover" data-src="/images/book-covers/goodreads/17204679.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="16299" aria-label="And Then There Were None by Agatha Christie"
+        style="width: 22px; height: 164.6px; --cover-w: 109px"><span class="book-object" style="--spine: #9b141a; --ink: #fafafa"><span class="spine-face">And Then There Were None</span><img class="book-cover" data-src="/images/book-covers/goodreads/16299.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="38212111" aria-label="Machine, Platform, Crowd: Harnessing Our Digital Future by Andrew McAfee"
+        style="width: 29px; height: 150.4px; --cover-w: 99px"><span class="book-object" style="--spine: #933442; --ink: #fafafa"><span class="spine-face">Machine, Platform, Crowd</span><img class="book-cover" data-src="/images/book-covers/goodreads/38212111.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="1617" aria-label="Night by Elie Wiesel"
+        style="width: 15px; height: 161px; --cover-w: 106px"><span class="book-object" style="--spine: #a3a6a5; --ink: #1a1a1a"><span class="spine-face">Night</span><img class="book-cover" data-src="/images/book-covers/goodreads/1617.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="32620332" aria-label="The Seven Husbands of Evelyn Hugo by Taylor Jenkins Reid"
+        style="width: 28px; height: 176.725px; --cover-w: 117px"><span class="book-object" style="--spine: #2b7c42; --ink: #fafafa"><span class="spine-face">The Seven Husbands of Evelyn Hugo</span><img class="book-cover" data-src="/images/book-covers/goodreads/32620332.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Mar</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine noted"
+        data-id="59149035" aria-label="All That Moves Us: A Pediatric Neurosurgeon, His Young Patients, and Their Stories of Grace and Resilience by Jay Wellons"
+        style="width: 23px; height: 183.2px; --cover-w: 121px"><span class="book-object" style="--spine: #357279; --ink: #fafafa"><span class="spine-face">All That Moves Us</span><img class="book-cover" data-src="/images/book-covers/goodreads/59149035.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="264158" aria-label="The Raven by Edgar Allan Poe"
+        style="width: 15px; height: 177.6px; --cover-w: 117px"><span class="book-object" style="--spine: #138b92; --ink: #fafafa"><span class="spine-face">The Raven</span><img class="book-cover" data-src="/images/book-covers/goodreads/264158.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="19288043" aria-label="Gone Girl by Gillian Flynn"
+        style="width: 29px; height: 177.375px; --cover-w: 117px"><span class="book-object" style="--spine: #130f0f; --ink: #fafafa"><span class="spine-face">Gone Girl</span><img class="book-cover" data-src="/images/book-covers/goodreads/19288043.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Apr</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="58065033" aria-label="Lessons in Chemistry by Bonnie Garmus"
+        style="width: 28px; height: 176.75px; --cover-w: 117px"><span class="book-object" style="--spine: #f2835f; --ink: #1a1a1a"><span class="spine-face">Lessons in Chemistry</span><img class="book-cover" data-src="/images/book-covers/goodreads/58065033.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="35249663" aria-label="Inspired: How to Create Tech Products Customers Love by Marty Cagan"
+        style="width: 26px; height: 148.725px; --cover-w: 98px"><span class="book-object" style="--spine: #f6f4ee; --ink: #1a1a1a"><span class="spine-face">Inspired</span><img class="book-cover" data-src="/images/book-covers/goodreads/35249663.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="57390604" aria-label="As Long as the Lemon Trees Grow by Zoulfa Katouh"
+        style="width: 29px; height: 168.425px; --cover-w: 111px"><span class="book-object" style="--spine: #3f6f8f; --ink: #fafafa"><span class="spine-face">As Long as the Lemon Trees Grow</span><img class="book-cover" data-src="/images/book-covers/goodreads/57390604.jpg" alt="" /></span></button><button type="button" class="spine five-star"
+        data-id="17899948" aria-label="Rebecca by Daphne du Maurier"
+        style="width: 30px; height: 187.225px; --cover-w: 124px"><span class="book-object" style="--spine: #1f120f; --ink: #fafafa"><span class="spine-face">Rebecca</span><img class="book-cover" data-src="/images/book-covers/goodreads/17899948.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">May</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="36739769" aria-label="The Third Door: The Wild Quest to Uncover How the World's Most Successful People Launched Their Careers by Alex Banayan"
+        style="width: 25px; height: 157px; --cover-w: 104px"><span class="book-object" style="--spine: #303232; --ink: #fafafa"><span class="spine-face">The Third Door</span><img class="book-cover" data-src="/images/book-covers/goodreads/36739769.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="38212110" aria-label="Technically Wrong: Sexist Apps, Biased Algorithms, and Other Threats of Toxic Tech by Sara Wachter-Boettcher"
+        style="width: 21px; height: 181.8px; --cover-w: 120px"><span class="book-object" style="--spine: #f0e6da; --ink: #1a1a1a"><span class="spine-face">Technically Wrong</span><img class="book-cover" data-src="/images/book-covers/goodreads/38212110.jpg" alt="" /></span></button><button type="button" class="spine five-star"
+        data-id="56109610" aria-label="The Rape of Nanking: The Forgotten Holocaust Of World War II by Iris Shun-Ru Chang"
+        style="width: 25px; height: 157.45px; --cover-w: 104px"><span class="book-object" style="--spine: #9d5145; --ink: #fafafa"><span class="spine-face">The Rape of Nanking</span><img class="book-cover" data-src="/images/book-covers/goodreads/56109610.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="64377781" aria-label="Escape from Mariupol: A Survivor's True Story by Adoriana Marik"
+        style="width: 20px; height: 145.45px; --cover-w: 96px"><span class="book-object" style="--spine: #8b8882; --ink: #fafafa"><span class="spine-face">Escape from Mariupol</span><img class="book-cover" data-src="/images/book-covers/goodreads/64377781.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="3228917" aria-label="Outliers: The Story of Success by Malcolm Gladwell"
+        style="width: 24px; height: 174.725px; --cover-w: 115px"><span class="book-object" style="--spine: #f8f7f8; --ink: #1a1a1a"><span class="spine-face">Outliers</span><img class="book-cover" data-src="/images/book-covers/goodreads/3228917.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Jun</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="59357120" aria-label="Yellowface by R.F. Kuang"
+        style="width: 25px; height: 148.225px; --cover-w: 98px"><span class="book-object" style="--spine: #f5d208; --ink: #1a1a1a"><span class="spine-face">Yellowface</span><img class="book-cover" data-src="/images/book-covers/goodreads/59357120.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="41104077" aria-label="Invisible Women: Data Bias in a World Designed for Men by Caroline Criado Pérez"
+        style="width: 30px; height: 151.2px; --cover-w: 100px"><span class="book-object" style="--spine: #d9d1ca; --ink: #1a1a1a"><span class="spine-face">Invisible Women</span><img class="book-cover" data-src="/images/book-covers/goodreads/41104077.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="4900" aria-label="Heart of Darkness by Joseph Conrad"
+        style="width: 19px; height: 144.7px; --cover-w: 96px"><span class="book-object" style="--spine: #939393; --ink: #fafafa"><span class="spine-face">Heart of Darkness</span><img class="book-cover" data-src="/images/book-covers/goodreads/4900.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="6493208" aria-label="The Immortal Life of Henrietta Lacks by Rebecca Skloot"
+        style="width: 27px; height: 167.25px; --cover-w: 110px"><span class="book-object" style="--spine: #e26339; --ink: #fafafa"><span class="spine-face">The Immortal Life of Henrietta Lacks</span><img class="book-cover" data-src="/images/book-covers/goodreads/6493208.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="36288143" aria-label="Brotopia: Breaking Up the Boys' Club of Silicon Valley by Emily Chang"
+        style="width: 25px; height: 157.375px; --cover-w: 104px"><span class="book-object" style="--spine: #d8c72c; --ink: #1a1a1a"><span class="spine-face">Brotopia</span><img class="book-cover" data-src="/images/book-covers/goodreads/36288143.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Jul</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="28257707" aria-label="The Subtle Art of Not Giving a F*ck: A Counterintuitive Approach to Living a Good Life by Mark Manson"
+        style="width: 20px; height: 145.3px; --cover-w: 96px"><span class="book-object" style="--spine: #dc5e27; --ink: #fafafa"><span class="spine-face">The Subtle Art of Not Giving a F*ck</span><img class="book-cover" data-src="/images/book-covers/goodreads/28257707.jpg" alt="" /></span></button><button type="button" class="spine five-star"
+        data-id="28921" aria-label="The Remains of the Day by Kazuo Ishiguro"
+        style="width: 22px; height: 164.45px; --cover-w: 109px"><span class="book-object" style="--spine: #bbbd79; --ink: #1a1a1a"><span class="spine-face">The Remains of the Day</span><img class="book-cover" data-src="/images/book-covers/goodreads/28921.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="31409135" aria-label="The Radium Girls: The Dark Story of America’s Shining Women by Kate Moore"
+        style="width: 32px; height: 178.975px; --cover-w: 118px"><span class="book-object" style="--spine: #4f8d43; --ink: #fafafa"><span class="spine-face">The Radium Girls</span><img class="book-cover" data-src="/images/book-covers/goodreads/31409135.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="62919394" aria-label="Ripe by Sarah Rose Etter"
+        style="width: 23px; height: 156.2px; --cover-w: 103px"><span class="book-object" style="--spine: #6c393d; --ink: #fafafa"><span class="spine-face">Ripe</span><img class="book-cover" data-src="/images/book-covers/goodreads/62919394.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="54814676" aria-label="Crying in H Mart by Michelle Zauner"
+        style="width: 22px; height: 146.4px; --cover-w: 97px"><span class="book-object" style="--spine: #e02a27; --ink: #fafafa"><span class="spine-face">Crying in H Mart</span><img class="book-cover" data-src="/images/book-covers/goodreads/54814676.jpg" alt="" /></span></button><button type="button" class="spine five-star noted"
+        data-id="50196744" aria-label="Know My Name: A Memoir by Chanel Miller"
+        style="width: 27px; height: 158.6px; --cover-w: 105px"><span class="book-object" style="--spine: #25575e; --ink: #fafafa"><span class="spine-face">Know My Name</span><img class="book-cover" data-src="/images/book-covers/goodreads/50196744.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="278227" aria-label="How We Survived Communism and Even Laughed by Slavenka Drakulić"
+        style="width: 19px; height: 153.925px; --cover-w: 102px"><span class="book-object" style="--spine: #6a191a; --ink: #fafafa"><span class="spine-face">How We Survived Communism and Even Laughed</span><img class="book-cover" data-src="/images/book-covers/goodreads/278227.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="46041199" aria-label="Kim Jiyoung, Born 1982 by Cho Nam-Joo"
+        style="width: 17px; height: 180.075px; --cover-w: 119px"><span class="book-object" style="--spine: #99a2a0; --ink: #1a1a1a"><span class="spine-face">Kim Jiyoung, Born 1982</span><img class="book-cover" data-src="/images/book-covers/goodreads/46041199.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Aug</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="108428" aria-label="Are Prisons Obsolete? by Angela Y. Davis"
+        style="width: 16px; height: 152.2px; --cover-w: 100px"><span class="book-object" style="--spine: #6d645c; --ink: #fafafa"><span class="spine-face">Are Prisons Obsolete?</span><img class="book-cover" data-src="/images/book-covers/goodreads/108428.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="43889703" aria-label="The Man Who Solved the Market: How Jim Simons Launched the Quant Revolution by Gregory Zuckerman"
+        style="width: 26px; height: 166.975px; --cover-w: 110px"><span class="book-object" style="--spine: #373731; --ink: #fafafa"><span class="spine-face">The Man Who Solved the Market</span><img class="book-cover" data-src="/images/book-covers/goodreads/43889703.jpg" alt="" /></span></button><button type="button" class="spine noted"
+        data-id="80571" aria-label="American Prometheus: The Triumph and Tragedy of J. Robert Oppenheimer by Kai Bird"
+        style="width: 40px; height: 167.025px; --cover-w: 110px"><span class="book-object" style="--spine: #937973; --ink: #fafafa"><span class="spine-face">American Prometheus</span><img class="book-cover" data-src="/images/book-covers/goodreads/80571.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Sep</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="60321447" aria-label="Chip War: The Fight for the World's Most Critical Technology by Chris Miller"
+        style="width: 30px; height: 150.775px; --cover-w: 100px"><span class="book-object" style="--spine: #f2ece5; --ink: #1a1a1a"><span class="spine-face">Chip War</span><img class="book-cover" data-src="/images/book-covers/goodreads/60321447.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="4671" aria-label="The Great Gatsby by F. Scott Fitzgerald"
+        style="width: 18px; height: 144.5px; --cover-w: 95px"><span class="book-object" style="--spine: #415887; --ink: #fafafa"><span class="spine-face">The Great Gatsby</span><img class="book-cover" data-src="/images/book-covers/goodreads/4671.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="41881472" aria-label="The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness by Morgan Housel"
+        style="width: 21px; height: 155.05px; --cover-w: 102px"><span class="book-object" style="--spine: #e4e6e3; --ink: #1a1a1a"><span class="spine-face">The Psychology of Money</span><img class="book-cover" data-src="/images/book-covers/goodreads/41881472.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Oct</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="60784614" aria-label="Cobalt Red: How the Blood of the Congo Powers Our Lives by Siddharth Kara"
+        style="width: 23px; height: 183.2px; --cover-w: 121px"><span class="book-object" style="--spine: #886c62; --ink: #fafafa"><span class="spine-face">Cobalt Red</span><img class="book-cover" data-src="/images/book-covers/goodreads/60784614.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="31944953" aria-label="When I Grow Up I Want to Be a List of Further Possibilities by Chen Chen"
+        style="width: 15px; height: 142.4px; --cover-w: 94px"><span class="book-object" style="--spine: #2a2122; --ink: #fafafa"><span class="spine-face">When I Grow Up I Want to Be a List of Further Possibilities</span><img class="book-cover" data-src="/images/book-covers/goodreads/31944953.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Nov</span>
+                        </div>
+                        <div class="shelf-month">
+                            <button type="button" class="spine"
+        data-id="122765395" aria-label="Elon Musk by Walter Isaacson"
+        style="width: 40px; height: 166.2px; --cover-w: 110px"><span class="book-object" style="--spine: #453a3b; --ink: #fafafa"><span class="spine-face">Elon Musk</span><img class="book-cover" data-src="/images/book-covers/goodreads/122765395.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="26077627" aria-label="A Grief Observed by C.S. Lewis"
+        style="width: 15px; height: 141.9px; --cover-w: 94px"><span class="book-object" style="--spine: #5497b5; --ink: #fafafa"><span class="spine-face">A Grief Observed</span><img class="book-cover" data-src="/images/book-covers/goodreads/26077627.jpg" alt="" /></span></button><button type="button" class="spine"
+        data-id="41795733" aria-label="Range: Why Generalists Triumph in a Specialized World by David Epstein"
+        style="width: 25px; height: 148.475px; --cover-w: 98px"><span class="book-object" style="--spine: #8fdac1; --ink: #1a1a1a"><span class="spine-face">Range</span><img class="book-cover" data-src="/images/book-covers/goodreads/41795733.jpg" alt="" /></span></button>
+                            <span class="shelf-month-label">Dec</span>
+                        </div>
+                    <span class="bookend bookend-right"></span>
+                </div>
+            </div>
+        </div><!-- /build:bookshelf --></div>
     </section>
 
     <script type="module" src="/js/main.js"></script>

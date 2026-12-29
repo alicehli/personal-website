@@ -438,9 +438,9 @@ export default {
       thing: "wrappedBook",
     },
     {
-      title: "Resolution Bingo",
-      blurb: "Make your goals as a gamified bingo card!",
-      href: "https://bingo.alicehli.com",
+      title: "Otterdo",
+      blurb: "Bingo for things you really otter do.",
+      href: "https://otterdo.bingo",
       thing: "bingoCard",
     },
     {

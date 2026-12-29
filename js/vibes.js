@@ -1,7 +1,9 @@
 /**
- * The rules for a book's vibe words and category, and which books are laid out next. No imports, because
- * the blind date page, build-books.mjs and scripts/vibes.test.mjs all load this file.
+ * The rules for a book's vibe words and category, and which books are laid out next. Nothing here or in
+ * its imports touches the DOM, because build-books.mjs and scripts/vibes.test.mjs load this file in Node.
  */
+
+import { shuffled } from './shuffled.js';
 
 // Each favourite's `category` in data/books.json, with the tag it shows under
 export const CATEGORIES = { fiction: 'Fiction', memoir: 'Memoir', nonfiction: 'Nonfiction' };
@@ -59,11 +61,6 @@ export function vibeProblems(book) {
 export const needsWords = books => books.filter(book => isFavourite(book) && !(hasVibes(book) && book.category));
 
 export const isWrappable = book => isFavourite(book) && vibeProblems(book).length === 0;
-
-const shuffled = list => list
-    .map(item => ({ item, order: Math.random() }))
-    .sort((a, b) => a.order - b.order)
-    .map(({ item }) => item);
 
 // Picks up to `count` books to lay out, given the ids already `seen` (laid out, oldest first)
 // and `opened`. Passed-over books come back once the rest of the pool has been seen, and opened

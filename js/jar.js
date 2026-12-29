@@ -5,6 +5,7 @@
 
 import { $, esc, reducedMotion } from './dom.js';
 import { pileSlips, seeded, slipFace, tossSlips } from './jar-model.js';
+import { shuffled } from './shuffled.js';
 
 // The folded slips fly up for 0.25s, then fall for 0.55s, each starting up to FALL_STAGGER_MS late.
 // The open slip comes out near the end of the 0.6s wobble; the lid goes back once the heap has settled
@@ -81,8 +82,7 @@ export async function renderJar() {
     }
 
     function restack() {
-        const order = papers.map(paper => ({ paper, at: Math.random() })).sort((a, b) => a.at - b.at);
-        heap.append(...order.map(({ paper }) => paper));
+        heap.append(...shuffled(papers));
         // Without this reflow, re-appending cancels the fall and the slips jump to their new spots
         heap.getBoundingClientRect();
         pile = pileSlips(Math.random, FOLDED);

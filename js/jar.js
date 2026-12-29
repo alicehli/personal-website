@@ -3,44 +3,41 @@
  * The slips come from data/jar.json (written by scripts/sync-jar.mjs).
  */
 
-import data from './data.js';
 import { $, esc, reducedMotion } from './dom.js';
+import { pileSlips, seeded, slipFace, tossSlips } from './jar-model.js';
 
-// The slip comes out near the end of the 0.6s wobble; the lid goes back once it's out
+// The folded slips fly up for 0.25s, then fall for 0.55s, each starting up to FALL_STAGGER_MS late.
+// The open slip comes out near the end of the 0.6s wobble; the lid goes back once the heap has settled
+const FALL_MS = 300;
+const FALL_STAGGER_MS = 120;
 const SLIP_OUT_MS = 450;
-const SHAKE_MS = 800;
+const SHAKE_MS = 1000;
 
-// Past this many characters the writing gets smaller, so it stays on the paper
-const LONG_SLIP = 110;
+const FOLDED = 22;
+const firstPile = () => pileSlips(seeded(1), FOLDED);
 
-const { categories } = data.jar;
+const spot = ({ x, y, turn }) => `translate(${x}px, ${y}px) rotate(${turn}deg)`;
 
-// Scattered by index rather than at random, so the jar looks the same on every page
-function folded() {
-    const colors = Object.values(categories).map(c => c.color);
-    return Array.from({ length: 22 }, (_, i) => {
-        const x = 34 + (i * 37) % 144;
-        const y = 214 + (i * 53) % 100;
-        const turn = (i * 47) % 60 - 30;
-        return `<rect x="${x}" y="${y}" width="30" height="12" rx="1" fill="${colors[i % colors.length]}" stroke="#00000030" transform="rotate(${turn} ${x + 15} ${y + 6})" />`;
-    }).join('');
-}
+// Each rect is centred on 0,0, so its transform puts its centre on the spot
+const slipRects = pile => pile.map(slip =>
+    `<rect class="jar-paper" x="-15" y="-6" width="30" height="12" rx="1" fill="${slip.color}" stroke="#00000030" style="transform: ${spot(slip)}" />`
+).join('');
 
 export const jarPieces = () => `
     <span class="jar">
-        <svg class="jar-slips" viewBox="0 0 240 350" aria-hidden="true">${folded()}</svg>
+        <svg class="jar-slips" viewBox="0 0 240 350" aria-hidden="true">${slipRects(firstPile())}</svg>
         <img class="jar-glass" src="/images/jar/jar.svg" alt="" />
         <img class="jar-label" src="/images/jar/label.svg" alt="" />
         <img class="jar-lid" src="/images/jar/lid.svg" alt="" />
     </span>
 `;
 
-function slipMarkup({ category, text }) {
-    const { label, color } = categories[category];
+function slipMarkup(slip) {
+    const { label, color, long } = slipFace(slip);
     return `
         <div class="jar-slip" style="--paper: ${color}">
             <span class="jar-slip-category">${esc(label)}</span>
-            <span class="jar-slip-text${text.length > LONG_SLIP ? ' long' : ''}">${esc(text)}</span>
+            <span class="jar-slip-text${long ? ' long' : ''}">${esc(slip.text)}</span>
         </div>`;
 }
 
@@ -67,6 +64,9 @@ export async function renderJar() {
 
     const jar = $('.jar-shaker', page);
     const space = $('.jar-slip-space', page);
+    const heap = $('.jar-slips', jar);
+    const papers = [...heap.children];
+    let pile = firstPile();
     let last;
     let shaking = false;
 
@@ -76,17 +76,41 @@ export async function renderJar() {
         space.innerHTML = slipMarkup(last);
     }
 
+    function moveTo(spots) {
+        papers.forEach((paper, i) => { paper.style.transform = spot(spots[i]); });
+    }
+
+    function restack() {
+        const order = papers.map(paper => ({ paper, at: Math.random() })).sort((a, b) => a.at - b.at);
+        heap.append(...order.map(({ paper }) => paper));
+        // Without this reflow, re-appending cancels the fall and the slips jump to their new spots
+        heap.getBoundingClientRect();
+        pile = pileSlips(Math.random, FOLDED);
+        moveTo(pile);
+    }
+
+    function fall() {
+        heap.classList.add('falling');
+        for (const paper of papers) paper.style.transitionDelay = `${Math.random() * FALL_STAGGER_MS}ms`;
+        restack();
+    }
+
     function shake() {
         if (shaking) return;
         if (reducedMotion.matches) {
+            restack();
             takeSlip();
             return;
         }
         shaking = true;
         jar.classList.add('shaking');
+        for (const paper of papers) paper.style.transitionDelay = '';
+        moveTo(tossSlips(Math.random, pile));
+        setTimeout(fall, FALL_MS);
         setTimeout(takeSlip, SLIP_OUT_MS);
         setTimeout(() => {
             jar.classList.remove('shaking');
+            heap.classList.remove('falling');
             shaking = false;
         }, SHAKE_MS);
     }

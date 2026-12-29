@@ -2156,6 +2156,16 @@ a.stamp:focus-visible {
     height: 100%;
 }
 
+.jar-paper {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.25s ease-out;
+}
+
+.jar-slips.falling .jar-paper {
+    transition: transform 0.55s cubic-bezier(0.2, 0.6, 0.35, 1);
+}
+
 .jar .jar-label {
     left: 29%;
     top: 44%;
@@ -2312,7 +2322,8 @@ a.stamp:focus-visible {
         animation: none;
     }
 
-    .jar .jar-lid {
+    .jar .jar-lid,
+    .jar-slips .jar-paper {
         transition: none;
     }
 }

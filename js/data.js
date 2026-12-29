@@ -439,7 +439,7 @@ export default {
     },
     {
       title: "Otterdo",
-      blurb: "Bingo for things you really otter do.",
+      blurb: "Goal-oriented bingo for things you really otter (or wanter) do.",
       href: "https://otterdo.bingo",
       thing: "bingoCard",
     },

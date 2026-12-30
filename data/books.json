@@ -2746,5 +2746,17 @@
     "color": "#987155",
     "ink": "#fafafa",
     "url": "https://www.goodreads.com/book/show/5326"
+  },
+  {
+    "id": "55361205",
+    "title": "A Promised Land",
+    "author": "Barack Obama",
+    "rating": 0,
+    "read": "2026-12-30",
+    "pages": 768,
+    "cover": "/images/book-covers/goodreads/55361205.jpg",
+    "color": "#787876",
+    "ink": "#fafafa",
+    "url": "https://www.goodreads.com/book/show/55361205"
   }
 ]

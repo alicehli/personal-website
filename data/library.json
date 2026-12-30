@@ -7054,12 +7054,11 @@
     "title": "A Promised Land",
     "author": "Barack Obama",
     "rating": 0,
-    "read": "",
+    "read": "2026-12-30",
     "shelves": [
-      "kobo-to-read",
-      "currently-reading"
+      "kobo-to-read"
     ],
-    "exclusiveShelf": "currently-reading",
+    "exclusiveShelf": "read",
     "pages": 768,
     "isbn13": "9781524763183",
     "review": ""

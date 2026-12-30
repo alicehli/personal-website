@@ -32,6 +32,25 @@ The art is a stand-in. To swap in a drawing, replace its file in `images/jar/` a
 - `label.svg`: the "wat do?" label, with the words as paths, not text (`0 0 100 50`)
 - `slip.svg`: one blank slip on white paper, which code tints and writes on (`0 0 420 260`)
 
+## Jar on your phone
+
+[/api/jar-wallpaper](https://www.alicehli.com/api/jar-wallpaper) draws a random slip above the jar as a 1080x2340 phone wallpaper, with the top third clear for the clock. Every fetch is a new draw. New slips show up after the usual sync and push. `node --test` draws one too, so run `npm install` first.
+
+iPhone, in the Shortcuts app:
+
+1. Make a Shortcut called "Next slip" with two actions: "Get Contents of URL" with `https://www.alicehli.com/api/jar-wallpaper`, then "Set Wallpaper" for the Lock Screen, with the preview off.
+2. Add it to the Home Screen, to tap for the next slip.
+3. In Automation, add a Time of Day automation at 6:00 that runs "Next slip" without asking.
+
+"Set Wallpaper" sometimes fails on iOS 18 and later. Running it again often works.
+
+Android, in [KLWP](https://play.google.com/store/apps/details?id=org.kustom.wallpaper):
+
+1. Add a text global called `bmp` that holds `https://www.alicehli.com/api/jar-wallpaper`.
+2. Add a full-screen Image whose Bitmap is the formula `$gv(bmp)$`.
+3. In Flows, add a flow with a Manual trigger, a formula action `https://www.alicehli.com/api/jar-wallpaper?n=$df(S)$`, and an action that stores the result in `bmp`.
+4. On the Image's Touch tab, add a "Trigger flow" action that picks the flow. Each tap then draws a new slip.
+
 ## Blind Date with a Book
 
 [/book-date](https://www.alicehli.com/book-date) lays out four of my four- and five-star books in brown paper, each with three vibe terms on it. Pick one, pull the twine and rip the paper to see which book it is. The tags sort the parcels by kind, and "Four more" lays out new ones.

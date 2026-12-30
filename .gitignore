@@ -17,3 +17,6 @@
 
 # Raw media, never deployed
 raw/
+
+# npm
+node_modules/

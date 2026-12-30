@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "api/jar-wallpaper.js": { "includeFiles": "{data/jar.json,images/jar/*.svg,fonts/*.ttf}" }
+  },
   "redirects": [
     { "source": "/reading(/?)", "destination": "/projects", "permanent": true },
     { "source": "/jar(/?)", "destination": "/wat-do", "permanent": true }

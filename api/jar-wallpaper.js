@@ -19,9 +19,9 @@ const svgUrl = svg => `data:image/svg+xml;base64,${Buffer.from(svg).toString('ba
 
 const box = (style, children) => ({ type: 'div', props: { style: { display: 'flex', ...style }, children } });
 
-const picture = (svg, { left, top, width, height }, transform) => ({
+const picture = (svg, place) => ({
     type: 'img',
-    props: { src: svgUrl(svg), width, height, style: { position: 'absolute', left, top, width, height, ...(transform && { transform }) } },
+    props: { src: svgUrl(svg), width: place.width, height: place.height, style: { position: 'absolute', ...place } },
 });
 
 function heapSvg() {
@@ -32,7 +32,7 @@ function heapSvg() {
 }
 
 // The same places as .jar-label and .jar-lid in styles.css; the heights come from each file's viewBox
-const LABEL = { left: JAR.left + JAR.width * 0.29, top: JAR.top + JAR.height * 0.44, width: JAR.width * 0.42, height: JAR.width * 0.42 * 50 / 100 };
+const LABEL = { left: JAR.left + JAR.width * 0.29, top: JAR.top + JAR.height * 0.44, width: JAR.width * 0.42, height: JAR.width * 0.42 * 50 / 100, transform: 'rotate(-3deg)' };
 const LID = { left: JAR.left + JAR.width * 0.2, top: JAR.top + JAR.height * 0.01, width: JAR.width * 0.6, height: JAR.width * 0.6 * 34 / 144 };
 
 function card(slip) {
@@ -62,7 +62,7 @@ export async function GET() {
         const tree = box({ position: 'relative', width: '100%', height: '100%', background: '#1f1a24' }, [
             picture(heapSvg(), JAR),
             picture(read('images/jar/jar.svg'), JAR),
-            picture(read('images/jar/label.svg'), LABEL, 'rotate(-3deg)'),
+            picture(read('images/jar/label.svg'), LABEL),
             picture(read('images/jar/lid.svg'), LID),
             card(slip),
         ]);

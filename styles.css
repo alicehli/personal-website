@@ -104,7 +104,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* A sentence rather than a title, so it matches the hero intro line */
-#bookshelf .section-title {
+#bookshelf .section-title,
+#galaxy .section-title {
     font-size: 1.5rem;
 }
 
@@ -1511,6 +1512,35 @@ a.stamp:focus-visible {
     .book-object {
         transition: none;
     }
+}
+
+/* No pointer events on the frame: the sky zooms on scroll, which would trap the page's scroll */
+.galaxy-window {
+    position: relative;
+    height: clamp(420px, 45vw, 600px);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius-large);
+    background: #070714;
+}
+
+.galaxy-window iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+}
+
+.galaxy-open {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.galaxy-open:focus-visible {
+    outline: 2px solid var(--accent-pink);
+    outline-offset: -4px;
 }
 
 /* Contact icons, in the hero meta line */

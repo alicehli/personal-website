@@ -47,8 +47,8 @@ export function heroMarkup() {
         '.hero-subtitle': hero.subtitle,
         '.hero-title': `${hero.title.text} ${hero.title.accents.map(a => accent(a.text, a.color)).join(' / ')}`,
         '.hero-intro': `<span class="intro-greeting">${greeting}</span> <span class="intro-sentence">${prefix}<button class="cycle-word" type="button" title="Click for another">${sizers}<span class="cycle-current" aria-live="polite">${words[0]}</span></button>${suffix}</span>`,
-        '.hero-description': text.replace(/\{(\w+)\}/g, (_, key) =>
-            `<button class="stretch accent-${expand[key].color}" type="button" data-key="${key}">${expand[key].label}</button>`),
+        '.hero-description': text.replace(/\{(\w+)\}([.,;:!?]*)/g, (_, key, punctuation) =>
+            `<span class="stretch-glue"><button class="stretch accent-${expand[key].color}" type="button" data-key="${key}">${expand[key].label}</button>${punctuation}</span>`),
         '.hero-notes': notesMarkup().html,
         '.hero-meta': `
         <span class="contact-links">${data.contactLinks.map(contactLink).join('')}</span>
@@ -77,9 +77,11 @@ function renderDescription({ expand }, markup) {
         if (!button) return;
         // The phrase keeps its colour; the words it opens up into are plain
         const { label, more, color } = expand[button.dataset.key];
+        const opening = more.startsWith(label) ? label : more.slice(0, more.indexOf(' at '));
         const grown = document.createElement('span');
         grown.className = 'stretched';
-        grown.innerHTML = `${accent(label, color)}${withSheets(more.slice(label.length))}`;
+        grown.innerHTML = `${accent(opening, color)}${withSheets(more.slice(opening.length))}`;
+        button.parentElement.className = '';   // the opened text is long enough to need to wrap
         button.replaceWith(grown);
     });
 }

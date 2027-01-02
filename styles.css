@@ -241,6 +241,7 @@ nav {
     border: 0;
     padding: 0 2px;
     font: inherit;
+    white-space: normal;
     background: none;
     border-radius: 3px;
     cursor: pointer;
@@ -255,6 +256,11 @@ nav {
     font-family: var(--font-mono);
     font-size: 0.7em;
     vertical-align: super;
+}
+
+/* Keeps the punctuation after a phrase on the phrase's line */
+.stretch-glue {
+    white-space: nowrap;
 }
 
 .stretch:hover,

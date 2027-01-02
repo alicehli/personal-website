@@ -48,8 +48,8 @@ export default {
         "fitness enthusiast",
       ],
     },
-    // Stretchtext: each {key} shows its `label`, and clicking it swaps in `more`
-    // (which must start with the label)
+    // Stretchtext: each {key} shows its `label`, and clicking it swaps in the whole of
+    // `more`. If `more` doesn't start with the label, its words before " at " take the colour.
     description: {
       text: "I love {arts}. I studied {politics} and {cs}.",
       expand: {
@@ -64,7 +64,7 @@ export default {
           color: "pink",
         },
         cs: {
-          label: "Computer Science and International Business",
+          label: "CS and International Business",
           more: "Computer Science and International Business at the University of British Columbia",
           color: "green",
         },
